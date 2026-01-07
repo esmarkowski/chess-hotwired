@@ -1,0 +1,150 @@
+/* Chess Board Styles */
+.board {
+  display: block !important;
+  width: 640px !important;
+  height: 640px !important;
+  border: 3px solid #334155 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  margin: 20px auto !important;
+}
+
+@media (max-width: 1024px) {
+  .board {
+    width: 560px !important;
+    height: 560px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    width: 480px !important;
+    height: 480px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    width: 100% !important;
+    max-width: 480px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+.board__rank {
+  display: flex !important;
+  width: 100% !important;
+  height: 12.5% !important;
+}
+
+.square {
+  width: 12.5% !important;
+  height: 100% !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 60px !important;
+  line-height: 1 !important;
+  transition: all 0.15s ease !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+}
+
+.square:hover {
+  opacity: 0.85 !important;
+}
+
+.square--light {
+  background: #f0d9b5 !important;
+}
+
+.square--dark {
+  background: #b58863 !important;
+}
+
+.piece {
+  display: block !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  user-select: none !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  pointer-events: none !important;
+}
+
+.square--selected {
+  outline: 3px solid #3b82f6 !important;
+  outline-offset: -3px !important;
+}
+
+.square--legal {
+  box-shadow: inset 0 0 0 3px rgba(34, 197, 94, 0.8) !important;
+}
+
+.status {
+  margin: 12px 0;
+}
+
+.board__overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.35) !important;
+  z-index: 10 !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.promotion {
+  background: #fff !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  min-width: 220px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+}
+
+.promotion__title {
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+}
+
+.promotion__choices {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+.promotion__choice {
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  border-radius: 8px !important;
+  background: #f8fafc !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+}
+
+.promotion__choice:hover {
+  background: #eef2ff !important;
+}
+
+.promotion__cancel {
+  width: 100% !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  padding: 8px !important;
+  cursor: pointer !important;
+}

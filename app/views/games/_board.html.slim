@@ -1,0 +1,30 @@
+-# locals: game:, position:
+- files = ("a".."h").to_a
+- ranks = (8).downto(1).to_a
+
+div class="board" data-controller="board" data-board-game-id-value=game.id
+  / promotion overlay (shown only when a destination square has multiple promotion variants)
+  div class="board__overlay hidden" data-board-target="promotionOverlay" data-action="click->board#cancelPromotion"
+    div class="promotion" data-action="click->board#stopPropagation"
+      div class="promotion__title" Choose promotion
+      div class="promotion__choices"
+        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="q" Queen
+        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="r" Rook
+        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="b" Bishop
+        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="n" Knight
+      button type="button" class="promotion__cancel" data-action="board#cancelPromotion" Cancel
+
+  - ranks.each_with_index do |rank, rank_index|
+    div class="board__rank"
+      - files.each_with_index do |file, file_index|
+        - sq = "#{file}#{rank}"
+        - piece = position.piece_at(sq)
+        - color = chess_square_color(file_index, rank_index)
+        button type="button" class="square square--#{color}" data-board-target="square" data-square=sq data-action="board#clickSquare"
+          span class="piece" = chess_piece_char(piece)
+
+  / hidden move form
+  = form_with url: game_moves_path(game), method: :post, data: { board_target: "form" } do
+    = hidden_field_tag "move[from]", "", data: { board_target: "from" }
+    = hidden_field_tag "move[to]", "", data: { board_target: "to" }
+    = hidden_field_tag "move[promotion]", "", data: { board_target: "promotion" }

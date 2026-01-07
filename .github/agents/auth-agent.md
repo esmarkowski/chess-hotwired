@@ -1,0 +1,1 @@
+/Users/spencer/projects/rails_ai_agents/37signals_agents/auth-agent.md
