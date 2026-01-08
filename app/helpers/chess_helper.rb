@@ -31,7 +31,7 @@ module ChessHelper
     white = fen == fen.upcase
     # White pieces are uppercase, black pieces are lowercase
     styling = unless white
-      "--fa-primary-color: #999999; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
+      "--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
     else
       "--fa-primary-color: #000000; --fa-secondary-color: #f8f8f8; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
     end

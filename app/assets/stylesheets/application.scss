@@ -3,5 +3,14 @@
  * Dart Sass will compile this and all @imports into builds/application.css
  * which Propshaft then serves to the browser.
  */
+@import url('https://fonts.googleapis.com/css2?family=Lugrasimo&family=Macondo&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 @import "chess";
 
+.noto-sans-normal-100 {
+  font-family: "Noto Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}

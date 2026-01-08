@@ -28,7 +28,7 @@ module Games
           target: "square_#{game.id}_#{from_sq}",
           html: ApplicationController.render(
             partial: "games/square",
-            locals: { game: game, sq: from_sq, piece: nil, position: position, animate: false }
+            locals: { game: game, sq: from_sq, piece: nil, position: position, animate: false, viewer_side: "white" }
           )
         )
 
@@ -38,9 +38,31 @@ module Games
           target: "square_#{game.id}_#{to_sq}",
           html: ApplicationController.render(
             partial: "games/square",
-            locals: { game: game, sq: to_sq, piece: position.piece_at(to_sq), position: position, animate: true }
+            locals: { game: game, sq: to_sq, piece: position.piece_at(to_sq), position: position, animate: true, viewer_side: "white" }
           )
         )
+
+        # If move resulted in check, update the king's square to show check indicator
+        if game.status == 'check'
+          king_to_find = position.side_to_move == :white ? 'K' : 'k'
+          ('a'..'h').each do |file|
+            (1..8).each do |rank|
+              king_sq = "#{file}#{rank}"
+              king_piece = position.piece_at(king_sq)
+              if king_piece&.to_s == king_to_find
+                Turbo::StreamsChannel.broadcast_update_to(
+                  game,
+                  target: "square_#{game.id}_#{king_sq}",
+                  html: ApplicationController.render(
+                    partial: "games/square",
+                    locals: { game: game, sq: king_sq, piece: king_piece, position: position, animate: false, viewer_side: "white" }
+                  )
+                )
+                break
+              end
+            end
+          end
+        end
       else
         # Fallback: replace entire board if we don't have move info
         Turbo::StreamsChannel.broadcast_replace_to(

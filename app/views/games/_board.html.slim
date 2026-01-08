@@ -32,8 +32,9 @@
         - color = chess_square_color(file, rank)
         - check_class = (sq == king_in_check_sq) ? ' square--check' : ''
         - animate_class = (sq == last_move_to) ? ' square--just-moved' : ''
-        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare" id="square_#{game.id}_#{sq}"
-          = render "square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to)
+        - z_index = viewer_side == "white" ? (9 - rank) : rank
+        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare" id="square_#{game.id}_#{sq}" style="z-index: #{z_index};"
+          = render "square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to), viewer_side: viewer_side
 
   / hidden move form
   = form_with url: game_moves_path(game), method: :post, data: { board_target: "form", turbo: true } do
