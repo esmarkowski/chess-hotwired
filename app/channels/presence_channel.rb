@@ -32,7 +32,7 @@ class PresenceChannel < ApplicationCable::Channel
     return unless current_user
 
     user_ids = Rails.cache.read(cache_key) || []
-    user_ids |= [current_user.id] # Add to set (union)
+    user_ids |= [ current_user.id ] # Add to set (union)
     Rails.cache.write(cache_key, user_ids, expires_in: 60.seconds)
   end
 
