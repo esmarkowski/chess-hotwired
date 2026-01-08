@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   post "sign_in" => "sessions#create"
   delete "sign_out" => "sessions#destroy"
 
-  resources :games, only: %i[create show], param: :share_hash do
+  resources :games, only: %i[index create show], param: :share_hash do
     member do
       post :join
       post :resign

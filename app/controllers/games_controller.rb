@@ -2,6 +2,18 @@ class GamesController < ApplicationController
   before_action :require_login!
   before_action :set_current_game, only: %i[show legal_moves export resign]
 
+  def index
+    active_relation = Game.where("white_user_id = ? OR black_user_id = ?", current_user.id, current_user.id)
+                          .where(status: [ :active, :check ])
+                          .order(updated_at: :desc)
+    @pagy_active, @active_games = pagy(active_relation, items: 10)
+
+    finished_relation = Game.where("white_user_id = ? OR black_user_id = ?", current_user.id, current_user.id)
+                            .where(status: [ :checkmate, :stalemate, :resigned ])
+                            .order(updated_at: :desc)
+    @pagy_finished, @finished_games = pagy(finished_relation, items: 10, page_param: :finished_page)
+  end
+
   def create
     game = Game.new(white_user: current_user)
     game.black_user = current_user if params[:mode].to_s == "solo"

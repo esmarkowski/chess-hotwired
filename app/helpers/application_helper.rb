@@ -1,4 +1,6 @@
 module ApplicationHelper
+  # Pagy::Frontend is now integrated in v43, no include needed
+
   def turn_text(game, position)
     side_to_move = position.side_to_move
 

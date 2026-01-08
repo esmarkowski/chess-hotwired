@@ -1,0 +1,85 @@
+-# locals: game:
+- position = Chess::Position.from_fen(game.fen)
+- player = Player.new(user: current_user, game: game)
+- if player.white?
+  - opponent = game.black_user
+- elsif player.black?
+  - opponent = game.white_user
+- else
+  - opponent = nil
+
+= link_to game_path(game), class: "block rounded-lg border border-slate-200 bg-white p-4 hover:border-slate-300 hover:shadow-sm transition-all dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600"
+  .flex.items-center.justify-between
+    .flex-1.min-w-0
+      .flex.items-center.gap-3.mb-2
+        / Status badge
+        - if game.active? || game.check?
+          span.inline-flex.items-center.rounded-full.bg-emerald-100.px-2.py-1.text-xs.font-medium.text-emerald-800.dark:bg-emerald-900.dark:text-emerald-200
+            i.fa.fa-solid.fa-circle-dot.mr-1.text-[8px]
+            | Active
+        - elsif game.checkmate?
+          span.inline-flex.items-center.rounded-full.bg-slate-100.px-2.py-1.text-xs.font-medium.text-slate-800.dark:bg-slate-700.dark:text-slate-200
+            i.fa.fa-solid.fa-flag-checkered.mr-1
+            | Checkmate
+        - elsif game.stalemate?
+          span.inline-flex.items-center.rounded-full.bg-slate-100.px-2.py-1.text-xs.font-medium.text-slate-800.dark:bg-slate-700.dark:text-slate-200
+            i.fa.fa-solid.fa-handshake.mr-1
+            | Stalemate
+        - elsif game.resigned?
+          span.inline-flex.items-center.rounded-full.bg-slate-100.px-2.py-1.text-xs.font-medium.text-slate-800.dark:bg-slate-700.dark:text-slate-200
+            i.fa.fa-solid.fa-flag.mr-1
+            | Resigned
+
+        / Your role
+        - if game.solo?
+          span.text-xs.text-slate-500.dark:text-slate-400
+            i.fa.fa-solid.fa-user.mr-1
+            | Solo
+        - else
+          span.text-xs.text-slate-500.dark:text-slate-400
+            - if player.white?
+              i.fa.fa-duotone.fa-chess-pawn.mr-1 style="--fa-primary-color: #000; --fa-secondary-color: #fff; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
+              | Playing White
+            - elsif player.black?
+              i.fa.fa-duotone.fa-chess-pawn.mr-1 style="--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
+              | Playing Black
+            - else
+              i.fa.fa-solid.fa-eye.mr-1
+              | Spectating
+
+      / Opponent info
+      - if opponent
+        p.text-sm.font-medium.text-slate-900.dark:text-slate-100.truncate
+          | vs #{opponent.email.split('@').first}
+      - elsif !game.solo? && game.black_user_id.blank?
+        p.text-sm.font-medium.text-slate-600.dark:text-slate-400.italic
+          | Waiting for opponent...
+      - else
+        p.text-sm.font-medium.text-slate-900.dark:text-slate-100
+          | Solo Game
+
+      / Turn indicator for active games
+      - if game.in_play?
+        .mt-2.text-xs.text-slate-600.dark:text-slate-400
+          - if player.turn?
+            span.font-semibold.text-emerald-600.dark:text-emerald-400
+              i.fa.fa-solid.fa-circle-dot.mr-1.text-[8px]
+              | Your turn
+          - else
+            span
+              | #{position.side_to_move.to_s.capitalize}'s turn
+
+    / Right side - game info
+    .flex.flex-col.items-end.gap-2.ml-4
+      / Move count
+      .text-right
+        p.text-sm.font-medium.text-slate-900.dark:text-slate-100 
+          | Move #{game.move_records.count}
+        p.text-xs.text-slate-500.dark:text-slate-400 
+          = time_ago_in_words(game.updated_at)
+          |  ago
+
+      / Result for finished games
+      - if game.result.present?
+        .text-xs.font-mono.text-slate-600.dark:text-slate-400 
+          = game.result

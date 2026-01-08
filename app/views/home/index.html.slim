@@ -3,6 +3,9 @@ div.flex.min-h-screen.items-center.justify-center.-mt-20
 	div.w-full.max-w-md.px-4
 		- if logged_in?
 			div.flex.flex-wrap.gap-3.justify-center
+				= link_to games_path, class: "rounded-md border border-slate-300 bg-white px-4 py-2 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center gap-2"
+					i.fa.fa-sharp.fa-solid.fa-list
+					|  My Games
 				= button_to "Create new game", games_path, method: :post, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
 				= button_to "Create solo game", games_path(mode: "solo"), method: :post, class: "rounded-md border border-slate-300 bg-white px-4 py-2 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
 
