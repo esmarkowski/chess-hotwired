@@ -43,35 +43,45 @@ export default class extends Controller {
   }
 
   async copyLink() {
-    await this.copyText(window.location.href)
-    this.flash("Link copied")
+    try {
+      await this.copyText(window.location.href)
+      this.flash("Link copied")
+    } catch (error) {
+      console.error("Failed to copy link:", error)
+      this.flash("Copy failed")
+    }
     this.closeMenu()
   }
 
   async copyFen() {
-    const url = `/games/${this.gameIdValue}/export`
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      credentials: "same-origin"
-    })
+    try {
+      const url = `/games/${this.gameIdValue}/export`
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        credentials: "same-origin"
+      })
 
-    if (!response.ok) {
-      this.flash("Could not fetch FEN")
-      this.closeMenu()
-      return
+      if (!response.ok) {
+        this.flash("Could not fetch FEN")
+        this.closeMenu()
+        return
+      }
+
+      const json = await response.json()
+      const fen = json.fen
+
+      if (!fen) {
+        this.flash("No FEN available")
+        this.closeMenu()
+        return
+      }
+
+      await this.copyText(fen)
+      this.flash("FEN copied")
+    } catch (error) {
+      console.error("Failed to copy FEN:", error)
+      this.flash("Copy failed")
     }
-
-    const json = await response.json()
-    const fen = json.fen
-
-    if (!fen) {
-      this.flash("No FEN available")
-      this.closeMenu()
-      return
-    }
-
-    await this.copyText(fen)
-    this.flash("FEN copied")
     this.closeMenu()
   }
 
@@ -105,21 +115,44 @@ export default class extends Controller {
   }
 
   async copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text)
-      return
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text)
+        return
+      }
+    } catch (error) {
+      console.warn("Clipboard API failed, using fallback:", error)
     }
 
-    // Fallback for older browsers
-    const textarea = document.createElement("textarea")
-    textarea.value = text
-    textarea.setAttribute("readonly", "")
-    textarea.style.position = "absolute"
-    textarea.style.left = "-9999px"
-    document.body.appendChild(textarea)
-    textarea.select()
-    document.execCommand("copy")
-    document.body.removeChild(textarea)
+    // Fallback for older browsers or when clipboard API fails
+    try {
+      const textarea = document.createElement("textarea")
+      textarea.value = text
+      textarea.setAttribute("readonly", "")
+      textarea.style.position = "fixed"  // Use fixed instead of absolute
+      textarea.style.top = "0"
+      textarea.style.left = "0"
+      textarea.style.width = "2em"
+      textarea.style.height = "2em"
+      textarea.style.padding = "0"
+      textarea.style.border = "none"
+      textarea.style.outline = "none"
+      textarea.style.boxShadow = "none"
+      textarea.style.background = "transparent"
+      textarea.style.opacity = "0"
+      document.body.appendChild(textarea)
+      textarea.focus()
+      textarea.select()
+      textarea.setSelectionRange(0, text.length)  // For mobile devices
+      const success = document.execCommand("copy")
+      document.body.removeChild(textarea)
+      if (!success) {
+        throw new Error("execCommand('copy') failed")
+      }
+    } catch (fallbackError) {
+      console.error("All copy methods failed:", fallbackError)
+      throw fallbackError
+    }
   }
 
   flash(message) {

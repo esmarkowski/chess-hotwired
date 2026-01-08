@@ -1,4 +1,4 @@
-.mx-auto.flex.flex-col.w-full.max-w-full.overflow-hidden
+.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share" data-share-game-id-value=@game.id
   .flex.flex-wrap.items-center.justify-between.gap-3.py-4
     .flex.min-w-0.flex-1
       div 
@@ -11,26 +11,35 @@
 
     div.flex.shrink-0 = render "turn_indicator", game: @game, position: @position
 
-    div data-controller="share" data-share-game-id-value=@game.id class="relative flex items-center gap-2 shrink-0"
-      = button_tag type: "button", class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-50", data: { action: "share#toggleMenu" }, aria: { label: "Options" }
+    .relative.flex.items-center.gap-2.shrink-0
+      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.border.border-slate-300.bg-slate-100.text-slate-700.hover:bg-slate-50 type="button" data-action="share#toggleMenu" aria-label="Options"
         i.fa.fa-sharp.fa-solid.fa-gear
 
-      div data-share-target="menu" class="absolute right-0 top-full z-20 hidden w-52 overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg"
-        = button_tag "Flip board", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#flipBoard" }
-        = button_tag "Copy link", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#copyLink" }
-        = button_tag "Copy FEN", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#copyFen" }
-        = button_tag "Moves", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#toggleMoves" }
+      div.absolute.right-0.top-full.z-20.hidden.w-52.overflow-hidden.rounded-md.border.border-slate-200.bg-white.shadow-lg data-share-target="menu"
+        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#flipBoard"
+          i.fa-duotone.fa-chess-board
+          span Flip board
+        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#copyLink"
+          i.fa-duotone.fa-share
+          span Share
+        / button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#copyFen"
+        /   i.fa-duotone.fa-copy
+        /   span Copy FEN
+        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#toggleMoves"
+          i.fa-duotone.fa-chess-clock
+          span Moves
 
-      span data-share-target="status" class="hidden text-xs text-slate-500 sm:inline"
+      .text-xs.text-slate-500.ml-2 data-share-target="status"
 
-= turbo_stream_from @game
+  = turbo_stream_from @game
 
-- if @game.black_user_id.blank? && @game.white_user_id != current_user.id
-  = button_to "Join as black", join_game_path(@game), method: :post, class: "mb-4 inline-flex w-fit rounded-md border border-slate-300 bg-white px-4 py-2 text-sm hover:bg-slate-50"
+  - if @game.black_user_id.blank? && @game.white_user_id != current_user.id
+    = form_with url: join_game_path(@game), method: :post do
+      button.mb-4.inline-flex.w-fit.rounded-md.border.border-slate-300.bg-white.px-4.py-2.text-sm.hover:bg-slate-50 type="submit" Join as black
 
-.flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
+  .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
 
-  = render "board", game: @game, position: @position, viewer_side: @viewer_side
+    = render "board", game: @game, position: @position, viewer_side: @viewer_side
 
-.mt-4.hidden data-share-target="moves"
-  = render "moves", game: @game
+  .mt-4.hidden data-share-target="moves"
+    = render "moves", game: @game

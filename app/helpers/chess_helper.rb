@@ -19,6 +19,12 @@ module ChessHelper
     return "".html_safe if piece.nil?
 
     fen = piece.fen
+    chess_piece_from_fen(fen)
+  end
+
+  def chess_piece_from_fen(fen)
+    return "".html_safe if fen.blank?
+
     fa_classes = PIECE_FA_CLASSES[fen]
     return "".html_safe unless fa_classes
 
@@ -39,7 +45,7 @@ module ChessHelper
     # Files: a=0, b=1, c=2, ... h=7
     # Ranks: 1-8
     # A square is light if (file_num + rank) is even
-    file_num = file.is_a?(String) ? (file.ord - 'a'.ord) : file
+    file_num = file.is_a?(String) ? (file.ord - "a".ord) : file
     rank_num = rank.is_a?(String) ? rank.to_i : rank
     (file_num + rank_num).even? ? "light" : "dark"
   end

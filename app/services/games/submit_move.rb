@@ -64,6 +64,7 @@ module Games
           user: @user,
           ply: ply,
           uci: uci_for(matched),
+          piece: position_before.piece_at(matched.from)&.to_s || "",
           fen_after: position_after.fen.to_s
         )
       end

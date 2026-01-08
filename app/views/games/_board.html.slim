@@ -30,7 +30,7 @@
         - piece = position.piece_at(sq)
         - color = chess_square_color(file, rank)
         - check_class = (sq == king_in_check_sq) ? ' square--check' : ''
-        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare"
+        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare" id="square_#{game.id}_#{sq}"
           span.piece = chess_piece_char(piece)
 
   / hidden move form

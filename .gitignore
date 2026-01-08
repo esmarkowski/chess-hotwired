@@ -17,3 +17,4 @@ tmp/
 .ngrok_host
 dump.rdb
 db/development.*
+chrome/*

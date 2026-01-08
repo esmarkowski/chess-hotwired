@@ -2,6 +2,12 @@
 .rounded-md.border.border-slate-200.bg-white id=dom_id(game, :moves)
 	.border-b.px-4.py-2.text-sm.font-semibold.text-slate-700 Moves
 	ol.divide-y
+		- prev_time = game.created_at
 		- game.move_records.order(:ply).each do |mr|
-			li.px-4.py-2.font-mono.text-sm.text-slate-800
-				= "#{mr.ply}. #{mr.uci}"
+			- duration = ((mr.created_at - prev_time) / 60).round(1)
+			- prev_time = mr.created_at
+			li.px-4.py-2.flex.items-center.gap-2.text-sm
+				- if mr.piece.present?
+					span.text-lg = chess_piece_from_fen(mr.piece)
+				span.font-mono.text-slate-800 = mr.uci
+				span.ml-auto.text-xs.text-slate-500 = "#{duration}m"

@@ -19,6 +19,26 @@ export default class extends Controller {
     this.pendingMove = null
     this.boundKeydown = this.onKeydown.bind(this)
     document.addEventListener("keydown", this.boundKeydown)
+    
+    // If this is a reconnection after Turbo replace and we have a last move, animate it
+    if (window.lastMoveAnimation) {
+      const { to } = window.lastMoveAnimation
+      setTimeout(() => {
+        const toSquare = this.findSquareEl(to)
+        if (toSquare) {
+          const piece = toSquare.querySelector(".piece i")
+          if (piece && piece.textContent.trim()) {
+            piece.style.setProperty("--fa-animation-iteration-count", "1")
+            piece.classList.add("fa-bounce")
+            setTimeout(() => {
+              piece.classList.remove("fa-bounce")
+              piece.style.removeProperty("--fa-animation-iteration-count")
+            }, 1000)
+          }
+        }
+        window.lastMoveAnimation = null
+      }, 50)
+    }
   }
 
   flipBoard() {
@@ -106,18 +126,9 @@ export default class extends Controller {
   }
 
   async submitMove(from, to, promotion = "") {
-    // Animate captured piece if any
-    const targetSquare = this.findSquareEl(to)
-    if (targetSquare) {
-      const piece = targetSquare.querySelector(".piece i")
-      if (piece && piece.textContent.trim()) {
-        // Add bounce animation
-        piece.classList.add("fa-bounce")
-        // Wait for one bounce cycle (1 second)
-        await new Promise(resolve => setTimeout(resolve, 1000))
-      }
-    }
-
+    // Store the move globally so connect() can animate after Turbo replaces the board
+    window.lastMoveAnimation = { from, to }
+    
     this.fromTarget.value = from
     this.toTarget.value = to
     this.promotionTarget.value = promotion || ""

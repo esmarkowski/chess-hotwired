@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_07_020100) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_08_071906) do
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
@@ -28,6 +28,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_07_020100) do
     t.datetime "created_at", null: false
     t.text "fen_after", null: false
     t.integer "game_id", null: false
+    t.string "piece"
     t.integer "ply", null: false
     t.string "uci", null: false
     t.datetime "updated_at", null: false
