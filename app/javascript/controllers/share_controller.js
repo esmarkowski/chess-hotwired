@@ -87,6 +87,23 @@ export default class extends Controller {
     this.closeMenu()
   }
 
+  flipBoard() {
+    const board = document.querySelector('[data-controller="board"]')
+    if (!board) {
+      this.flash("Board not found")
+      this.closeMenu()
+      return
+    }
+
+    const ranks = board.querySelectorAll('.board__rank')
+    const parent = ranks[0]?.parentElement
+    if (parent) {
+      Array.from(ranks).reverse().forEach(rank => parent.appendChild(rank))
+      this.flash("Board flipped")
+    }
+    this.closeMenu()
+  }
+
   async copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(text)

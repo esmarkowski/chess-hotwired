@@ -17,9 +17,9 @@ class GamesController < ApplicationController
     @position = Chess::Position.from_fen(@game.fen)
 
     @viewer_side = if @game.white_user_id == current_user.id && @game.black_user_id == current_user.id
-      @position.side_to_move
+      "white"
     else
-      @game.side_for(current_user)
+      @game.side_for(current_user)&.to_s
     end
   end
 
@@ -52,6 +52,12 @@ class GamesController < ApplicationController
 
     unless side
       render json: { error: "not a player" }, status: :forbidden
+      return
+    end
+
+    # Only allow moves if it's the player's turn
+    if position.side_to_move != side
+      render json: { from: params[:sq], moves: [] }
       return
     end
 

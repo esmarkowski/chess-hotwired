@@ -11,6 +11,6 @@ class MoveRecord < ApplicationRecord
   private
 
   def broadcast_game_update
-    Games::BroadcastGameUpdateJob.perform_later(game_id)
+    Games::BroadcastGameUpdateJob.perform_now(game_id)
   end
 end

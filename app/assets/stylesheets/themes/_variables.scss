@@ -1,0 +1,80 @@
+// Theme Variables System
+// 
+// This file defines the structure and helper functions for the theme system.
+// Actual theme values are defined in _standard.scss and _ayu-mirage.scss
+
+@use 'sass:map';
+
+// Standard theme (default)
+$standard-theme: (
+  // Board
+  'square-light': #f0d9b5,
+  'square-dark': #b58863,
+  'board-border': #334155,
+  'board-shadow': rgba(0, 0, 0, 0.1),
+  'board-shadow-sm': rgba(0, 0, 0, 0.05),
+  
+  // Highlights
+  'selected': rgba(59, 130, 246, 0.3),
+  'legal': rgba(34, 197, 94, 0.3),
+  'check': rgba(239, 68, 68, 0.4),
+  'hover-opacity': 0.85,
+  
+  // Piece styling
+  'piece-shadow': rgba(0, 0, 0, 0.3),
+  
+  // Overlay
+  'overlay-bg': rgba(0, 0, 0, 0.35),
+  
+  // Promotion dialog
+  'promotion-bg': #fff,
+  'promotion-border': rgba(0, 0, 0, 0.15),
+  'promotion-shadow': rgba(0, 0, 0, 0.25),
+  'promotion-choice-bg': #f8fafc,
+  'promotion-choice-hover': #eef2ff,
+  
+  // Animation
+  'check-opacity-min': 0.3,
+  'check-opacity-max': 1,
+) !default;
+
+// Ayu Mirage theme (dark)
+$ayu-mirage-theme: (
+  // Board
+  'square-light': #3e4b59,
+  'square-dark': #242936,
+  'board-border': #1f2430,
+  'board-shadow': rgba(0, 0, 0, 0.3),
+  'board-shadow-sm': rgba(0, 0, 0, 0.2),
+  
+  // Highlights
+  'selected': rgba(95, 191, 255, 0.3),
+  'legal': rgba(191, 255, 95, 0.3),
+  'check': rgba(255, 159, 95, 0.4),
+  'hover-opacity': 0.9,
+  
+  // Piece styling
+  'piece-shadow': rgba(0, 0, 0, 0.5),
+  
+  // Overlay
+  'overlay-bg': rgba(0, 0, 0, 0.5),
+  
+  // Promotion dialog
+  'promotion-bg': #2d3640,
+  'promotion-border': rgba(255, 255, 255, 0.1),
+  'promotion-shadow': rgba(0, 0, 0, 0.5),
+  'promotion-choice-bg': #3e4b59,
+  'promotion-choice-hover': #4a5766,
+  
+  // Animation
+  'check-opacity-min': 0.4,
+  'check-opacity-max': 0.6,
+) !default;
+
+// Active theme (can be switched)
+$theme: $standard-theme !default;
+
+// Helper function to get theme values
+@function theme-get($key) {
+  @return map.get($theme, $key);
+}

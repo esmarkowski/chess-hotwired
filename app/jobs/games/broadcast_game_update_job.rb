@@ -10,10 +10,19 @@ module Games
 
       Turbo::StreamsChannel.broadcast_replace_to(
         game,
+        target: ActionView::RecordIdentifier.dom_id(game, :turn),
+        html: ApplicationController.render(
+          partial: "games/turn_indicator",
+          locals: { game: game, position: position }
+        )
+      )
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        game,
         target: ActionView::RecordIdentifier.dom_id(game, :board),
         html: ApplicationController.render(
           partial: "games/board",
-          locals: { game: game, position: position }
+          locals: { game: game, position: position, viewer_side: "white" }
         )
       )
 

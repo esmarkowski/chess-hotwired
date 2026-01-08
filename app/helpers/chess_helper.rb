@@ -1,23 +1,37 @@
 module ChessHelper
-  PIECE_UNICODE = {
-    "K" => "♔",
-    "Q" => "♕",
-    "R" => "♖",
-    "B" => "♗",
-    "N" => "♘",
-    "P" => "♙",
-    "k" => "♚",
-    "q" => "♛",
-    "r" => "♜",
-    "b" => "♝",
-    "n" => "♞",
-    "p" => "♟"
+  PIECE_PREFIX = "fa-duotone fa-thin"
+  PIECE_FA_CLASSES = {
+    "K" => "fa-chess-king",
+    "Q" => "fa-chess-queen",
+    "R" => "fa-chess-rook",
+    "B" => "fa-chess-bishop",
+    "N" => "fa-chess-knight",
+    "P" => "fa-chess-pawn",
+    "k" => "fa-chess-king",
+    "q" => "fa-chess-queen",
+    "r" => "fa-chess-rook",
+    "b" => "fa-chess-bishop",
+    "n" => "fa-chess-knight",
+    "p" => "fa-chess-pawn"
   }.freeze
 
   def chess_piece_char(piece)
-    return "" if piece.nil?
+    return "".html_safe if piece.nil?
 
-    PIECE_UNICODE.fetch(piece.fen, piece.fen)
+    fen = piece.fen
+    fa_classes = PIECE_FA_CLASSES[fen]
+    return "".html_safe unless fa_classes
+
+    white = fen == fen.upcase
+    # White pieces are uppercase, black pieces are lowercase
+    styling = unless white
+      "--fa-primary-color: #999999; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
+    else
+      "--fa-primary-color: #000000; --fa-secondary-color: #f8f8f8; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
+    end
+    color_class = white ? "piece--white" : "piece--black"
+
+    "<i class=\"#{PIECE_PREFIX} #{fa_classes} #{color_class}\" style=\"#{styling}\"></i>".html_safe
   end
 
   def chess_square_color(file_index, rank_index)

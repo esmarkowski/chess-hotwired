@@ -12,3 +12,8 @@ tmp/
 /app/assets/builds/*
 !/app/assets/builds/.keep
 *.pem
+.goose/
+# Ngrok
+.ngrok_host
+dump.rdb
+db/development.*

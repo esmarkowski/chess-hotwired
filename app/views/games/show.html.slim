@@ -1,19 +1,22 @@
-div class="mx-auto flex  flex-col"
-  div class="flex items-center justify-between gap-3 py-4"
-    div class="min-w-0"
-      h1 class="truncate text-sm font-medium text-slate-700" Game ##{@game.id}
-      p class="mt-1 truncate text-xs text-slate-500"
-        - if @game.white_user_id == current_user.id && @game.black_user_id == current_user.id
-          | solo (playing both)
-        - else
-          = (@viewer_side || "spectator")
+.mx-auto.flex.flex-col.w-full.max-w-full
+  .flex.items-center.justify-between.gap-3.py-4
+    .flex.min-w-0
+      div 
+        h1.truncate.text-sm.font-medium.text-slate-700 Game ##{@game.id}
+        div.text-xs.text-slate-500.items-center.gap-1
+          - if @game.white_user_id == current_user.id && @game.black_user_id == current_user.id
+            | solo (playing both)
+          - else
+            = (@viewer_side || "spectator")
+
+    div.flex = render "turn_indicator", game: @game, position: @position
 
     div data-controller="share" data-share-game-id-value=@game.id class="relative flex items-center gap-2"
-      = button_tag type: "button", class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50", data: { action: "share#toggleMenu" }, aria: { label: "Options" }
-        svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5"
-          path d="M10 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM10 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+      = button_tag type: "button", class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-50", data: { action: "share#toggleMenu" }, aria: { label: "Options" }
+        i.fa.fa-sharp.fa-solid.fa-gear
 
-      div data-share-target="menu" class="absolute right-0 top-full z-20 mt-2 hidden w-52 overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg"
+      div data-share-target="menu" class="absolute right-0 top-full z-20 hidden w-52 overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg"
+        = button_tag "Flip board", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#flipBoard" }
         = button_tag "Copy link", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#copyLink" }
         = button_tag "Copy FEN", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#copyFen" }
         = button_tag "Moves", type: "button", class: "block w-full px-4 py-2 text-left text-sm hover:bg-slate-50", data: { action: "share#toggleMoves" }
@@ -25,8 +28,9 @@ div class="mx-auto flex  flex-col"
 - if @game.black_user_id.blank? && @game.white_user_id != current_user.id
   = button_to "Join as black", join_game_path(@game), method: :post, class: "mb-4 inline-flex w-fit rounded-md border border-slate-300 bg-white px-4 py-2 text-sm hover:bg-slate-50"
 
-div class="flex flex-1 items-center justify-center" id=dom_id(@game, :board)
-  = render "board", game: @game, position: @position
+.flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full
 
-div class="mt-4 hidden" id=dom_id(@game, :moves) data-share-target="moves"
+  = render "board", game: @game, position: @position, viewer_side: @viewer_side
+
+.mt-4.hidden data-share-target="moves"
   = render "moves", game: @game

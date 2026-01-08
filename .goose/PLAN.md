@@ -11,7 +11,46 @@ The codebase should keep responsibilities clean:
 
 Repo status: Core gameplay loop is implemented (auth, FEN/Position, basic move generation + king-safety filtering, persistence, move submission, legal-moves endpoint, Turbo/Stimulus UI). Special rules (castling/en-passant) and promotion UX are the primary remaining correctness/UX gaps.
 
-Update (2026-01-07): Special rules (castling/en-passant) and promotion UX are implemented end-to-end, with after-commit Turbo broadcasts hardened via a job and RSpec coverage. Current focus is board-first UX: make the board dominate the page, remove the status block, and hide moves behind an options menu.
+Update (2026-01-07): Special rules (castling/en-passant) and promotion UX are implemented end-to-end, with after-commit Turbo broadcasts hardened via a job and RSpec coverage. Board-first UX is complete with options menu. CSS architecture refactored for proper Propshaft compatibility.
+
+## Recent Completed Work (2026-01-07)
+
+### Chess Board Styling & Asset Pipeline
+- Created dedicated `chess.css` with proper board sizing (640x640px, responsive)
+- Fixed Propshaft asset loading issues (separate stylesheet loading vs @import)
+- Updated Slim layout with all three stylesheets: tailwind, application, chess
+- Removed `application.html.erb` in favor of Slim-based layouts
+- Board now properly centered and visible with checkerboard pattern
+
+### Real-time Updates
+- Fixed Turbo Stream broadcasts to use `broadcast_replace_to`
+- Changed `MoveRecord` callback to use `perform_now` for immediate updates
+- Fixed `MovesController` to return `head :ok` for turbo_stream format (no redirect)
+- Moved DOM IDs to partials to prevent layout shifting during updates
+- Pieces now update in real-time via ActionCable without page refresh
+
+## Next Milestone: Enhanced Chess UI & Theming
+
+Focus areas for the next iteration:
+
+1) **Check Indicator**
+   - Visual indicator when a king is in check
+   - Should be clear but not distracting
+
+2) **Improved Square Highlighting**
+   - Replace solid backgrounds for `.square--legal` and `.square--selected`
+   - Use tinted overlays that preserve original square color
+   - Maintain clear distinction between light/dark squares
+
+3) **Turn Indicator**
+   - Show whose turn it is clearly
+   - Position near the board without cluttering the interface
+
+4) **Theme System**
+   - SCSS variables for customizable color schemes
+   - Support multiple themes (e.g., "ayu mirage", "standard")
+   - Allow easy switching between themes
+   - Theme should cover: board colors, piece colors, highlight colors, UI chrome
 
 ## Current State (As Implemented)
 
@@ -267,7 +306,36 @@ app/
 
 ## 6) Recommendations for Next Steps
 
-- Implement special rules end-to-end with fixture-driven specs (en-passant + castling).
-- Add promotion UX (prompt for `q/r/b/n` on last-rank pawn moves), keep server-truth validation.
-- Harden Turbo broadcasts to occur after commit (avoid broadcasting if a transaction rolls back).
-- Expand request specs for `legal_moves` and special moves (promotion/en-passant/castling).
+### Immediate Priority: UI Enhancements
+1. **Check Indicator**
+   - Add visual indicator (highlight, border, or overlay) on king square when in check
+   - Update broadcast job to include check state in board render
+   - Style should be attention-grabbing but not overwhelming
+
+2. **Square Highlighting Improvements**
+   - Replace solid color overlays with semi-transparent tints
+   - Use `background-color` with opacity or CSS filters
+   - Ensure light/dark square patterns remain visible through highlights
+   - Test readability with pieces on highlighted squares
+
+3. **Turn Indicator**
+   - Display current player's turn prominently
+   - Consider positioning: above board, below board, or integrated with player info
+   - Update in real-time via Turbo Stream broadcasts
+   - Include side-to-move from FEN parsing
+
+4. **Theme System Architecture**
+   - Convert `chess.css` to `chess.scss` for variable support
+   - Define SCSS variable structure for:
+     - Light/dark square colors
+     - Highlight colors (selected, legal, check)
+     - Border and shadow colors
+     - UI chrome colors
+   - Create theme files (e.g., `themes/_ayu-mirage.scss`, `themes/_standard.scss`)
+   - Implement theme switching mechanism (data attribute or class on body)
+
+### Technical Considerations
+- Ensure SCSS compilation is properly configured in Rails asset pipeline
+- Maintain backwards compatibility with existing board functionality
+- Keep theme files modular for easy addition of new themes
+- Consider accessibility (contrast ratios, colorblind-friendly options)

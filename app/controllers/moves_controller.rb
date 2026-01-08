@@ -12,7 +12,7 @@ class MovesController < ApplicationController
     )
 
     respond_to do |format|
-      format.turbo_stream { redirect_to game_path(game) }
+      format.turbo_stream { head :ok }
       format.html { redirect_to game_path(game) }
       format.json { render json: { fen: result.game.fen, status: result.game.status, result: result.game.result } }
     end

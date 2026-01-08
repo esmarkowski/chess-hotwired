@@ -21,6 +21,14 @@ export default class extends Controller {
     document.addEventListener("keydown", this.boundKeydown)
   }
 
+  flipBoard() {
+    const ranks = this.element.querySelectorAll('.board__rank')
+    const parent = ranks[0]?.parentElement
+    if (parent) {
+      Array.from(ranks).reverse().forEach(rank => parent.appendChild(rank))
+    }
+  }
+
   disconnect() {
     document.removeEventListener("keydown", this.boundKeydown)
   }
@@ -97,7 +105,19 @@ export default class extends Controller {
     this.legalTargets.forEach((t) => this.markSquareLegal(t))
   }
 
-  submitMove(from, to, promotion = "") {
+  async submitMove(from, to, promotion = "") {
+    // Animate captured piece if any
+    const targetSquare = this.findSquareEl(to)
+    if (targetSquare) {
+      const piece = targetSquare.querySelector(".piece i")
+      if (piece && piece.textContent.trim()) {
+        // Add bounce animation
+        piece.classList.add("fa-bounce")
+        // Wait for one bounce cycle (1 second)
+        await new Promise(resolve => setTimeout(resolve, 1000))
+      }
+    }
+
     this.fromTarget.value = from
     this.toTarget.value = to
     this.promotionTarget.value = promotion || ""

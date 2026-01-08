@@ -1,27 +1,37 @@
--# locals: game:, position:
+-# locals: game:, position:, viewer_side: "white"
 - files = ("a".."h").to_a
-- ranks = (8).downto(1).to_a
+- ranks = viewer_side == "black" ? (1..8).to_a : (8).downto(1).to_a
+- king_in_check_sq = nil
+- if game.status == 'check'
+  - king_to_find = position.side_to_move == :white ? 'K' : 'k'
+  - files.product(ranks).each do |file, rank|
+    - sq = "#{file}#{rank}"
+    - piece = position.piece_at(sq)
+    - if piece&.to_s == king_to_find
+      - king_in_check_sq = sq
+      - break
 
-div class="board" data-controller="board" data-board-game-id-value=game.id
+.board data-controller="board" data-board-game-id-value=game.id id=dom_id(game, :board)
   / promotion overlay (shown only when a destination square has multiple promotion variants)
-  div class="board__overlay hidden" data-board-target="promotionOverlay" data-action="click->board#cancelPromotion"
-    div class="promotion" data-action="click->board#stopPropagation"
-      div class="promotion__title" Choose promotion
-      div class="promotion__choices"
-        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="q" Queen
-        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="r" Rook
-        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="b" Bishop
-        button type="button" class="promotion__choice" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="n" Knight
-      button type="button" class="promotion__cancel" data-action="board#cancelPromotion" Cancel
+  .board__overlay.hidden data-board-target="promotionOverlay" data-action="click->board#cancelPromotion"
+    .promotion data-action="click->board#stopPropagation"
+      .promotion__title Choose promotion
+      .promotion__choices
+        button.promotion__choice type="button" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="q" Queen
+        button.promotion__choice type="button" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="r" Rook
+        button.promotion__choice type="button" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="b" Bishop
+        button.promotion__choice type="button" data-board-target="promotionChoice" data-action="board#choosePromotion" data-promotion="n" Knight
+      button.promotion__cancel type="button" data-action="board#cancelPromotion" Cancel
 
   - ranks.each_with_index do |rank, rank_index|
-    div class="board__rank"
+    .board__rank
       - files.each_with_index do |file, file_index|
         - sq = "#{file}#{rank}"
         - piece = position.piece_at(sq)
         - color = chess_square_color(file_index, rank_index)
-        button type="button" class="square square--#{color}" data-board-target="square" data-square=sq data-action="board#clickSquare"
-          span class="piece" = chess_piece_char(piece)
+        - check_class = (sq == king_in_check_sq) ? ' square--check' : ''
+        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare"
+          span.piece = chess_piece_char(piece)
 
   / hidden move form
   = form_with url: game_moves_path(game), method: :post, data: { board_target: "form" } do

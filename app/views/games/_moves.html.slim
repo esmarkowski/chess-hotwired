@@ -1,7 +1,7 @@
 -# locals: game:
-div class="rounded-md border border-slate-200 bg-white"
-	div class="border-b px-4 py-2 text-sm font-semibold text-slate-700" Moves
-	ol class="divide-y"
+.rounded-md.border.border-slate-200.bg-white id=dom_id(game, :moves)
+	.border-b.px-4.py-2.text-sm.font-semibold.text-slate-700 Moves
+	ol.divide-y
 		- game.move_records.order(:ply).each do |mr|
-			li class="px-4 py-2 font-mono text-sm text-slate-800"
+			li.px-4.py-2.font-mono.text-sm.text-slate-800
 				= "#{mr.ply}. #{mr.uci}"

@@ -1,15 +1,16 @@
 / Using Tailwind for baseline layout. Works even before Tailwind install.
-h1 class="text-2xl font-semibold" Chess
+div.flex.min-h-screen.items-center.justify-center.-mt-20
+	div.w-full.max-w-md.px-4
+		- if logged_in?
+			div.flex.flex-wrap.gap-3.justify-center
+				= button_to "Create new game", games_path, method: :post, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800"
+				= button_to "Create solo game", games_path(mode: "solo"), method: :post, class: "rounded-md border border-slate-300 bg-white px-4 py-2 hover:bg-slate-50"
 
-- if logged_in?
-	div class="mt-4 flex flex-wrap gap-3"
-		= button_to "Create new game", games_path, method: :post, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800"
-		= button_to "Create solo game", games_path(mode: "solo"), method: :post, class: "rounded-md border border-slate-300 bg-white px-4 py-2 hover:bg-slate-50"
-
-	p class="mt-4 text-sm text-slate-600"
-		| Solo games let you play both sides.
-- else
-	p class="mt-4 text-slate-700" Welcome — please sign in.
-	div class="mt-3 flex gap-3"
-		= link_to "Sign in", sign_in_path, class: "rounded-md border px-4 py-2 hover:bg-slate-50"
-		= link_to "Sign up", sign_up_path, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800"
+			p.mt-4.text-xs.text-slate-400.justify-center.flex
+				| Solo games let you play both sides.
+		- else
+			p.text-center.mt-4.text-slate-700 Welcome — please sign in.
+			div.flex.flex-wrap.gap-3.justify-center
+				div.mt-3.flex.gap-3
+					= link_to "Sign in", sign_in_path, class: "rounded-md border px-4 py-2 hover:bg-slate-50"
+					= link_to "Sign up", sign_up_path, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800"

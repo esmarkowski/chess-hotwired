@@ -1,0 +1,15 @@
+-# locals: game:, position:
+div.turn-indicator.flex.grow-1.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
+  - if game.status == 'checkmate'
+    span.turn-indicator__game-over.font-semibold.text-slate-500
+        Checkmate! Game over.
+  - elsif game.status == 'stalemate'
+    span.turn-indicator__game-over.font-semibold.text-slate-500
+        Stalemate! Game over.
+  - else
+    span.turn-indicator__player.font-semibold.text-slate-500.px-3.py-1.border.border-slate-200.rounded-xl.bg-slate-100.flex.items-center data-turn-indicator-target="indicator"
+        i.fa-solid.fa-circle.text-slate-400.mr-1 class="text-[5px]" data-presence-target="indicator"
+        span = turn_text(game, position)
+    - if game.status == 'check'
+      div.turn-indicator__check.text-red-200.bg-red-500.rounded-md.px-2.py-1.font-bold.text-sm/6.h-8
+        = "Check!"

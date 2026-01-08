@@ -26,6 +26,9 @@ gem "slim-rails"
 # Tailwind CSS
 gem "tailwindcss-rails"
 
+# Dart Sass for SCSS compilation
+gem "dartsass-rails"
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
@@ -67,3 +70,5 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+gem "redis", "~> 5.4"
