@@ -1,0 +1,74 @@
+# fly.toml app configuration file generated for chess-hotwired on 2026-01-08T23:18:00Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+
+app = 'chess-hotwired'
+primary_region = 'iad'
+console_command = '/rails/bin/rails console'
+
+# Use GitHub Container Registry
+[build]
+  image = 'ghcr.io/esmarkowski/chess:latest'
+
+# Mount persistent volume for SQLite databases
+[mounts]
+  source = 'chess_data'
+  destination = '/rails/db'
+  initial_size = '3gb'
+
+# Environment variables for Rails production
+[env]
+  RAILS_LOG_LEVEL = 'info'
+  RAILS_LOG_TO_STDOUT = '1'
+  RAILS_SERVE_STATIC_FILES = '1'
+  
+  # Solid Queue, Cache, Cable use SQLite on mounted volume
+  SOLID_QUEUE_IN_PUMA = 'true'
+  SOLID_CABLE_IN_PUMA = 'true'
+
+# HTTP service configuration with Thruster
+[[services]]
+  protocol = 'tcp'
+  internal_port = 80
+  processes = ['app']
+
+  # HTTP handler
+  [[services.ports]]
+    port = 80
+    handlers = ['http']
+    force_https = true
+
+  # HTTPS handler
+  [[services.ports]]
+    port = 443
+    handlers = ['tls', 'http']
+
+  # Concurrent requests
+  [services.concurrency]
+    type = 'connections'
+    hard_limit = 1000
+    soft_limit = 1000
+
+  # Health check using Rails /up endpoint
+  [[services.tcp_checks]]
+    interval = '15s'
+    timeout = '2s'
+    grace_period = '10s'
+
+  [[services.http_checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'get'
+    path = '/up'
+    protocol = 'http'
+    tls_skip_verify = false
+
+# VM resources - 256MB RAM (free tier)
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
+  cpus = 1
+
+# To upgrade to 512MB RAM later, change memory to '512mb' and run:
+# fly scale memory 512 --app chess-hotwired
