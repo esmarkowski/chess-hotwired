@@ -132,7 +132,7 @@ RSpec.describe Game, type: :model do
     end
 
     it "returns true when white and black are the same user" do
-      solo_game = Game.create!(white_user: white_user, black_user: white_user)
+      solo_game = Game.create!(white_user: white_user, black_user: white_user, mode: "solo")
       expect(solo_game.solo?).to be true
     end
 
@@ -215,7 +215,7 @@ RSpec.describe Game, type: :model do
     end
 
     context "solo game (same user for both sides)" do
-      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user) }
+      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user, mode: "solo") }
 
       it "returns :white when checking white_user_id" do
         expect(solo_game.side_for(white_user)).to eq(:white)
