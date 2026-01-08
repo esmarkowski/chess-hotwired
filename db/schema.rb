@@ -10,12 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_130505) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_08_150332) do
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
     t.text "fen", null: false
     t.integer "lock_version", default: 0, null: false
+    t.string "mode", default: "multiplayer", null: false
     t.integer "resigned_by_user_id"
     t.string "result"
     t.string "share_hash"
@@ -24,6 +25,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_130505) do
     t.integer "white_user_id", null: false
     t.index ["black_user_id", "status"], name: "index_games_on_black_user_id_and_status"
     t.index ["black_user_id"], name: "index_games_on_black_user_id"
+    t.index ["mode"], name: "index_games_on_mode"
     t.index ["resigned_by_user_id"], name: "index_games_on_resigned_by_user_id"
     t.index ["share_hash"], name: "index_games_on_share_hash", unique: true
     t.index ["status"], name: "index_games_on_status"
