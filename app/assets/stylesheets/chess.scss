@@ -39,17 +39,30 @@
 @media (max-width: 640px) {
   .board {
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: calc(100vw - 1rem) !important;
     height: auto !important;
     aspect-ratio: 1 / 1 !important;
     margin: 0 auto !important;
   }
 }
 
+@media (max-width: 520px) {
+  .board {
+    width: 100% !important;
+    max-width: calc(100vw - 1rem) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 10px auto !important;
+  }
+}
+
 @media (max-width: 400px) {
   .board {
+    width: 100% !important;
+    max-width: calc(100vw - 0.5rem) !important;
     border-radius: 4px !important;
     box-shadow: 0 4px 12px -2px theme-get('board-shadow') !important;
+    margin: 10px auto !important;
   }
 }
 

@@ -1,6 +1,6 @@
-.mx-auto.flex.flex-col.w-full.max-w-full
-  .flex.items-center.justify-between.gap-3.py-4
-    .flex.min-w-0
+.mx-auto.flex.flex-col.w-full.max-w-full.overflow-hidden
+  .flex.flex-wrap.items-center.justify-between.gap-3.py-4
+    .flex.min-w-0.flex-1
       div 
         h1.truncate.text-sm.font-medium.text-slate-700 Game ##{@game.id}
         div.text-xs.text-slate-500.items-center.gap-1
@@ -9,9 +9,9 @@
           - else
             = (@viewer_side || "spectator")
 
-    div.flex = render "turn_indicator", game: @game, position: @position
+    div.flex.shrink-0 = render "turn_indicator", game: @game, position: @position
 
-    div data-controller="share" data-share-game-id-value=@game.id class="relative flex items-center gap-2"
+    div data-controller="share" data-share-game-id-value=@game.id class="relative flex items-center gap-2 shrink-0"
       = button_tag type: "button", class: "inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-50", data: { action: "share#toggleMenu" }, aria: { label: "Options" }
         i.fa.fa-sharp.fa-solid.fa-gear
 
@@ -28,7 +28,7 @@
 - if @game.black_user_id.blank? && @game.white_user_id != current_user.id
   = button_to "Join as black", join_game_path(@game), method: :post, class: "mb-4 inline-flex w-fit rounded-md border border-slate-300 bg-white px-4 py-2 text-sm hover:bg-slate-50"
 
-.flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full
+.flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
 
   = render "board", game: @game, position: @position, viewer_side: @viewer_side
 

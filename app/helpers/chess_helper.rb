@@ -34,8 +34,14 @@ module ChessHelper
     "<i class=\"#{PIECE_PREFIX} #{fa_classes} #{color_class}\" style=\"#{styling}\"></i>".html_safe
   end
 
-  def chess_square_color(file_index, rank_index)
-    (file_index + rank_index).even? ? "light" : "dark"
+  def chess_square_color(file, rank)
+    # Calculate based on actual chess coordinates, not visual indices
+    # Files: a=0, b=1, c=2, ... h=7
+    # Ranks: 1-8
+    # A square is light if (file_num + rank) is even
+    file_num = file.is_a?(String) ? (file.ord - 'a'.ord) : file
+    rank_num = rank.is_a?(String) ? rank.to_i : rank
+    (file_num + rank_num).even? ? "light" : "dark"
   end
 
   def game_status_label(game)
