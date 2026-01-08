@@ -8,7 +8,7 @@ console_command = '/rails/bin/rails console'
 
 # Use GitHub Container Registry
 [build]
-  image = 'ghcr.io/esmarkowski/chess:latest'
+  image = 'ghcr.io/esmarkowski/chess-hotwired:latest'
 
 # Mount persistent volume for SQLite databases
 [mounts]

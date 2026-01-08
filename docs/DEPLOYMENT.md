@@ -42,17 +42,23 @@ Copy the token and add as a secret named `FLY_API_TOKEN`.
 
 ### 2. GitHub Container Registry (GHCR)
 
-The workflow automatically publishes Docker images to GHCR. Images are publicly accessible at:
+The workflow automatically publishes Docker images to GHCR. Images are tagged as:
 ```
-ghcr.io/esmarkowski/chess:latest
-ghcr.io/esmarkowski/chess:main
-ghcr.io/esmarkowski/chess:<sha>
+ghcr.io/esmarkowski/chess-hotwired:latest
+ghcr.io/esmarkowski/chess-hotwired:main
+ghcr.io/esmarkowski/chess-hotwired:<sha>
 ```
 
-**Note**: By default, GHCR packages are private. To make the package public (recommended for open source):
-1. Go to https://github.com/users/esmarkowski/packages/container/chess/settings
+**IMPORTANT**: By default, GHCR packages are private. After your first successful push, you **must** make the package public:
+1. Go to https://github.com/users/esmarkowski/packages/container/chess-hotwired/settings
 2. Scroll to "Danger Zone"
 3. Click "Change visibility" → "Public"
+4. This allows Fly.io to pull the image without authentication
+
+Without this step, Fly.io deployment will fail with:
+```
+Authentication required to access image "ghcr.io/esmarkowski/chess-hotwired:..."
+```
 
 ### 3. Fly.io Secrets
 
@@ -109,11 +115,11 @@ The GitHub Actions workflow (runs on both branches):
 Deploy manually from local machine:
 ```bash
 # Build and push image
-docker build -t ghcr.io/esmarkowski/chess:latest .
-docker push ghcr.io/esmarkowski/chess:latest
+docker build -t ghcr.io/esmarkowski/chess-hotwired:latest .
+docker push ghcr.io/esmarkowski/chess-hotwired:latest
 
 # Deploy to Fly.io
-fly deploy --image ghcr.io/esmarkowski/chess:latest
+fly deploy --image ghcr.io/esmarkowski/chess-hotwired:latest
 ```
 
 ### Manual Deployment Trigger

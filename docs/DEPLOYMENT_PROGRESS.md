@@ -19,7 +19,7 @@
 
 ### Issue #10: Docker Registry (GHCR)
 - ✅ Verified Dockerfile is production-ready
-- ✅ Configured fly.toml to use GHCR: `ghcr.io/esmarkowski/chess:latest`
+- ✅ Configured fly.toml to use GHCR: `ghcr.io/esmarkowski/chess-hotwired:latest`
 - ✅ Created GitHub Actions workflow (`.github/workflows/deploy.yml`):
   - Runs linters (RuboCop, Brakeman)
   - Runs tests
@@ -28,6 +28,7 @@
   - Deploys to Fly.io
 - ✅ Created comprehensive deployment documentation (`docs/DEPLOYMENT.md`)
 - ✅ Updated README.md with deployment section
+- ✅ Fixed GHCR image name mismatch (chess → chess-hotwired)
 - ✅ Committed all changes
 
 ## 📋 Next Steps (Manual)
@@ -49,10 +50,12 @@
    - Generate with: `fly tokens create deploy -x 999999h`
    - Used for: Deploying to Fly.io from GitHub Actions
 
-2. **Make GHCR Package Public** (optional but recommended for open source):
-   - After first push to main, GitHub will create the package
-   - Visit: https://github.com/users/esmarkowski/packages/container/chess/settings
-   - Change visibility → Public
+2. **Make GHCR Package Public** (REQUIRED for Fly.io to pull images):
+   - After first push to main/feature/deployment, GitHub will create the package
+   - Visit: https://github.com/users/esmarkowski/packages/container/chess-hotwired/settings
+   - Scroll to "Danger Zone"
+   - Click "Change visibility" → "Public"
+   - Without this, Fly.io cannot pull the image and deployment will fail
 
 ### Deploy Workflow
 
