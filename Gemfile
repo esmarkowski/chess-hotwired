@@ -75,3 +75,5 @@ group :development do
 end
 
 gem "redis", "~> 5.4"
+
+gem "pagy", "~> 43.2"
