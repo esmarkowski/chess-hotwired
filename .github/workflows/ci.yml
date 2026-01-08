@@ -77,10 +77,17 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Precompile assets
+        env:
+          RAILS_ENV: test
+        run: |
+          bin/rails tailwindcss:build
+          bin/rails dartsass:build
+
       - name: Run tests
         env:
           RAILS_ENV: test
-          # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+          RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
         run: |
           bin/rails db:prepare
           bundle exec rspec
