@@ -78,18 +78,32 @@ All databases live on the persistent `chess_data` volume.
 
 ## Deployment Workflow
 
-### Automatic Deployment (Recommended)
-Push to `main` branch triggers automatic deployment:
+### Testing Deployment (Feature Branch)
+For testing deployment changes before merging to main, push to the `feature/deployment` branch:
+```bash
+git push origin feature/deployment
+```
+
+This triggers the same deployment workflow but allows you to:
+- Test deployment configuration changes safely
+- Verify the build and deploy process
+- Validate the app works in production environment
+- Identify issues before creating a PR to main
+
+### Production Deployment
+Once deployment is verified on `feature/deployment`, merge to `main` for production:
 ```bash
 git push origin main
 ```
 
-The GitHub Actions workflow:
+The GitHub Actions workflow (runs on both branches):
 1. Runs linters (RuboCop, Brakeman)
 2. Runs tests
 3. Builds Docker image with proper tagging
 4. Pushes image to GHCR
 5. Deploys to Fly.io using the new image
+
+**Note**: Both branches deploy to the same `chess-hotwired` app. After successful testing, you can optionally restrict the workflow to only deploy from `main`.
 
 ### Manual Deployment
 Deploy manually from local machine:
