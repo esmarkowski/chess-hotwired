@@ -50,15 +50,25 @@ class GamesController < ApplicationController
       return
     end
 
-    # Only allow moves if it's the player's turn
-    unless current_player.turn?
-      render json: { from: params[:sq], moves: [], reason: "not_your_turn", your_side: current_player.side.to_s, side_to_move: position.side_to_move.to_s }
-      return
-    end
-
     sq = params[:sq].to_s
-    moves = Chess::Rules.legal_moves(position, sq, side: current_player.side)
-    render json: { from: sq, moves: moves.map { |m| { to: m.to.to_s, promotion: m.promotion.presence } }, your_side: current_player.side.to_s }
+    piece = position.piece_at(sq)
+
+    # Allow viewing legal moves for any piece, but mark if it's not your turn
+    if piece
+      piece_side = piece.color
+      moves = Chess::Rules.legal_moves(position, sq, side: piece_side)
+      can_move = current_player.turn? && piece_side == current_player.side
+
+      render json: {
+        from: sq,
+        moves: moves.map { |m| { to: m.to.to_s, promotion: m.promotion.presence } },
+        your_side: current_player.side.to_s,
+        piece_side: piece_side.to_s,
+        can_move: can_move
+      }
+    else
+      render json: { from: sq, moves: [], your_side: current_player.side.to_s }
+    end
   end
 
   def export

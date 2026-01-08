@@ -44,7 +44,7 @@ RSpec.describe "Same user cannot play both sides in multiplayer", type: :request
     expect(response).to have_http_status(:ok)
     json = JSON.parse(response.body)
     expect(json["your_side"]).to eq("black")
-    expect(json["moves"]).to be_empty
-    expect(json["reason"]).to eq("not_your_turn")
+    expect(json["moves"]).not_to be_empty # Can see their pieces' moves
+    expect(json["can_move"]).to be false # But can't move them yet
   end
 end

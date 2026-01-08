@@ -71,11 +71,12 @@ RSpec.describe "Multiplayer full game flow", type: :request do
 
     sign_in_as(white)
 
-    # White tries to query legal moves (should return empty)
+    # White can see their pieces' legal moves but can't move them
     get legal_moves_game_path(game), params: { sq: "d2" }, headers: { "ACCEPT" => "application/json" }
     expect(response).to have_http_status(:ok)
 
     json = JSON.parse(response.body)
-    expect(json["moves"]).to be_empty
+    expect(json["moves"]).not_to be_empty # Can see the moves
+    expect(json["can_move"]).to be false # But can't execute them
   end
 end

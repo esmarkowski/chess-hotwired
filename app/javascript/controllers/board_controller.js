@@ -12,6 +12,7 @@ export default class extends Controller {
   connect() {
     this.selectedFrom = null
     this.legalTargets = new Set()
+    this.canMoveSelected = false
 
     // Map: destination square -> array of promotion codes (e.g. ["q","r","b","n"]) or [null]
     this.legalMovesByTo = new Map()
@@ -52,6 +53,13 @@ export default class extends Controller {
     }
 
     if (this.legalTargets.has(sq)) {
+      // Only allow moving if this is the player's piece and their turn
+      if (!this.canMoveSelected) {
+        console.log("Cannot move opponent's piece")
+        this.clearSelection()
+        return
+      }
+
       const promotions = this.legalMovesByTo.get(sq) || []
       const promotionOptions = Array.from(new Set(promotions.filter(Boolean)))
 
@@ -89,9 +97,17 @@ export default class extends Controller {
 
     const json = await response.json()
     
+    // Store whether this piece can actually be moved
+    this.canMoveSelected = json.can_move !== false
+    
     // Log for debugging
     if (json.reason) {
       console.log(`Cannot move: ${json.reason}. Your side: ${json.your_side}, side to move: ${json.side_to_move}`)
+    }
+    
+    // Show legal moves even for opponent pieces, but mark them differently
+    if (json.piece_side && json.your_side && json.piece_side !== json.your_side) {
+      console.log(`Viewing opponent's piece moves (${json.piece_side})`)
     }
     
     // If no legal moves and the game is in check, shake the piece

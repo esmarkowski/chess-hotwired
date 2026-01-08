@@ -34,7 +34,10 @@ RSpec.describe "Multiplayer turns", type: :request do
     expect(response).to have_http_status(:ok)
 
     json = JSON.parse(response.body)
-    expect(json["moves"]).to be_empty
+    # Black can see legal moves for their pieces, but can't move them
+    expect(json["moves"]).not_to be_empty # Black pawn at e7 has legal moves
+    expect(json["can_move"]).to be false # But black can't move on white's turn
+    expect(json["piece_side"]).to eq("black")
   end
 
   it "allows black to move on black's turn" do
@@ -63,11 +66,33 @@ RSpec.describe "Multiplayer turns", type: :request do
 
     sign_in_as(white)
 
-    get legal_moves_game_path(game), params: { sq: "e2" }, headers: { "ACCEPT" => "application/json" }
+    # Try clicking a white piece that can move (d2 pawn)
+    get legal_moves_game_path(game), params: { sq: "d2" }, headers: { "ACCEPT" => "application/json" }
 
     expect(response).to have_http_status(:ok)
 
     json = JSON.parse(response.body)
-    expect(json["moves"]).to be_empty
+    expect(json["moves"]).not_to be_empty # d2 pawn has legal moves
+    expect(json["can_move"]).to be false # But white can't move on black's turn
+  end
+
+  it "allows viewing opponent's piece legal moves" do
+    white = User.create!(email: "white5@mp.com", password: "password", password_confirmation: "password")
+    black = User.create!(email: "black5@mp.com", password: "password", password_confirmation: "password")
+
+    game = Game.create!(white_user: white, black_user: black)
+
+    # White views black's pawn moves
+    sign_in_as(white)
+
+    get legal_moves_game_path(game), params: { sq: "e7" }, headers: { "ACCEPT" => "application/json" }
+
+    expect(response).to have_http_status(:ok)
+
+    json = JSON.parse(response.body)
+    expect(json["moves"]).not_to be_empty # Can see black's pawn can move
+    expect(json["piece_side"]).to eq("black")
+    expect(json["your_side"]).to eq("white")
+    expect(json["can_move"]).to be false # But can't actually move it
   end
 end
