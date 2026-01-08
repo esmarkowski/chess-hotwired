@@ -1,0 +1,12 @@
+-# locals: game:, sq:, piece:, position:, animate: false
+- file = sq[0]
+- rank = sq[1].to_i
+- color = chess_square_color(file, rank)
+- king_in_check_sq = nil
+- if game.status == 'check'
+  - king_to_find = position.side_to_move == :white ? 'K' : 'k'
+  - if piece&.to_s == king_to_find
+    - king_in_check_sq = sq
+- check_class = (sq == king_in_check_sq) ? ' square--check' : ''
+span.piece class=(piece && animate ? 'fa-bounce' : '') style=(piece && animate ? '--fa-animation-iteration-count: 1;' : '')
+  = chess_piece_char(piece)

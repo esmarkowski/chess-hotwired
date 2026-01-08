@@ -32,10 +32,16 @@ html.overflow-x-hidden
         nav.flex.items-center.gap-3.text-sm.shrink-0
           - if logged_in?
             / span class="text-slate-600" = current_user.email
-            = link_to "Sign out", sign_out_path, data: { turbo_method: :delete }, class: "rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
+            = link_to sign_out_path, data: { turbo_method: :delete }, class: "rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
+              i.fa.fa-sharp.fa-solid.fa-right-from-bracket.me-1
+              |  Sign out
           - else
-            = link_to "Sign in", sign_in_path, class: "rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
-            = link_to "Sign up", sign_up_path, class: "rounded-md bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800 whitespace-nowrap"
+            = link_to sign_in_path, class: "rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
+              i.fa.fa-sharp.fa-solid.fa-right-to-bracket.me-1
+              |  Sign in
+            = link_to sign_up_path, class: "rounded-md bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800 whitespace-nowrap"
+              i.fa.fa-sharp.fa-solid.fa-user-plus.me-1
+              |  Sign up
 
     main.mx-auto.max-w-5xl.px-2.sm:px-4.py-4.w-full
       - if flash[:notice].present?

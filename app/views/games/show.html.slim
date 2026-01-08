@@ -39,7 +39,7 @@
 
   .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
 
-    = render "board", game: @game, position: @position, viewer_side: @viewer_side
+    = render "board", game: @game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
 
   .mt-4.hidden data-share-target="moves"
     = render "moves", game: @game

@@ -11,40 +11,32 @@ class MovesController < ApplicationController
       promotion: params.dig(:move, :promotion)
     )
 
-    position = Chess::Position.from_fen(result.game.fen)
-
-    # Broadcast to other players/spectators after responding
-    Games::BroadcastGameUpdateJob.perform_later(game.id)
-
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: [
-          turbo_stream.replace(
-            ActionView::RecordIdentifier.dom_id(game, :board),
-            partial: "games/board",
-            locals: { game: game, position: position, viewer_side: game.side_for(current_user)&.to_s || "white" }
-          ),
-          turbo_stream.replace(
-            ActionView::RecordIdentifier.dom_id(game, :turn),
-            partial: "games/turn_indicator",
-            locals: { game: game, position: position }
-          ),
-          turbo_stream.replace(
-            ActionView::RecordIdentifier.dom_id(game, :moves),
-            partial: "games/moves",
-            locals: { game: game }
-          )
-        ]
-      end
+      format.turbo_stream { head :ok }
       format.html { redirect_to game_path(game) }
-      format.json { render json: { fen: result.game.fen, status: result.game.status, result: result.game.result } }
+      format.json do
+        position = Chess::Position.from_fen(result.game.fen)
+        render json: { fen: result.game.fen, status: result.game.status, result: result.game.result }
+      end
     end
   rescue Games::SubmitMove::NotPlayer
-    render json: { error: "not a player" }, status: :forbidden
+    respond_to do |format|
+      format.turbo_stream { head :forbidden }
+      format.json { render json: { error: "not a player" }, status: :forbidden }
+      format.html { redirect_to game_path(game), alert: "You are not a player in this game" }
+    end
   rescue Games::SubmitMove::NotYourTurn
-    render json: { error: "not your turn" }, status: :unprocessable_content
+    respond_to do |format|
+      format.turbo_stream { head :unprocessable_entity }
+      format.json { render json: { error: "not your turn" }, status: :unprocessable_content }
+      format.html { redirect_to game_path(game), alert: "It's not your turn" }
+    end
   rescue Games::SubmitMove::IllegalMove
-    render json: { error: "illegal move" }, status: :unprocessable_content
+    respond_to do |format|
+      format.turbo_stream { head :unprocessable_entity }
+      format.json { render json: { error: "illegal move" }, status: :unprocessable_content }
+      format.html { redirect_to game_path(game), alert: "Illegal move" }
+    end
   end
 
   private
