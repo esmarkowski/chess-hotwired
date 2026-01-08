@@ -20,6 +20,7 @@
 ### Issue #10: Docker Registry (GHCR)
 - ✅ Verified Dockerfile is production-ready
 - ✅ Configured fly.toml to use GHCR: `ghcr.io/esmarkowski/chess-hotwired:latest`
+- ✅ Configured fly.toml with registry authentication for private GHCR access
 - ✅ Created GitHub Actions workflow (`.github/workflows/deploy.yml`):
   - Runs linters (RuboCop, Brakeman)
   - Runs tests
@@ -29,13 +30,21 @@
 - ✅ Created comprehensive deployment documentation (`docs/DEPLOYMENT.md`)
 - ✅ Updated README.md with deployment section
 - ✅ Fixed GHCR image name mismatch (chess → chess-hotwired)
+- ✅ Configured private registry authentication (keeps GHCR package private)
 - ✅ Committed all changes
 
 ## 📋 Next Steps (Manual)
 
 ### Required Before First Deploy
 
-1. **Configure GitHub Secrets** (you must do this manually):
+1. **Create GitHub Personal Access Token** (for Fly.io to access private GHCR):
+   - Go to: https://github.com/settings/tokens
+   - Click "Generate new token (classic)"
+   - Note: `Fly.io GHCR Access`
+   - Scope: Select `read:packages` only
+   - Generate and copy the token
+
+2. **Configure GitHub Secrets** (you must do this manually):
    ```
    Repository Settings → Secrets and variables → Actions → New repository secret
    ```
@@ -50,12 +59,18 @@
    - Generate with: `fly tokens create deploy -x 999999h`
    - Used for: Deploying to Fly.io from GitHub Actions
 
-2. **Make GHCR Package Public** (REQUIRED for Fly.io to pull images):
-   - After first push to main/feature/deployment, GitHub will create the package
-   - Visit: https://github.com/users/esmarkowski/packages/container/chess-hotwired/settings
-   - Scroll to "Danger Zone"
-   - Click "Change visibility" → "Public"
-   - Without this, Fly.io cannot pull the image and deployment will fail
+3. **Configure Fly.io Secrets** (required for private GHCR access):
+   ```bash
+   # Set Rails master key
+   fly secrets set RAILS_MASTER_KEY=$(cat config/master.key) --app chess-hotwired
+   
+   # Set GitHub token for private registry access
+   fly secrets set GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx --app chess-hotwired
+   ```
+   
+   Replace `ghp_xxxxx...` with your GitHub PAT from step 1.
+   
+   **Note**: The GHCR package remains private. Fly.io authenticates using this token.
 
 ### Deploy Workflow
 

@@ -40,7 +40,20 @@ fly tokens create deploy -x 999999h
 ```
 Copy the token and add as a secret named `FLY_API_TOKEN`.
 
-### 2. GitHub Container Registry (GHCR)
+### 2. GitHub Personal Access Token (PAT)
+
+Create a GitHub Personal Access Token for Fly.io to authenticate with private GHCR:
+
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token" → "Generate new token (classic)"
+3. Configure the token:
+   - **Note**: `Fly.io GHCR Access`
+   - **Expiration**: Choose appropriate expiration (recommend 1 year)
+   - **Scopes**: Select `read:packages` only
+4. Click "Generate token"
+5. **Copy the token immediately** (you won't see it again)
+
+### 3. GitHub Container Registry (GHCR)
 
 The workflow automatically publishes Docker images to GHCR. Images are tagged as:
 ```
@@ -49,23 +62,23 @@ ghcr.io/esmarkowski/chess-hotwired:main
 ghcr.io/esmarkowski/chess-hotwired:<sha>
 ```
 
-**IMPORTANT**: By default, GHCR packages are private. After your first successful push, you **must** make the package public:
-1. Go to https://github.com/users/esmarkowski/packages/container/chess-hotwired/settings
-2. Scroll to "Danger Zone"
-3. Click "Change visibility" → "Public"
-4. This allows Fly.io to pull the image without authentication
+**The package remains private** - Fly.io authenticates using the GitHub token you'll configure below.
 
-Without this step, Fly.io deployment will fail with:
-```
-Authentication required to access image "ghcr.io/esmarkowski/chess-hotwired:..."
-```
+### 4. Fly.io Secrets
 
-### 3. Fly.io Secrets
+Set required secrets in Fly.io:
 
-Set the Rails master key in Fly.io:
 ```bash
+# Rails master key for credentials
 fly secrets set RAILS_MASTER_KEY=$(cat config/master.key) --app chess-hotwired
+
+# GitHub token for private GHCR access (use PAT from step 2)
+fly secrets set GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx --app chess-hotwired
 ```
+
+**Important**: Replace `ghp_xxxxx...` with your actual GitHub Personal Access Token from step 2.
+
+This token allows Fly.io to pull Docker images from your private GitHub Container Registry.
 
 ### 4. Database Setup
 
