@@ -7,6 +7,27 @@ class MoveRecord < ApplicationRecord
   validates :ply, presence: true
   validates :uci, presence: true
   validates :fen_after, presence: true
+  validates :castling_side, inclusion: { in: %w[kingside queenside], allow_nil: true }
+
+  # Chess notation display methods
+  def notation_suffix
+    return "#" if is_checkmate
+    return "+" if is_check
+    ""
+  end
+
+  def special_move_notation
+    return "O-O" if castling_side == "kingside"
+    return "O-O-O" if castling_side == "queenside"
+    return "e.p." if is_en_passant
+    nil
+  end
+
+  def display_notation
+    special = special_move_notation
+    return "#{special}#{notation_suffix}" if special
+    "#{uci}#{notation_suffix}"
+  end
 
   private
 

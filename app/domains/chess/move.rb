@@ -22,5 +22,9 @@ module Chess
     def hash
       [ from.to_s, to.to_s, promotion.to_s ].hash
     end
+
+    def to_uci
+      "#{from}#{to}#{promotion}".strip
+    end
   end
 end

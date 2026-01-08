@@ -2,7 +2,7 @@
 div.turn-indicator.flex.grow-1.items-center.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
   - unless game.over?
     span.turn-indicator__player.font-semibold.text-slate-500.px-3.py-1.border.border-slate-200.rounded-xl.bg-slate-100.flex.items-center data-turn-indicator-target="indicator"
-        i.fa-solid.fa-circle.text-slate-400.mr-1 class="text-[5px]" data-presence-target="indicator"
+        i.fa-solid.fa-circle.text-slate-400.fa-fade.mr-1 class="text-[5px]" data-presence-target="indicator"
         span = turn_text(game, position)
   - if game.checkmate?
     div.flex.items-center.gap-2 data-controller="confetti"

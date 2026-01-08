@@ -6,7 +6,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["square", "form", "from", "to", "promotion", "promotionOverlay", "promotionChoice"]
   static values = {
-    gameId: Number
+    gameShareHash: String
   }
 
   connect() {
@@ -75,18 +75,24 @@ export default class extends Controller {
     this.selectedFrom = sq
     this.markSquareSelected(sq)
 
-    const url = `/games/${this.gameIdValue}/legal_moves?sq=${encodeURIComponent(sq)}`
+    const url = `/games/${this.gameShareHashValue}/legal_moves?sq=${encodeURIComponent(sq)}`
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
       credentials: "same-origin"
     })
 
     if (!response.ok) {
+      console.log(`Legal moves request failed: ${response.status}`)
       // not a player, not your turn, etc.
       return
     }
 
     const json = await response.json()
+    
+    // Log for debugging
+    if (json.reason) {
+      console.log(`Cannot move: ${json.reason}. Your side: ${json.your_side}, side to move: ${json.side_to_move}`)
+    }
     
     // If no legal moves and the game is in check, shake the piece
     if (json.moves && json.moves.length === 0) {

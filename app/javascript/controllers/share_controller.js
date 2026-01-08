@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["status", "menu", "moves"]
   static values = {
-    gameId: Number
+    gameHash: String
   }
 
   connect() {
@@ -55,7 +55,7 @@ export default class extends Controller {
 
   async copyFen() {
     try {
-      const url = `/games/${this.gameIdValue}/export`
+      const url = `/games/${this.gameHashValue}/export`
       const response = await fetch(url, {
         headers: { Accept: "application/json" },
         credentials: "same-origin"
@@ -111,6 +111,20 @@ export default class extends Controller {
       Array.from(ranks).reverse().forEach(rank => parent.appendChild(rank))
       this.flash("Board flipped")
     }
+    this.closeMenu()
+  }
+
+  toggleCoordinates() {
+    const board = document.querySelector('[data-controller="board"]')
+    if (!board) {
+      this.flash("Board not found")
+      this.closeMenu()
+      return
+    }
+
+    board.classList.toggle('board--show-coordinates')
+    const isShown = board.classList.contains('board--show-coordinates')
+    this.flash(isShown ? "Coordinates shown" : "Coordinates hidden")
     this.closeMenu()
   }
 

@@ -1,5 +1,5 @@
 doctype html
-html.overflow-x-hidden
+html.overflow-x-hidden data-controller="theme"
   head
     title = content_for(:title) || "Chess"
     meta name="viewport" content="width=device-width,initial-scale=1"
@@ -23,32 +23,32 @@ html.overflow-x-hidden
     script src="https://kit.fontawesome.com/ac8b52a6bb.js" crossorigin="anonymous"
     = javascript_importmap_tags
 
-  body.min-h-screen.bg-slate-50.text-slate-900.overflow-x-hidden.w-full.noto-sans-normal-100
-    header.border-b.border-slate-200.bg-white.w-full
+  body.min-h-screen.bg-slate-50.text-slate-900.overflow-x-hidden.w-full.noto-sans-normal-100.dark:bg-slate-900.dark:text-slate-100
+    header.border-b.border-slate-200.bg-white.w-full.dark:bg-slate-800.dark:border-slate-700
       .mx-auto.flex.max-w-5xl.items-center.justify-between.px-2.sm:px-4.py-3.w-full
-        = link_to root_path, class: "text-xl font-semibold text-slate-500 shrink-0"
+        = link_to root_path, class: "text-xl font-semibold text-slate-500 shrink-0 dark:text-slate-300"
           i.fa.fa-sharp-duotone.fa-solid.fa-chess.me-1
           |  Chess
         nav.flex.items-center.gap-3.text-sm.shrink-0
           - if logged_in?
             / span class="text-slate-600" = current_user.email
-            = link_to sign_out_path, data: { turbo_method: :delete }, class: "font-normal rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
+            = link_to sign_out_path, data: { turbo_method: :delete }, class: "font-normal rounded-md border border-primary px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap dark:border-slate-600 dark:hover:bg-slate-700"
               i.fa.fa-sharp.fa-solid.fa-right-from-bracket.me-1
               |  Sign out
           - else
-            = link_to sign_in_path, class: "rounded-md border px-3 py-1.5 hover:bg-slate-50 whitespace-nowrap"
+            = link_to sign_in_path, class: "rounded-md border px-3 py-1.5 hover:bg-primary whitespace-nowrap dark:border-slate-600 dark:hover:bg-slate-700"
               i.fa.fa-sharp.fa-solid.fa-right-to-bracket.me-1
               |  Sign in
-            = link_to sign_up_path, class: "rounded-md bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800 whitespace-nowrap"
+            = link_to sign_up_path, class: "rounded-md bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800 whitespace-nowrap dark:bg-slate-700 dark:hover:bg-slate-600"
               i.fa.fa-sharp.fa-solid.fa-user-plus.me-1
               |  Sign up
 
     main.mx-auto.max-w-5xl.px-2.sm:px-4.py-4.w-full
       - if flash[:notice].present?
-        .mb-4.rounded-md.border.border-emerald-200.bg-emerald-50.px-4.py-3.text-emerald-900
+        div.mb-4.rounded-md.border.border-emerald-200.bg-emerald-50.px-4.py-3.text-emerald-900.dark:border-emerald-800.dark:bg-emerald-950.dark:text-emerald-100
           = flash[:notice]
       - if flash[:alert].present?
-        .mb-4.rounded-md.border.border-rose-200.bg-rose-50.px-4.py-3.text-rose-900
+        div.mb-4.rounded-md.border.border-rose-200.bg-rose-50.px-4.py-3.text-rose-900.dark:border-rose-800.dark:bg-rose-950.dark:text-rose-100
           = flash[:alert]
 
       = yield

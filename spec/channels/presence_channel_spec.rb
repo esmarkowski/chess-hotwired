@@ -18,7 +18,7 @@ RSpec.describe PresenceChannel, type: :channel do
 
     expect {
       perform :appear, user_id: user.id
-    }.to have_broadcasted_to("game_#{game.id}").with(
+    }.to have_broadcasted_to(PresenceChannel.broadcasting_for("game_#{game.id}")).with(
       hash_including(user_ids: [ user.id ])
     )
   end

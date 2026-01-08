@@ -45,6 +45,25 @@ module Chess
       { halfmove: fen.halfmove_clock, fullmove: fen.fullmove_number }.freeze
     end
 
+    def find_king(side)
+      king_piece = side == :white ? "K" : "k"
+      ("a".."h").each do |file|
+        (1..8).each do |rank|
+          sq = "#{file}#{rank}"
+          return sq if piece_at(sq)&.to_s == king_piece
+        end
+      end
+      nil
+    end
+
+    def game_status
+      side = side_to_move
+      return "checkmate" if Chess::Rules.checkmate?(self, side: side)
+      return "stalemate" if Chess::Rules.stalemate?(self, side: side)
+      return "check" if Chess::Rules.in_check?(self, side: side)
+      "active"
+    end
+
     private
 
     def build_piece_cache

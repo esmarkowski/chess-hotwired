@@ -1,4 +1,4 @@
-.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share" data-share-game-id-value=current_game.id
+.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share" data-share-game-hash-value=current_game.share_hash
   .flex.flex-wrap.items-center.justify-between.gap-3.py-4
     .flex.min-w-0.flex-1
       div 
@@ -9,41 +9,22 @@
           - else
             = (current_player&.side&.to_s || "spectator")
 
+    .text-xs.text-slate-500.ml-2.relative data-share-target="status"
+
     div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
 
     .relative.flex.items-center.gap-2.shrink-0
-      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.border.border-slate-300.bg-slate-100.text-slate-700.hover:bg-slate-50 type="button" data-action="share#toggleMenu" aria-label="Options"
-        i.fa.fa-sharp.fa-solid.fa-gear
+      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-transparent.text-slate-700.hover:bg-slate-200 type="button" data-action="share#toggleMenu" aria-label="Options"
+        i.fa.fa-sharp.fa-solid.fa-sliders
 
-      div.absolute.right-0.top-full.z-20.hidden.w-52.overflow-hidden.rounded-md.border.border-slate-200.bg-white.shadow-lg data-share-target="menu"
-        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#flipBoard"
-          i.fa-duotone.fa-chess-board
-          span Flip board
-        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#copyLink"
-          i.fa-duotone.fa-share
-          span Share
-        / button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#copyFen"
-        /   i.fa-duotone.fa-copy
-        /   span Copy FEN
-        button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#toggleMoves"
-          i.fa-duotone.fa-chess-clock
-          span Moves
-        - if current_game.in_play? && current_player&.side
-          .border-t.border-slate-200.my-1
-          = form_with url: resign_game_path(current_game), method: :post, data: { turbo_confirm: "Are you sure you want to resign?" }, class: "contents" do
-            button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.text-red-600.hover:bg-red-50 type="submit"
-              i.fa-duotone.fa-flag
-              span Resign
-
-      .text-xs.text-slate-500.ml-2 data-share-target="status"
+      = render "options_menu", game: current_game, current_player: current_player
 
   = turbo_stream_from current_game
 
   - if current_game.black_user_id.blank? && !current_player&.white?
-    = form_with url: join_game_path(current_game), method: :post do
-      button.mb-4.inline-flex.w-fit.rounded-md.border.border-slate-300.bg-white.px-4.py-2.text-sm.hover:bg-slate-50 type="submit" Join as black
+    = render "join_modal", game: current_game
 
-  .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
+  .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden.pb-7
 
     = render "board", game: current_game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
 

@@ -11,6 +11,7 @@ RSpec.describe Games::BroadcastGameUpdateJob, type: :job do
 
     described_class.perform_now(game.id)
 
-    expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).exactly(2).times
+    # Broadcasts: turn indicator, board (fallback when no move_uci), moves list
+    expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).exactly(3).times
   end
 end

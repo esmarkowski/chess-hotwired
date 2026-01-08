@@ -77,4 +77,28 @@ module ChessHelper
   def piece_animation_style(animate)
     animate ? "--fa-animation-iteration-count: 1;" : ""
   end
+
+  def captured_piece_stack(fen)
+    return "".html_safe if fen.blank?
+
+    fa_piece_classes = PIECE_FA_CLASSES[fen]
+    return "".html_safe unless fa_piece_classes
+
+    white = fen == fen.upcase
+    # Styling for the piece icon
+    piece_styling = unless white
+      "--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
+    else
+      "--fa-primary-color: #000000; --fa-secondary-color: #f8f8f8; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
+    end
+    color_class = white ? "piece--white" : "piece--black"
+
+    # Build the Font Awesome stack
+    <<~HTML.html_safe
+      <span class="fa-stack" style="font-size: 0.75em;">
+        <i class="#{PIECE_PREFIX} #{fa_piece_classes} #{color_class} fa-stack-1x" style="#{piece_styling}"></i>
+        <i class="fa-solid fa-ban fa-stack-2x" style="color: Tomato;"></i>
+      </span>
+    HTML
+  end
 end

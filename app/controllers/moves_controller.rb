@@ -42,6 +42,6 @@ class MovesController < ApplicationController
   private
 
   def set_current_game
-    Current.game = Game.find(params[:game_id])
+    Current.game = Game.find_by!(share_hash: params[:game_share_hash])
   end
 end

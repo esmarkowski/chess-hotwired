@@ -263,3 +263,76 @@
     opacity: 0;
   }
 }
+
+/* Coordinate Labels */
+.board--show-coordinates .square {
+  position: relative !important;
+}
+
+.board--show-coordinates .square[data-file="a"]::after {
+  content: attr(data-rank) !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 4px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: rgba(0, 0, 0, 0.4) !important;
+  pointer-events: none !important;
+  line-height: 1 !important;
+  z-index: 1 !important;
+}
+
+.board--show-coordinates .square[data-rank="1"]::before {
+  content: attr(data-file) !important;
+  position: absolute !important;
+  bottom: 2px !important;
+  right: 4px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: rgba(0, 0, 0, 0.4) !important;
+  pointer-events: none !important;
+  line-height: 1 !important;
+  z-index: 1 !important;
+}
+
+.board--show-coordinates .square--dark[data-file="a"]::after,
+.board--show-coordinates .square--dark[data-rank="1"]::before {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Dark Mode Styles */
+.dark {
+  .board {
+    box-shadow: 0 10px 40px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .square--light {
+    background: #4a5568 !important;
+  }
+
+  .square--dark {
+    background: #2d3748 !important;
+  }
+
+  .promotion {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+  }
+
+  .promotion__choice {
+    background: #334155 !important;
+    border-color: #475569 !important;
+    color: #f1f5f9 !important;
+
+    &:hover {
+      background: #475569 !important;
+    }
+  }
+
+  .promotion__cancel {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+  }
+}

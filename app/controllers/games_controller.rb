@@ -21,10 +21,12 @@ class GamesController < ApplicationController
     else
       current_player&.side&.to_s
     end
+
+    fresh_when current_game
   end
 
   def join
-    game = Game.find(params[:id])
+    game = Game.find_by!(share_hash: params[:share_hash])
 
     if game.black_user_id.present?
       redirect_to game_path(game), alert: "Game already has a black player"
@@ -44,19 +46,19 @@ class GamesController < ApplicationController
     position = Chess::Position.from_fen(current_game.fen)
 
     unless current_player&.side
-      render json: { error: "not a player" }, status: :forbidden
+      render json: { error: "not a player", from: params[:sq], moves: [] }, status: :forbidden
       return
     end
 
     # Only allow moves if it's the player's turn
     unless current_player.turn?
-      render json: { from: params[:sq], moves: [] }
+      render json: { from: params[:sq], moves: [], reason: "not_your_turn", your_side: current_player.side.to_s, side_to_move: position.side_to_move.to_s }
       return
     end
 
     sq = params[:sq].to_s
     moves = Chess::Rules.legal_moves(position, sq, side: current_player.side)
-    render json: { from: sq, moves: moves.map { |m| { to: m.to.to_s, promotion: m.promotion.presence } } }
+    render json: { from: sq, moves: moves.map { |m| { to: m.to.to_s, promotion: m.promotion.presence } }, your_side: current_player.side.to_s }
   end
 
   def export
@@ -81,6 +83,6 @@ class GamesController < ApplicationController
   private
 
   def set_current_game
-    Current.game = Game.find(params[:id])
+    Current.game = Game.find_by!(share_hash: params[:share_hash])
   end
 end

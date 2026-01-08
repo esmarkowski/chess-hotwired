@@ -17,8 +17,15 @@ class Game < ApplicationRecord
 
   validates :fen, presence: true
   validates :status, presence: true
+  validates :share_hash, uniqueness: true, allow_nil: true
 
   before_validation :set_default_fen
+  before_validation :generate_share_hash, on: :create
+
+  # Use share_hash in URLs instead of ID
+  def to_param
+    share_hash
+  end
 
   def in_play?
     active? || check?
@@ -61,5 +68,12 @@ class Game < ApplicationRecord
 
   def set_default_fen
     self.fen = START_FEN if fen.blank?
+  end
+
+  def generate_share_hash
+    loop do
+      self.share_hash = SecureRandom.urlsafe_base64(8)
+      break unless Game.exists?(share_hash: share_hash)
+    end
   end
 end

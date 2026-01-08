@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_091805) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_08_130505) do
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
@@ -18,18 +18,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_091805) do
     t.integer "lock_version", default: 0, null: false
     t.integer "resigned_by_user_id"
     t.string "result"
+    t.string "share_hash"
     t.string "status", default: "active", null: false
     t.datetime "updated_at", null: false
     t.integer "white_user_id", null: false
+    t.index ["black_user_id", "status"], name: "index_games_on_black_user_id_and_status"
     t.index ["black_user_id"], name: "index_games_on_black_user_id"
     t.index ["resigned_by_user_id"], name: "index_games_on_resigned_by_user_id"
+    t.index ["share_hash"], name: "index_games_on_share_hash", unique: true
+    t.index ["status"], name: "index_games_on_status"
+    t.index ["white_user_id", "status"], name: "index_games_on_white_user_id_and_status"
     t.index ["white_user_id"], name: "index_games_on_white_user_id"
   end
 
   create_table "move_records", force: :cascade do |t|
+    t.string "captured_piece"
+    t.string "castling_side"
     t.datetime "created_at", null: false
     t.text "fen_after", null: false
     t.integer "game_id", null: false
+    t.boolean "is_check", default: false, null: false
+    t.boolean "is_checkmate", default: false, null: false
+    t.boolean "is_en_passant", default: false, null: false
+    t.boolean "is_stalemate", default: false, null: false
     t.string "piece"
     t.integer "ply", null: false
     t.string "uci", null: false
