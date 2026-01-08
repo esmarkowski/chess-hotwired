@@ -6,38 +6,61 @@ RSpec.describe ApplicationHelper, type: :helper do
   let(:game) { Game.create!(white_user: user, black_user: other_user) }
 
   before do
-    allow(helper).to receive(:current_user).and_return(user)
+    Current.user = user
+    Current.game = game
   end
 
-  describe '#current_player_white?' do
-    it 'returns true when current user is white player' do
-      expect(helper.current_player_white?(game)).to be true
-    end
-
-    it 'returns false when current user is not white player' do
-      allow(helper).to receive(:current_user).and_return(other_user)
-      expect(helper.current_player_white?(game)).to be false
-    end
-
-    it 'returns false when not logged in' do
-      allow(helper).to receive(:current_user).and_return(nil)
-      expect(helper.current_player_white?(game)).to be false
-    end
+  after do
+    Current.reset
   end
 
-  describe '#current_player_black?' do
-    it 'returns true when current user is black player' do
-      allow(helper).to receive(:current_user).and_return(other_user)
-      expect(helper.current_player_black?(game)).to be true
+  describe '#turn_text' do
+    let(:position) { Chess::Position.from_fen(game.fen) }
+
+    context 'when current player is to move' do
+      it 'returns "Your turn"' do
+        expect(helper.turn_text(game, position)).to eq("Your turn")
+      end
     end
 
-    it 'returns false when current user is not black player' do
-      expect(helper.current_player_black?(game)).to be false
+    context 'when current player is not to move' do
+      before do
+        game.update!(fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1")
+      end
+
+      it 'returns the side to move' do
+        position = Chess::Position.from_fen(game.fen)
+        expect(helper.turn_text(game, position)).to eq("Black's turn")
+      end
     end
 
-    it 'returns false when not logged in' do
-      allow(helper).to receive(:current_user).and_return(nil)
-      expect(helper.current_player_black?(game)).to be false
+    context 'when in a solo game' do
+      let(:solo_game) { Game.create!(white_user: user, black_user: user) }
+
+      before do
+        Current.game = solo_game
+      end
+
+      it 'returns the side to move, not "Your turn"' do
+        position = Chess::Position.from_fen(solo_game.fen)
+        expect(helper.turn_text(solo_game, position)).to eq("White's turn")
+      end
+
+      it 'shows Black\'s turn after white moves' do
+        solo_game.update!(fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1")
+        position = Chess::Position.from_fen(solo_game.fen)
+        expect(helper.turn_text(solo_game, position)).to eq("Black's turn")
+      end
+    end
+
+    context 'when not logged in' do
+      before do
+        Current.user = nil
+      end
+
+      it 'returns the side to move' do
+        expect(helper.turn_text(game, position)).to eq("White's turn")
+      end
     end
   end
 end

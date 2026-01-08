@@ -5,6 +5,10 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  include CurrentHelpers
+
+  before_action :set_current_user
+
   helper_method :current_user, :logged_in?
 
   def current_user
@@ -21,5 +25,11 @@ class ApplicationController < ActionController::Base
     return if logged_in?
 
     redirect_to sign_in_path, alert: "Please sign in"
+  end
+
+  private
+
+  def set_current_user
+    Current.user = current_user
   end
 end

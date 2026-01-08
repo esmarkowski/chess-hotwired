@@ -23,7 +23,7 @@ module Games
         to_sq = move_uci[2..3]
 
         # Update the "from" square (now empty)
-        Turbo::StreamsChannel.broadcast_update_to(
+        Turbo::StreamsChannel.broadcast_replace_to(
           game,
           target: "square_#{game.id}_#{from_sq}",
           html: ApplicationController.render(
@@ -33,7 +33,7 @@ module Games
         )
 
         # Update the "to" square (with the piece and animation)
-        Turbo::StreamsChannel.broadcast_update_to(
+        Turbo::StreamsChannel.broadcast_replace_to(
           game,
           target: "square_#{game.id}_#{to_sq}",
           html: ApplicationController.render(
@@ -43,14 +43,14 @@ module Games
         )
 
         # If move resulted in check, update the king's square to show check indicator
-        if game.status == 'check'
-          king_to_find = position.side_to_move == :white ? 'K' : 'k'
-          ('a'..'h').each do |file|
+        if game.status == "check"
+          king_to_find = position.side_to_move == :white ? "K" : "k"
+          ("a".."h").each do |file|
             (1..8).each do |rank|
               king_sq = "#{file}#{rank}"
               king_piece = position.piece_at(king_sq)
               if king_piece&.to_s == king_to_find
-                Turbo::StreamsChannel.broadcast_update_to(
+                Turbo::StreamsChannel.broadcast_replace_to(
                   game,
                   target: "square_#{game.id}_#{king_sq}",
                   html: ApplicationController.render(

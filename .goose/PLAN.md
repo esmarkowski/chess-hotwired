@@ -1,4 +1,395 @@
-# Multiplayer Chess (Rails) — PLAN
+# Game Status Management & Current Pattern — PLAN
+
+**Date:** January 8, 2026  
+**Status:** Draft for Review
+
+---
+
+## 1) Problem Statement
+
+The user requests two enhancements to the chess application:
+
+1. **Game Status Management:** Add convenience methods to the Game model (`check?`, `checkmate?`, `stalemate?`, `in_play?`, `resigned?`) by converting the `status` field into a proper ActiveRecord enum with associated query methods.
+
+2. **Current Pattern Implementation:** Implement Rails' Current pattern to provide `current_player` (a contextual `Player` decorator around `User` with game-specific methods like `white?`) and `current_game` helpers throughout controllers and views, following modern Rails conventions and the patterns described in model-agent.
+
+---
+
+## 2) Assumptions & Constraints
+
+### Assumptions
+- The Game model already has a `status` string field (currently storing values like "active", "check", "checkmate", "stalemate")
+- The `Games::SubmitMove` service currently derives status values ("active", "check", "checkmate", "stalemate")
+- There is no `resigned?` status currently being set (needs to be added)
+- The application uses Hotwire (Turbo + Stimulus) with Slim templates
+- Following Rails 8 conventions with rich domain models
+- The Current pattern should be threadsafe and request-scoped as per Rails conventions
+- Tests are using RSpec (based on `spec/` directory structure)
+
+### Constraints
+- Must maintain backward compatibility with existing `status` string values in the database
+- Status changes should continue to work through `Games::SubmitMove` service
+- Resignation logic needs controller endpoint and UI integration
+- Current pattern should not add significant complexity to existing code
+
+### Open Questions
+- Should resignation be allowed at any time, or only when it's a player's turn?
+- Should resigned games track which player resigned and when?
+- Do we need a `Player` decorator class, or can we add methods directly to User in game context?
+- Should `current_player` be nil when viewing a game you're not playing in?
+- Is the Player concept worth the added complexity, or should we keep simpler helper methods?
+
+---
+
+## 3) High-Level Approach / Architecture Options
+
+### Option A: Enum + Current Pattern with Player Decorator (Recommended)
+
+**Game Status:**
+- Convert `status` to ActiveRecord enum with values: `active`, `check`, `checkmate`, `stalemate`, `resigned`
+- Auto-generates predicate methods: `game.active?`, `game.check?`, `game.checkmate?`, `game.stalemate?`, `game.resigned?`
+- Add custom `in_play?` method (combines active? and check?)
+- Add `resigned_by_user_id` column to track who resigned
+- Update `Games::SubmitMove` to set enum values
+
+**Current Pattern:**
+- Create `app/models/current.rb` extending `ActiveSupport::CurrentAttributes`
+- Add `attribute :user, :game, :player` to Current
+- Create `app/models/player.rb` decorator wrapping User with game context
+- Implement `Player#white?`, `Player#black?`, `Player#side`, `Player#turn?` methods
+- Set Current attributes in `ApplicationController` via before_action
+- Create `current_player`, `current_game` helper methods
+
+**Pros:**
+- Follows Rails conventions precisely (enum + Current pattern)
+- Player decorator cleanly separates game-context behavior from User model
+- Type-safe with proper enum scoping
+- Highly testable with isolated Player decorator
+- Matches model-agent patterns exactly
+
+**Cons:**
+- Additional Player class adds conceptual overhead
+- Requires setting up Current in multiple controllers
+- More code to maintain
+
+### Option B: Enum + Simple Helpers (Simpler Alternative)
+
+**Game Status:** Same as Option A
+
+**Context Management:**
+- Skip Player decorator entirely
+- Add `current_game` helper in controllers/views
+- Add game-context methods directly to User model or as helper methods
+- Use instance variables `@current_game` instead of Current attributes
+
+**Pros:**
+- Simpler to understand and implement
+- Less indirection, easier to debug
+- No need for Current setup
+
+**Cons:**
+- Doesn't follow model-agent Current pattern recommendation
+- Mixes game-context logic into User model or helpers
+- Not threadsafe by design
+- Less aligned with modern Rails practices
+
+### Recommendation: Option A
+
+While Option A requires more setup, it:
+1. Follows modern Rails conventions with Current pattern
+2. Aligns with model-agent skill guidance
+3. Provides cleaner separation of concerns with Player decorator
+4. Sets foundation for future game-context features (e.g., permissions, game-specific actions)
+5. Is threadsafe and request-scoped by design
+
+---
+
+## 4) Major Workstreams / Epics
+
+### Epic 1: Game Status Enum Implementation
+**Description:** Convert the `status` field to an ActiveRecord enum and add convenience methods.
+
+**Intended Outcome:**
+- Game model has proper enum for status with predicate methods
+- `game.active?`, `game.check?`, `game.checkmate?`, `game.stalemate?`, `game.resigned?` all work
+- `game.in_play?` returns true for active or check states
+- Tests cover all status states and transitions
+
+**Dependencies:** None (foundational)
+
+**Tasks (high-level):**
+- Add enum definition to Game model
+- Implement `in_play?` custom method
+- Update existing tests to use enum methods instead of string comparisons
+- Validate that `Games::SubmitMove` correctly sets enum values
+
+### Epic 2: Resignation Feature
+**Description:** Add ability for players to resign from a game with proper tracking.
+
+**Intended Outcome:**
+- Players can resign from games via controller action
+- `resigned_by_user_id` tracks who resigned
+- `resigned_at` timestamp captures when (via updated_at when status changes)
+- UI includes resign button/link
+- Turbo updates game view when resignation occurs
+
+**Dependencies:** Epic 1 (needs enum in place)
+
+**Tasks (high-level):**
+- Add migration for `resigned_by_user_id` column
+- Add `resign(user)` method to Game model
+- Create `GamesController#resign` endpoint
+- Add resign button to game view
+- Update GamesController to handle resign action
+- Add tests for resignation logic
+
+### Epic 3: Current Pattern Foundation
+**Description:** Implement Rails Current pattern with user and game context.
+
+**Intended Outcome:**
+- `Current.user` available throughout request lifecycle
+- `Current.game` available in game-related controllers
+- Threadsafe, request-scoped attributes
+- Controllers set Current attributes in before_actions
+- Tests can set Current attributes for isolated testing
+
+**Dependencies:** None (can be done in parallel with Epic 1)
+
+**Tasks (high-level):**
+- Create `app/models/current.rb` with user and game attributes
+- Update ApplicationController to set `Current.user` from session
+- Update GamesController to set `Current.game` from params
+- Update MovesController to set `Current.game` from params
+- Add tests demonstrating Current usage
+
+### Epic 4: Player Decorator Implementation
+**Description:** Create Player decorator to encapsulate user behavior in game context.
+
+**Intended Outcome:**
+- `Player` class wraps User with game reference
+- `player.white?` and `player.black?` work correctly
+- `player.side` returns `:white`, `:black`, or `nil`
+- `player.turn?` checks if it's player's turn based on FEN
+- `player.can_move?` combines player and turn checks
+- Current.player returns Player instance when in game context
+
+**Dependencies:** Epic 3 (needs Current pattern)
+
+**Tasks (high-level):**
+- Create `app/models/player.rb` decorator
+- Implement `white?`, `black?`, `side`, `turn?`, `can_move?` methods
+- Add Player to Current attributes
+- Create helper method `current_player` that returns `Current.player`
+- Refactor existing `side_for(user)` logic to use Player
+- Add comprehensive Player tests
+
+### Epic 5: Controller & View Refactoring
+**Description:** Update controllers and views to use Current pattern and new enum methods.
+
+**Intended Outcome:**
+- Controllers use `current_game` and `current_player` instead of instance variables
+- Views access `current_player.white?` and `current_game.in_play?`
+- Status checks use enum predicates (`game.checkmate?`) instead of string comparisons
+- Code is cleaner and more Rails-idiomatic
+
+**Dependencies:** Epic 1, 3, 4 (needs enum, Current, and Player)
+
+**Tasks (high-level):**
+- Update GamesController to use `current_game`
+- Update MovesController to use `current_player` and `current_game`
+- Refactor game views to use enum methods and current helpers
+- Update JavaScript/Stimulus controllers if needed
+- Ensure all game-related authorization uses current_player
+- Update/add tests for refactored code
+
+---
+
+## 5) Risks & Open Questions
+
+### Risks
+
+**Risk 1: Breaking Existing Functionality**
+- Changing from string comparisons to enum methods could break existing code
+- **Mitigation:** Comprehensive test coverage before and after, careful grep for all status references
+
+**Risk 2: Current Pattern Complexity**
+- Introducing Current + Player might be over-engineering for current needs
+- **Mitigation:** Implement incrementally, Epic 3 before 4 allows pause for feedback
+
+**Risk 3: Turbo Stream Updates**
+- Status changes need to trigger proper Turbo updates for real-time gameplay
+- **Mitigation:** Ensure MoveRecord callbacks continue to work, test real-time updates
+
+**Risk 4: Multi-player Context**
+- Solo games (same user is both white and black) need special handling in Player
+- **Mitigation:** Test solo game scenarios explicitly, handle in Player#side logic
+
+### Open Questions
+
+1. **Resignation Restrictions:** Can players resign at any time, or only on their turn?
+   - **Recommendation:** Allow resignation at any time (chess convention)
+
+2. **Resignation Tracking:** Should we create a `Resignation` state record (like Closure in model-agent examples) instead of just a status?
+   - **Recommendation:** Start simple with `resigned_by_user_id` column, can refactor to state record later if needed
+
+3. **Player Complexity:** Is Player decorator worth it, or should we keep simpler helper methods?
+   - **Recommendation:** Yes, worth it for clean separation and future extensibility
+
+4. **View Access:** Should views have direct access to `current_player` and `current_game`, or should we pass explicitly?
+   - **Recommendation:** Make available as helpers for convenience, matching Rails conventions
+
+5. **Other Status Values:** Are there other game states we should support? (draw offer, timeout, abandoned)
+   - **Recommendation:** Start with requested states, add others as needed
+
+---
+
+## 6) Recommendations for Next Steps
+
+### For the Project Manager:
+
+1. **Review and Approve Plan:** Ensure this plan aligns with user intent and project direction
+
+2. **Break Down into Features:**
+   - Each epic above could become a feature file in `.goose/features/`
+   - Epic 5 (refactoring) could be merged with earlier epics
+
+3. **Coordinate Specialized Agents:**
+   - **@model-agent:** Game enum, Player decorator, Current model
+   - **@migration-agent:** Add `resigned_by_user_id` column
+   - **@crud-agent:** Add resign controller action
+   - **@turbo-agent:** Ensure real-time updates for status changes
+   - **@test-agent:** Comprehensive test coverage throughout
+
+4. **Sequence Implementation:**
+   ```
+   Phase 1: Foundations
+   - Epic 1 (Game Status Enum)
+   - Epic 3 (Current Pattern)
+   
+   Phase 2: Features
+   - Epic 2 (Resignation) - can start after Epic 1
+   - Epic 4 (Player Decorator) - needs Epic 3
+   
+   Phase 3: Integration
+   - Epic 5 (Refactoring) - needs all previous epics
+   ```
+
+5. **Consider Iteration Points:**
+   - After Epic 1: Validate enum approach with user
+   - After Epic 3: Validate Current pattern approach before Player decorator
+   - After Epic 4: Get user feedback on Player API before widespread refactoring
+
+### For the User:
+
+1. **Clarify Open Questions:**
+   - Confirm resignation rules (anytime vs. only on turn)
+   - Approve Player decorator approach vs. simpler helpers
+   - Identify any other game states to support
+
+2. **Review Priority:**
+   - Are status enums and basic convenience methods sufficient initially?
+   - Is Current pattern + Player decorator required now, or can it be deferred?
+   - Should resignation feature be MVP or include additional UI/UX?
+
+3. **Provide Examples:**
+   - Share any specific controller or view code where you envision using `current_player.white?`
+   - Clarify what other "game context" behavior Player should provide beyond color checking
+
+---
+
+## Appendix: Key Technical Details
+
+### Game Enum Definition
+```ruby
+# app/models/game.rb
+class Game < ApplicationRecord
+  enum :status, {
+    active: "active",
+    check: "check",
+    checkmate: "checkmate",
+    stalemate: "stalemate",
+    resigned: "resigned"
+  }, default: :active
+
+  def in_play?
+    active? || check?
+  end
+  
+  def over?
+    checkmate? || stalemate? || resigned?
+  end
+end
+```
+
+### Current Pattern Structure
+```ruby
+# app/models/current.rb
+class Current < ActiveSupport::CurrentAttributes
+  attribute :user, :game, :player
+  
+  def player
+    @player ||= Player.new(user: user, game: game) if user && game
+  end
+end
+
+# app/controllers/application_controller.rb
+class ApplicationController < ActionController::Base
+  before_action :set_current_user
+  
+  private
+  
+  def set_current_user
+    Current.user = current_user
+  end
+end
+```
+
+### Player Decorator
+```ruby
+# app/models/player.rb
+class Player
+  attr_reader :user, :game
+  
+  def initialize(user:, game:)
+    @user = user
+    @game = game
+  end
+  
+  def white?
+    game.white_user_id == user.id
+  end
+  
+  def black?
+    game.black_user_id == user.id
+  end
+  
+  def side
+    return :white if white?
+    return :black if black?
+    nil
+  end
+  
+  def turn?
+    return false unless side
+    position = Chess::Position.from_fen(game.fen)
+    position.side_to_move == side
+  end
+  
+  def can_move?
+    side.present? && turn?
+  end
+end
+```
+
+---
+
+**End of Plan**
+
+
+---
+---
+
+# ARCHIVED: Previous Plan (Multiplayer Chess)
 
 ## 1) Problem Statement
 

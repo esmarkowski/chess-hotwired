@@ -1,15 +1,15 @@
-.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share" data-share-game-id-value=@game.id
+.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share" data-share-game-id-value=current_game.id
   .flex.flex-wrap.items-center.justify-between.gap-3.py-4
     .flex.min-w-0.flex-1
       div 
-        h1.truncate.text-sm.font-medium.text-slate-700 Game ##{@game.id}
+        h1.truncate.text-sm.font-medium.text-slate-700 Game ##{current_game.id}
         div.text-xs.text-slate-500.items-center.gap-1
-          - if @game.white_user_id == current_user.id && @game.black_user_id == current_user.id
+          - if current_game.solo?
             | solo (playing both)
           - else
-            = (@viewer_side || "spectator")
+            = (current_player&.side&.to_s || "spectator")
 
-    div.flex.shrink-0 = render "turn_indicator", game: @game, position: @position
+    div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
 
     .relative.flex.items-center.gap-2.shrink-0
       button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.border.border-slate-300.bg-slate-100.text-slate-700.hover:bg-slate-50 type="button" data-action="share#toggleMenu" aria-label="Options"
@@ -28,18 +28,24 @@
         button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.hover:bg-slate-50 type="button" data-action="share#toggleMoves"
           i.fa-duotone.fa-chess-clock
           span Moves
+        - if current_game.in_play? && current_player&.side
+          .border-t.border-slate-200.my-1
+          = form_with url: resign_game_path(current_game), method: :post, data: { turbo_confirm: "Are you sure you want to resign?" }, class: "contents" do
+            button.flex.w-full.items-center.gap-2.px-4.py-2.text-left.text-sm.text-red-600.hover:bg-red-50 type="submit"
+              i.fa-duotone.fa-flag
+              span Resign
 
       .text-xs.text-slate-500.ml-2 data-share-target="status"
 
-  = turbo_stream_from @game
+  = turbo_stream_from current_game
 
-  - if @game.black_user_id.blank? && @game.white_user_id != current_user.id
-    = form_with url: join_game_path(@game), method: :post do
+  - if current_game.black_user_id.blank? && !current_player&.white?
+    = form_with url: join_game_path(current_game), method: :post do
       button.mb-4.inline-flex.w-fit.rounded-md.border.border-slate-300.bg-white.px-4.py-2.text-sm.hover:bg-slate-50 type="submit" Join as black
 
   .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden
 
-    = render "board", game: @game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
+    = render "board", game: current_game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
 
   .mt-4.hidden data-share-target="moves"
-    = render "moves", game: @game
+    = render "moves", game: current_game

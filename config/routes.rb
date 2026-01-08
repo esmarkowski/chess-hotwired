@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   resources :games, only: %i[create show] do
     member do
       post :join
+      post :resign
       get :legal_moves
       get :export
     end

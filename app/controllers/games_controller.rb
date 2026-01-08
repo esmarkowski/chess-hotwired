@@ -1,5 +1,6 @@
 class GamesController < ApplicationController
   before_action :require_login!
+  before_action :set_current_game, only: %i[show legal_moves export resign]
 
   def create
     game = Game.new(white_user: current_user)
@@ -13,13 +14,12 @@ class GamesController < ApplicationController
   end
 
   def show
-    @game = Game.find(params[:id])
-    @position = Chess::Position.from_fen(@game.fen)
+    @position = Chess::Position.from_fen(current_game.fen)
 
-    @viewer_side = if @game.white_user_id == current_user.id && @game.black_user_id == current_user.id
+    @viewer_side = if current_player&.white? && current_player&.black?
       "white"
     else
-      @game.side_for(current_user)&.to_s
+      current_player&.side&.to_s
     end
   end
 
@@ -41,33 +41,46 @@ class GamesController < ApplicationController
   end
 
   def legal_moves
-    game = Game.find(params[:id])
-    position = Chess::Position.from_fen(game.fen)
+    position = Chess::Position.from_fen(current_game.fen)
 
-    side = if game.white_user_id == current_user.id && game.black_user_id == current_user.id
-      position.side_to_move
-    else
-      game.side_for(current_user)
-    end
-
-    unless side
+    unless current_player&.side
       render json: { error: "not a player" }, status: :forbidden
       return
     end
 
     # Only allow moves if it's the player's turn
-    if position.side_to_move != side
+    unless current_player.turn?
       render json: { from: params[:sq], moves: [] }
       return
     end
 
     sq = params[:sq].to_s
-    moves = Chess::Rules.legal_moves(position, sq, side: side)
+    moves = Chess::Rules.legal_moves(position, sq, side: current_player.side)
     render json: { from: sq, moves: moves.map { |m| { to: m.to.to_s, promotion: m.promotion.presence } } }
   end
 
   def export
-    game = Game.find(params[:id])
-    render json: { fen: game.fen }
+    render json: { fen: current_game.fen }
+  end
+
+  def resign
+    unless current_player&.side
+      redirect_to game_path(current_game), alert: "You are not a player in this game"
+      return
+    end
+
+    if current_game.over?
+      redirect_to game_path(current_game), alert: "Game is already over"
+      return
+    end
+
+    current_game.resign(current_user)
+    redirect_to game_path(current_game), notice: "You have resigned"
+  end
+
+  private
+
+  def set_current_game
+    Current.game = Game.find(params[:id])
   end
 end

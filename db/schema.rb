@@ -10,17 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_071906) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_08_091805) do
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
     t.text "fen", null: false
     t.integer "lock_version", default: 0, null: false
+    t.integer "resigned_by_user_id"
     t.string "result"
     t.string "status", default: "active", null: false
     t.datetime "updated_at", null: false
     t.integer "white_user_id", null: false
     t.index ["black_user_id"], name: "index_games_on_black_user_id"
+    t.index ["resigned_by_user_id"], name: "index_games_on_resigned_by_user_id"
     t.index ["white_user_id"], name: "index_games_on_white_user_id"
   end
 
@@ -47,6 +49,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_071906) do
   end
 
   add_foreign_key "games", "users", column: "black_user_id"
+  add_foreign_key "games", "users", column: "resigned_by_user_id"
   add_foreign_key "games", "users", column: "white_user_id"
   add_foreign_key "move_records", "games"
   add_foreign_key "move_records", "users"

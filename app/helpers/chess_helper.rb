@@ -58,4 +58,23 @@ module ChessHelper
     else "In play"
     end
   end
+
+  def square_check_class(game, sq, piece, position)
+    return "" unless game.status == "check"
+    king_to_find = position.side_to_move == :white ? "K" : "k"
+    piece&.to_s == king_to_find ? " square--check" : ""
+  end
+
+  def square_z_index(sq, viewer_side)
+    rank = sq[1].to_i
+    viewer_side == "white" ? (9 - rank) : rank
+  end
+
+  def piece_animation_class(animate)
+    animate ? "fa-bounce" : ""
+  end
+
+  def piece_animation_style(animate)
+    animate ? "--fa-animation-iteration-count: 1;" : ""
+  end
 end

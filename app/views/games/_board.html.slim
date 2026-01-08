@@ -3,7 +3,7 @@
 - ranks = viewer_side == "black" ? (1..8).to_a : (8).downto(1).to_a
 - king_in_check_sq = nil
 - last_move_to = last_move_uci ? last_move_uci[-2..-1] : nil
-- if game.status == 'check'
+- if game.check?
   - king_to_find = position.side_to_move == :white ? 'K' : 'k'
   - files.product(ranks).each do |file, rank|
     - sq = "#{file}#{rank}"
@@ -29,12 +29,7 @@
       - files.each_with_index do |file, file_index|
         - sq = "#{file}#{rank}"
         - piece = position.piece_at(sq)
-        - color = chess_square_color(file, rank)
-        - check_class = (sq == king_in_check_sq) ? ' square--check' : ''
-        - animate_class = (sq == last_move_to) ? ' square--just-moved' : ''
-        - z_index = viewer_side == "white" ? (9 - rank) : rank
-        button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-action="board#clickSquare" id="square_#{game.id}_#{sq}" style="z-index: #{z_index};"
-          = render "square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to), viewer_side: viewer_side
+        = render "square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to), viewer_side: viewer_side
 
   / hidden move form
   = form_with url: game_moves_path(game), method: :post, data: { board_target: "form", turbo: true } do

@@ -1,20 +1,13 @@
 module ApplicationHelper
-  def current_player_white?(game)
-    return false unless current_user
-    game.white_user_id == current_user.id
-  end
-
-  def current_player_black?(game)
-    return false unless current_user
-    game.black_user_id == current_user.id
-  end
-
   def turn_text(game, position)
     side_to_move = position.side_to_move
-    return "#{side_to_move.to_s.capitalize}'s turn" unless current_user
 
-    if (side_to_move == :white && current_player_white?(game)) ||
-       (side_to_move == :black && current_player_black?(game))
+    # For solo games, always show which side's turn it is
+    return "#{side_to_move.to_s.capitalize}'s turn" if game.solo?
+
+    # For non-solo games, show "Your turn" only if it's the current player's turn
+    player = Current.player
+    if player&.turn?
       "Your turn"
     else
       "#{side_to_move.to_s.capitalize}'s turn"
