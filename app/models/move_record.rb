@@ -11,8 +11,10 @@ class MoveRecord < ApplicationRecord
   private
 
   def broadcast_game_update
-    # Store last move UCI in game for animation
-    game.update_column(:last_move_uci, uci) if game.respond_to?(:last_move_uci)
-    Games::BroadcastGameUpdateJob.perform_later(game_id, uci)
+    # Get the previous move's UCI for clearing animation
+    previous_move = game.move_records.where.not(id: id).order(:ply).last
+    previous_uci = previous_move&.uci
+
+    Games::BroadcastGameUpdateJob.perform_later(game_id, uci, previous_uci)
   end
 end

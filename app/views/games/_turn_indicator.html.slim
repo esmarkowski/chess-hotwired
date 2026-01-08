@@ -1,18 +1,32 @@
 -# locals: game:, position:
-div.turn-indicator.flex.grow-1.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
-  - if game.checkmate?
-    span.turn-indicator__game-over.font-semibold.text-slate-500
-        Checkmate! Game over.
-  - elsif game.stalemate?
-    span.turn-indicator__game-over.font-semibold.text-slate-500
-        Stalemate! Game over.
-  - elsif game.resigned?
-    span.turn-indicator__game-over.font-semibold.text-slate-500
-        Resigned! Game over.
-  - else
+div.turn-indicator.flex.grow-1.items-center.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
+  - unless game.over?
     span.turn-indicator__player.font-semibold.text-slate-500.px-3.py-1.border.border-slate-200.rounded-xl.bg-slate-100.flex.items-center data-turn-indicator-target="indicator"
         i.fa-solid.fa-circle.text-slate-400.mr-1 class="text-[5px]" data-presence-target="indicator"
         span = turn_text(game, position)
-    - if game.check?
-      div.turn-indicator__check.text-red-200.bg-red-500.rounded-md.px-2.py-1.font-bold.text-sm/6.h-8
-        = "Check!"
+  - if game.checkmate?
+    div.flex.items-center.gap-2 data-controller="confetti"
+      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-green-100.px-3.py-1.border.border-yellow-600.rounded-xl.select-none
+        | Checkmate!
+  - elsif game.stalemate?
+    div.flex.items-center.gap-2
+      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-gray-100.px-3.py-1.border.border-slate-400.rounded-xl.select-none
+        | Stalemate!
+
+  - elsif game.resigned?
+    div.flex.items-center.gap-2
+      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-orange-100.px-3.py-1.border.border-red-200.rounded-xl.select-none
+        | Resigned!
+
+  - elsif game.check?
+      div.turn-indicator__check.text-red-200.bg-red-500.rounded-md.px-2.py-1.font-bold.text-sm/6.h-8.select-non
+        | Check!
+  - else
+    / no additional status
+  
+  - if game.over?
+    = form_with url: games_path, method: :post, class: "inline" do |f|
+      = f.hidden_field :mode, value: (game.solo? ? "solo" : "multiplayer")
+      button.inline-flex.items-center.gap-1.rounded-md.bg-orange-600.px-3.py-1.text-sm.font-semibold.text-white.hover:bg-orange-700 type="submit"
+        i.fa-solid.fa-plus
+        | New Game

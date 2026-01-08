@@ -87,6 +87,23 @@ export default class extends Controller {
     }
 
     const json = await response.json()
+    
+    // If no legal moves and the game is in check, shake the piece
+    if (json.moves && json.moves.length === 0) {
+      const isCheck = document.querySelector('.turn-indicator__check')
+      if (isCheck) {
+        const squareEl = this.findSquareEl(sq)
+        const pieceEl = squareEl?.querySelector('.piece')
+        if (pieceEl) {
+          pieceEl.classList.add('fa-shake')
+          pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+          setTimeout(() => {
+            pieceEl.classList.remove('fa-shake')
+            pieceEl.style.removeProperty('--fa-animation-iteration-count')
+          }, 500)
+        }
+      }
+    }
 
     // Payload shape:
     // { from: "e7", moves: [ { to: "e8", promotion: "q" }, { to: "e8", promotion: "r" }, ... ] }
