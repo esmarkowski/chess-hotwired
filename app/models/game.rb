@@ -18,11 +18,10 @@ class Game < ApplicationRecord
   validates :fen, presence: true
   validates :status, presence: true
   validates :share_hash, uniqueness: true, allow_nil: true
-  validates :mode, inclusion: { in: %w[solo multiplayer] }
+  validates :mode, presence: true, inclusion: { in: %w[solo multiplayer] }
 
   before_validation :set_default_fen
-  before_validation :set_mode
-  before_validation :generate_share_hash, on: :create
+  before_create :generate_share_hash
 
   # Use share_hash in URLs instead of ID
   def to_param
@@ -70,13 +69,6 @@ class Game < ApplicationRecord
 
   def set_default_fen
     self.fen = START_FEN if fen.blank?
-  end
-
-  def set_mode
-    # Auto-detect mode based on white_user and black_user
-    if mode.blank? && white_user_id.present?
-      self.mode = (white_user_id == black_user_id) ? "solo" : "multiplayer"
-    end
   end
 
   def generate_share_hash

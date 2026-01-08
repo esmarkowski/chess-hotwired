@@ -67,7 +67,7 @@ RSpec.describe Player do
     end
 
     context "solo game (same user for both sides)" do
-      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user) }
+      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user, mode: "solo") }
 
       it "returns the side to move (white at start)" do
         player = Player.new(user: white_user, game: solo_game)
@@ -120,7 +120,7 @@ RSpec.describe Player do
     end
 
     context "solo game" do
-      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user) }
+      let(:solo_game) { Game.create!(white_user: white_user, black_user: white_user, mode: "solo") }
       let(:player) { Player.new(user: white_user, game: solo_game) }
 
       it "returns true regardless of whose turn it is" do

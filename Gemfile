@@ -74,6 +74,4 @@ group :development do
   gem "web-console"
 end
 
-gem "redis", "~> 5.4"
-
 gem "pagy", "~> 43.2"

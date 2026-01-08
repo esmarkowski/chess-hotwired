@@ -2,4 +2,4 @@
 	.text-sm.font-semibold.text-slate-700 Status
 	.text-sm.text-slate-900 = game_status_label(game)
 	- if game.result.present?
-		.text-sm.text-slate-600 (#{game.result})
+		.text-sm.text-slate-600 | (#{game.result})

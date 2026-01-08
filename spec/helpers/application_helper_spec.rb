@@ -35,7 +35,7 @@ RSpec.describe ApplicationHelper, type: :helper do
     end
 
     context 'when in a solo game' do
-      let(:solo_game) { Game.create!(white_user: user, black_user: user) }
+      let(:solo_game) { Game.create!(white_user: user, black_user: user, mode: "solo") }
 
       before do
         Current.game = solo_game
