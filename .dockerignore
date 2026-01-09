@@ -51,16 +51,14 @@
 /.dockerignore
 /Dockerfile*
 
-# Ignore test and spec files
+# Ignore test/spec (not needed in prod image)
 /test/
 /spec/
 
-# Ignore database files
+# Ignore local DB files
 /db/*.sqlite3
 /db/*.sqlite3-*
 
-# Ignore documentation
+# Ignore docs and other large local-only folders
 /docs/
-
-# Ignore chrome driver
 /chrome/

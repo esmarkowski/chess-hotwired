@@ -6,67 +6,33 @@ app = 'chess-hotwired'
 primary_region = 'iad'
 console_command = '/rails/bin/rails console'
 
-# Mount persistent volume for SQLite databases
-[mounts]
-  source = 'chess_data'
-  destination = '/mnt/chess_data'
-  initial_size = '3gb'
+#
 
-# Environment variables for Rails production
+[processes]
+  app = "./bin/rails server"
+
+
 [env]
-  PORT = '3000'
-  RAILS_LOG_LEVEL = 'info'
-  RAILS_LOG_TO_STDOUT = '1'
-  RAILS_SERVE_STATIC_FILES = '1'
-  
-  # Solid Queue, Cache, Cable use SQLite on mounted volume
-  SOLID_QUEUE_IN_PUMA = 'true'
-  SOLID_CABLE_IN_PUMA = 'true'
+  PORT = "8080"
+[mounts]
+  source = "chess_data"
+  destination = "/data"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1GB"
+  auto_extend_size_limit = "10GB"
 
-# HTTP service configuration
-[[services]]
-  protocol = 'tcp'
-  internal_port = 3000
-  processes = ['app']
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
 
-  # HTTP handler
-  [[services.ports]]
-    port = 80
-    handlers = ['http']
-    force_https = true
-
-  # HTTPS handler
-  [[services.ports]]
-    port = 443
-    handlers = ['tls', 'http']
-
-  # Concurrent requests
-  [services.concurrency]
-    type = 'connections'
-    hard_limit = 1000
-    soft_limit = 1000
-
-  # Health check using Rails /up endpoint
-  [[services.tcp_checks]]
-    interval = '15s'
-    timeout = '2s'
-    grace_period = '10s'
-
-  [[services.http_checks]]
-    interval = '30s'
-    timeout = '5s'
-    grace_period = '10s'
-    method = 'get'
-    path = '/up'
-    protocol = 'http'
-    tls_skip_verify = false
-
-# VM resources - 256MB RAM (free tier)
-[[vm]]
-  size = 'shared-cpu-1x'
-  memory = '512mb'
-  cpus = 1
-
-# To upgrade to 512MB RAM later, change memory to '512mb' and run:
-# fly scale memory 512 --app chess-hotwired
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    timeout = "2s"
+    path = "/up"
 
