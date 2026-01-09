@@ -6,10 +6,6 @@ app = 'chess-hotwired'
 primary_region = 'iad'
 console_command = '/rails/bin/rails console'
 
-# Use GitHub Container Registry (public package)
-[build]
-  image = 'ghcr.io/esmarkowski/chess-hotwired'
-
 # Mount persistent volume for SQLite databases
 [mounts]
   source = 'chess_data'
