@@ -45,7 +45,22 @@
 
 # Ignore development files
 /.devcontainer
+/.goose
 
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Ignore test and spec files
+/test/
+/spec/
+
+# Ignore database files
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Ignore documentation
+/docs/
+
+# Ignore chrome driver
+/chrome/
