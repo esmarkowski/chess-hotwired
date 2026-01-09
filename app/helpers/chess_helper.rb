@@ -22,22 +22,28 @@ module ChessHelper
     chess_piece_from_fen(fen)
   end
 
-  def chess_piece_from_fen(fen)
+  def chess_piece_from_fen(fen, classes: [])
     return "".html_safe if fen.blank?
 
-    fa_classes = PIECE_FA_CLASSES[fen]
-    return "".html_safe unless fa_classes
+    piece = PIECE_FA_CLASSES[fen]
 
-    white = fen == fen.upcase
-    # White pieces are uppercase, black pieces are lowercase
-    styling = unless white
-      "--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
-    else
+    # uppercase are white pieces
+    side = fen == fen.dup.upcase ? :white : :black
+
+    piece_icon(piece, side: side, classes: classes)
+  end
+
+  def piece_icon(piece, side: :white, classes: [], style: nil)
+    white = side.to_sym == :white
+    style = if white
       "--fa-primary-color: #000000; --fa-secondary-color: #f8f8f8; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
+    else
+      "--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
     end
-    color_class = white ? "piece--white" : "piece--black"
 
-    "<i class=\"#{PIECE_PREFIX} #{fa_classes} #{color_class}\" style=\"#{styling}\"></i>".html_safe
+    piece_color = white ? "piece--white" : "piece--black"
+    piece_classes = [ PIECE_PREFIX, piece, piece_color ]
+    tag.i(class: (piece_classes + classes).flatten.uniq.join(" "), style: style).html_safe
   end
 
   def chess_square_color(file, rank)
@@ -60,7 +66,7 @@ module ChessHelper
   end
 
   def square_check_class(game, sq, piece, position)
-    return "" unless game.status == "check"
+    return "" unless game.check?
     king_to_find = position.side_to_move == :white ? "K" : "k"
     piece&.to_s == king_to_find ? " square--check" : ""
   end
@@ -75,30 +81,16 @@ module ChessHelper
   end
 
   def piece_animation_style(animate)
-    animate ? "--fa-animation-iteration-count: 1;" : ""
+    animate ? "--fa-animation-iteration-count: 3;" : ""
   end
 
   def captured_piece_stack(fen)
-    return "".html_safe if fen.blank?
-
-    fa_piece_classes = PIECE_FA_CLASSES[fen]
-    return "".html_safe unless fa_piece_classes
-
-    white = fen == fen.upcase
-    # Styling for the piece icon
-    piece_styling = unless white
-      "--fa-primary-color: #666; --fa-secondary-color: #000; --fa-primary-opacity: 1; --fa-secondary-opacity: 1;"
-    else
-      "--fa-primary-color: #000000; --fa-secondary-color: #f8f8f8; --fa-primary-opacity: 0.6; --fa-secondary-opacity: 1;"
-    end
-    color_class = white ? "piece--white" : "piece--black"
-
+    piece = chess_piece_from_fen(fen, classes: [ "fa-stack-1x" ])
     # Build the Font Awesome stack
-    <<~HTML.html_safe
-      <span class="fa-stack" style="font-size: 0.75em;">
-        <i class="#{PIECE_PREFIX} #{fa_piece_classes} #{color_class} fa-stack-1x" style="#{piece_styling}"></i>
-        <i class="fa-solid fa-ban fa-stack-2x" style="color: Tomato;"></i>
-      </span>
-    HTML
+    content = capture do
+      concat(piece)
+      concat(tag.i(class: "fa-solid fa-ban fa-stack-2x", style: "color: Tomato; opacity: 0.8;"))
+    end
+    tag.span(content, class: "fa-stack", style: "font-size: 0.75em;").html_safe
   end
 end
