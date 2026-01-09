@@ -1,0 +1,58 @@
+- # Sound Configuration Admin Page
+.max-w-4xl.mx-auto.p-6
+  .mb-6
+    .flex.items-center.justify-between.mb-4
+      div
+        h1.text-2xl.font-bold.text-slate-800.dark:text-slate-200 Sound Configuration
+        p.text-sm.text-slate-600.dark:text-slate-400.mt-2 
+          | Configure sound timings for chess events. All sounds come from: 
+          code.bg-slate-100.dark:bg-slate-800.px-2.py-1.rounded.text-xs= @sprite_url
+      button.px-4.py-2.bg-blue-600.hover:bg-blue-700.text-white.text-sm.font-medium.rounded data-action="click->sound-admin#saveAsDefaults" data-sound-admin-target="saveButton" type="button"
+        i.fa.fa-save.mr-2
+        | Save as Defaults
+
+  .space-y-4 data-controller="sound-admin" data-sound-admin-sprite-url-value=@sprite_url
+    - @sound_events.each do |sound|
+      .bg-white.dark:bg-slate-800.rounded-lg.border.border-slate-200.dark:border-slate-700.p-4 data-sound-admin-target="soundCard" data-sound-id=sound.id data-action="mouseenter->sound-admin#startHoverPlay mouseleave->sound-admin#stopHoverPlay"
+        .flex.items-center.justify-between.mb-3
+          div
+            .flex.items-center.gap-2.mb-1
+              input.font-semibold.text-slate-800.dark:text-slate-200.bg-transparent.border.border-transparent.hover:border-slate-300.dark:hover:border-slate-600.focus:border-blue-500.dark:focus:border-blue-400.rounded.px-2.py-1.-ml-2 type="text" value=sound.name data-sound-admin-target="name" data-sound-id=sound.id data-action="change->sound-admin#updateSound blur->sound-admin#updateSound"
+            p.text-xs.text-slate-500.dark:text-slate-400= sound.description
+          
+          .flex.gap-2
+            button.px-3.py-1.bg-green-600.hover:bg-green-700.text-white.text-sm.rounded data-action="click->sound-admin#playSound" data-sound-name=sound.name type="button"
+              i.fa.fa-play.mr-1
+              | Play
+            button.px-3.py-1.bg-slate-200.hover:bg-slate-300.dark:bg-slate-700.dark:hover:bg-slate-600.text-slate-700.dark:text-slate-200.text-sm.rounded data-action="click->sound-admin#resetSound" data-sound-id=sound.id type="button"
+              i.fa.fa-rotate-left.mr-1
+              | Reset
+        
+        .grid.grid-cols-2.gap-4
+          div
+            label.block.text-xs.font-medium.text-slate-600.dark:text-slate-400.mb-1 
+              | Start Time (seconds)
+            .flex.items-center.gap-2
+              input.w-full.px-3.py-2.border.border-slate-300.dark:border-slate-600.rounded.bg-white.dark:bg-slate-900.text-slate-800.dark:text-slate-200 type="number" step="0.001" min="0" value=sound.start_time data-sound-admin-target="startTime" data-sound-id=sound.id data-action="change->sound-admin#updateSound"
+              span.text-xs.text-slate-500 s
+          
+          div
+            label.block.text-xs.font-medium.text-slate-600.dark:text-slate-400.mb-1 
+              | Duration (seconds)
+            .flex.items-center.gap-2
+              input.w-full.px-3.py-2.border.border-slate-300.dark:border-slate-600.rounded.bg-white.dark:bg-slate-900.text-slate-800.dark:text-slate-200 type="number" step="0.001" min="0.001" value=sound.duration data-sound-admin-target="duration" data-sound-id=sound.id data-action="change->sound-admin#updateSound"
+              span.text-xs.text-slate-500 s
+        
+        .mt-2.text-xs.text-slate-500.dark:text-slate-400 data-sound-admin-target="status" data-sound-id=sound.id
+          | Ready
+
+  .mt-8.p-4.bg-blue-50.dark:bg-blue-900/20.border.border-blue-200.dark:border-blue-800.rounded-lg
+    h3.font-semibold.text-blue-800.dark:text-blue-200.mb-2 💡 Tips
+    ul.text-sm.text-blue-700.dark:text-blue-300.space-y-1
+      li • Hover over any sound card to preview it automatically
+      li • Edit the name field directly - changes save automatically
+      li • Use an audio editor to find exact timestamps in your audio file
+      li • Changes are saved automatically and take effect immediately
+      li • Click "Play" to preview each sound with current settings
+      li • Use "Reset" to restore the default value from config/sounds.yml
+      li • All sounds use the same audio sprite file for optimal performance
