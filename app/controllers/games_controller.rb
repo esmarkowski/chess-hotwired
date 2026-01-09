@@ -16,7 +16,8 @@ class GamesController < ApplicationController
 
   def create
     game = Game.new(white_user: current_user)
-    game.black_user = current_user if params[:mode].to_s == "solo"
+    game.mode = params[:mode] if params[:mode].present?
+    game.black_user = current_user if game.solo?
 
     if game.save
       redirect_to game_path(game), notice: "Game created"
