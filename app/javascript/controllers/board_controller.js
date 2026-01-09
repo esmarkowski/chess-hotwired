@@ -68,6 +68,19 @@ export default class extends Controller {
       // Only allow moving if this is the player's piece and their turn
       if (!this.canMoveSelected) {
         console.log("Cannot move opponent's piece")
+        
+        // Shake the piece
+        const squareEl = this.findSquareEl(this.selectedFrom)
+        const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+        if (pieceEl) {
+          pieceEl.classList.add('fa-shake')
+          pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+          setTimeout(() => {
+            pieceEl.classList.remove('fa-shake')
+            pieceEl.style.removeProperty('--fa-animation-iteration-count')
+          }, 500)
+        }
+        
         document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
           detail: { reason: 'not_your_piece', square: sq } 
         }))
@@ -122,6 +135,18 @@ export default class extends Controller {
     
     // Dispatch invalid move event if player cannot move this piece
     if (json.can_move === false && json.reason) {
+      // Shake the piece
+      const squareEl = this.findSquareEl(sq)
+      const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+      if (pieceEl) {
+        pieceEl.classList.add('fa-shake')
+        pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+        setTimeout(() => {
+          pieceEl.classList.remove('fa-shake')
+          pieceEl.style.removeProperty('--fa-animation-iteration-count')
+        }, 500)
+      }
+      
       document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
         detail: { reason: json.reason, square: sq } 
       }))
@@ -132,20 +157,17 @@ export default class extends Controller {
       console.log(`Viewing opponent's piece moves (${json.piece_side})`)
     }
     
-    // If no legal moves and the game is in check, shake the piece
+    // If no legal moves, shake the piece
     if (json.moves && json.moves.length === 0) {
-      const isCheck = document.querySelector('.turn-indicator__check')
-      if (isCheck) {
-        const squareEl = this.findSquareEl(sq)
-        const pieceEl = squareEl?.querySelector('.piece')
-        if (pieceEl) {
-          pieceEl.classList.add('fa-shake')
-          pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
-          setTimeout(() => {
-            pieceEl.classList.remove('fa-shake')
-            pieceEl.style.removeProperty('--fa-animation-iteration-count')
-          }, 500)
-        }
+      const squareEl = this.findSquareEl(sq)
+      const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+      if (pieceEl) {
+        pieceEl.classList.add('fa-shake')
+        pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+        setTimeout(() => {
+          pieceEl.classList.remove('fa-shake')
+          pieceEl.style.removeProperty('--fa-animation-iteration-count')
+        }, 500)
       }
       // Dispatch invalid move event for no legal moves
       document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
