@@ -11,7 +11,6 @@ class UsersController < ApplicationController
       redirect_to root_path, notice: "Welcome!"
     else
       render :new, status: :unprocessable_entity
-      render :new, status: :unprocessable_content
     end
   end
 
