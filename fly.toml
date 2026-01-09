@@ -9,12 +9,11 @@ console_command = '/rails/bin/rails console'
 # Mount persistent volume for SQLite databases
 [mounts]
   source = 'chess_data'
-  destination = '/data'
+  destination = '/mnt/chess_data'
   initial_size = '3gb'
 
 # Environment variables for Rails production
 [env]
-  DATABASE_URL = 'sqlite3:///data/production.sqlite3'
   PORT = '3000'
   RAILS_LOG_LEVEL = 'info'
   RAILS_LOG_TO_STDOUT = '1'
