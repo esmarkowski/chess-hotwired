@@ -6,15 +6,9 @@ app = 'chess-hotwired'
 primary_region = 'iad'
 console_command = '/rails/bin/rails console'
 
-# Use GitHub Container Registry (private registry with authentication)
+# Use GitHub Container Registry (public package)
 [build]
-  image = 'ghcr.io/esmarkowski/chess-hotwired:latest'
-
-# Registry authentication for private GHCR access
-[build.registry]
-  server = 'ghcr.io'
-  username = 'esmarkowski'
-  password_secret = 'GITHUB_TOKEN'
+  image = 'ghcr.io/esmarkowski/chess-hotwired'
 
 # Mount persistent volume for SQLite databases
 [mounts]
