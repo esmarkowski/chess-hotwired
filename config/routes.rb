@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  # Sound configuration admin
+  resources :sounds, only: [ :index, :update ] do
+    member do
+      post :reset
+    end
+    collection do
+      post :save_defaults
+    end
+  end
+  get "sounds/config" => "sounds#sound_config", as: :sounds_config
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   root "home#index"

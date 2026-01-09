@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_150332) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_09_114639) do
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
@@ -51,6 +51,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_150332) do
     t.index ["game_id", "ply"], name: "index_move_records_on_game_id_and_ply", unique: true
     t.index ["game_id"], name: "index_move_records_on_game_id"
     t.index ["user_id"], name: "index_move_records_on_user_id"
+  end
+
+  create_table "sound_events", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "description"
+    t.decimal "duration", precision: 10, scale: 3, null: false
+    t.string "name", null: false
+    t.decimal "start_time", precision: 10, scale: 3, null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_sound_events_on_name", unique: true
   end
 
   create_table "users", force: :cascade do |t|

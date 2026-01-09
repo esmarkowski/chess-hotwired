@@ -18,3 +18,7 @@ user.password_confirmation = seed_password
 user.save!
 
 Rails.logger.info("Seeded user: #{seed_email}")
+
+# Seed sound events
+SoundEvent.seed_defaults!
+Rails.logger.info("Seeded #{SoundEvent.count} sound events")

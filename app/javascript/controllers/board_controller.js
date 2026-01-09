@@ -20,6 +20,18 @@ export default class extends Controller {
     this.pendingMove = null
     this.boundKeydown = this.onKeydown.bind(this)
     document.addEventListener("keydown", this.boundKeydown)
+    
+    // Listen for Turbo Stream renders to detect game status changes
+    this.boundStreamRender = this.onTurboStreamRender.bind(this)
+    document.addEventListener("turbo:before-stream-render", this.boundStreamRender)
+    
+    // Track last known game status to avoid duplicate sound events
+    this.lastGameStatus = null
+    
+    // Check game status on initial page load
+    setTimeout(() => {
+      this.checkGameStatus()
+    }, 100)
   }
 
   flipBoard() {
@@ -56,6 +68,22 @@ export default class extends Controller {
       // Only allow moving if this is the player's piece and their turn
       if (!this.canMoveSelected) {
         console.log("Cannot move opponent's piece")
+        
+        // Shake the piece
+        const squareEl = this.findSquareEl(this.selectedFrom)
+        const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+        if (pieceEl) {
+          pieceEl.classList.add('fa-shake')
+          pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+          setTimeout(() => {
+            pieceEl.classList.remove('fa-shake')
+            pieceEl.style.removeProperty('--fa-animation-iteration-count')
+          }, 500)
+        }
+        
+        document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
+          detail: { reason: 'not_your_piece', square: sq } 
+        }))
         this.clearSelection()
         return
       }
@@ -105,26 +133,46 @@ export default class extends Controller {
       console.log(`Cannot move: ${json.reason}. Your side: ${json.your_side}, side to move: ${json.side_to_move}`)
     }
     
+    // Dispatch invalid move event if player cannot move this piece
+    if (json.can_move === false && json.reason) {
+      // Shake the piece
+      const squareEl = this.findSquareEl(sq)
+      const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+      if (pieceEl) {
+        pieceEl.classList.add('fa-shake')
+        pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+        setTimeout(() => {
+          pieceEl.classList.remove('fa-shake')
+          pieceEl.style.removeProperty('--fa-animation-iteration-count')
+        }, 500)
+      }
+      
+      document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
+        detail: { reason: json.reason, square: sq } 
+      }))
+    }
+    
     // Show legal moves even for opponent pieces, but mark them differently
     if (json.piece_side && json.your_side && json.piece_side !== json.your_side) {
       console.log(`Viewing opponent's piece moves (${json.piece_side})`)
     }
     
-    // If no legal moves and the game is in check, shake the piece
+    // If no legal moves, shake the piece
     if (json.moves && json.moves.length === 0) {
-      const isCheck = document.querySelector('.turn-indicator__check')
-      if (isCheck) {
-        const squareEl = this.findSquareEl(sq)
-        const pieceEl = squareEl?.querySelector('.piece')
-        if (pieceEl) {
-          pieceEl.classList.add('fa-shake')
-          pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
-          setTimeout(() => {
-            pieceEl.classList.remove('fa-shake')
-            pieceEl.style.removeProperty('--fa-animation-iteration-count')
-          }, 500)
-        }
+      const squareEl = this.findSquareEl(sq)
+      const pieceEl = squareEl ? squareEl.querySelector('.piece') : null
+      if (pieceEl) {
+        pieceEl.classList.add('fa-shake')
+        pieceEl.style.setProperty('--fa-animation-iteration-count', '1')
+        setTimeout(() => {
+          pieceEl.classList.remove('fa-shake')
+          pieceEl.style.removeProperty('--fa-animation-iteration-count')
+        }, 500)
       }
+      // Dispatch invalid move event for no legal moves
+      document.dispatchEvent(new CustomEvent('chess:move-invalid', { 
+        detail: { reason: 'no_legal_moves', square: sq } 
+      }))
     }
 
     // Payload shape:
@@ -157,6 +205,32 @@ export default class extends Controller {
 
     // Use Turbo to submit the form
     this.formTarget.requestSubmit()
+    
+    // Dispatch appropriate sound event
+    if (promotion) {
+      // Promotion move - play promotion sound instead of regular move
+      document.dispatchEvent(new CustomEvent('chess:promotion', { 
+        detail: { from, to, promotion } 
+      }))
+    } else {
+      // Check if this is a castling move (king moves 2 squares horizontally)
+      const fromFile = from.charCodeAt(0)
+      const toFile = to.charCodeAt(0)
+      const fromRank = from[1]
+      const toRank = to[1]
+      const isCastling = fromRank === toRank && Math.abs(fromFile - toFile) === 2
+      
+      if (isCastling) {
+        document.dispatchEvent(new CustomEvent('chess:castle', { 
+          detail: { from, to } 
+        }))
+      } else {
+        // Regular move
+        document.dispatchEvent(new CustomEvent('chess:move-success', { 
+          detail: { from, to } 
+        }))
+      }
+    }
     
     // Clear selection immediately after submitting
     this.clearSelection()
@@ -244,5 +318,65 @@ export default class extends Controller {
 
   findSquareEl(sq) {
     return this.squareTargets.find((el) => el.dataset.square === sq)
+  }
+
+  onTurboStreamRender(event) {
+    // After Turbo updates the DOM, check for game status changes
+    setTimeout(() => {
+      this.checkGameStatus()
+    }, 100)
+  }
+
+  checkGameStatus() {
+    console.log('Checking game status...')
+    
+    // Look for status indicators in the DOM
+    const checkIndicator = document.querySelector('.turn-indicator__check')
+    const gameOverIndicators = document.querySelectorAll('.turn-indicator__game-over')
+    const turnIndicator = document.querySelector('.turn-indicator__player')
+    
+    console.log('Found check indicator:', checkIndicator)
+    const gameOverTexts = Array.from(gameOverIndicators).map(el => el.textContent)
+    console.log('Found game over indicators:', gameOverIndicators.length, gameOverTexts)
+    console.log('Found turn indicator:', turnIndicator ? turnIndicator.textContent : null)
+    
+    // Determine current game status
+    let currentStatus = null
+    
+    if (gameOverIndicators.length > 0) {
+      // Check for checkmate or stalemate
+      gameOverIndicators.forEach(indicator => {
+        const text = indicator.textContent.trim()
+        console.log('Game over indicator text:', text)
+        if (text.includes('Checkmate')) {
+          // Determine winner by checking who's NOT to move (game is over)
+          // The winner is opposite of whoever would move next
+          const indicatorEl = document.querySelector('[data-turn-indicator-target="indicator"]')
+          const turnText = indicatorEl ? indicatorEl.textContent : ''
+          const wasWhiteTurn = turnText.toLowerCase().includes('white')
+          currentStatus = wasWhiteTurn ? 'checkmate-black' : 'checkmate-white'
+          console.log('Detected checkmate, status:', currentStatus)
+        } else if (text.includes('Stalemate')) {
+          currentStatus = 'stalemate'
+          console.log('Detected stalemate')
+        }
+      })
+    } else if (checkIndicator) {
+      // A player is in check - determine which one
+      const turnText = turnIndicator ? turnIndicator.textContent : ''
+      const isWhiteTurn = turnText.toLowerCase().includes('white')
+      currentStatus = isWhiteTurn ? 'check-white' : 'check-black'
+      console.log('Detected check, status:', currentStatus)
+    }
+    
+    // Only dispatch event if status changed (avoid duplicates)
+    if (currentStatus && currentStatus !== this.lastGameStatus) {
+      console.log(`Game status changed: ${this.lastGameStatus} -> ${currentStatus}`)
+      console.log('Dispatching event:', `chess:${currentStatus}`)
+      document.dispatchEvent(new CustomEvent(`chess:${currentStatus}`))
+      this.lastGameStatus = currentStatus
+    } else {
+      console.log('No status change or no status detected')
+    }
   }
 }
