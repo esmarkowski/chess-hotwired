@@ -8,12 +8,16 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-seed_email = "spencer.markowski@gmail.com"
-seed_password = "test1234!"
+unless Rails.env.production?
+  # Seed a test user in non-production environments
+  seed_email = "spencer.markowski@gmail.com"
+  seed_password = "test1234!"
 
-user = User.find_or_initialize_by(email: seed_email)
-user.password = seed_password
-user.password_confirmation = seed_password
-user.save!
+  user = User.find_or_initialize_by(email: seed_email)
+  user.password = seed_password
+  user.password_confirmation = seed_password
+  user.save!
 
-Rails.logger.info("Seeded user: #{seed_email}")
+  Rails.logger.info("Seeded user: #{seed_email}")
+
+end
