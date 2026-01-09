@@ -26,10 +26,10 @@ console_command = '/rails/bin/rails console'
   SOLID_QUEUE_IN_PUMA = 'true'
   SOLID_CABLE_IN_PUMA = 'true'
 
-# HTTP service configuration with Thruster
+# HTTP service configuration
 [[services]]
   protocol = 'tcp'
-  internal_port = 80
+  internal_port = 3000
   processes = ['app']
 
   # HTTP handler
