@@ -19,6 +19,7 @@ console_command = '/rails/bin/rails console'
 # Environment variables for Rails production
 [env]
   DATABASE_URL = 'sqlite3:///data/production.sqlite3'
+  PORT = '3000'
   RAILS_LOG_LEVEL = 'info'
   RAILS_LOG_TO_STDOUT = '1'
   RAILS_SERVE_STATIC_FILES = '1'
@@ -73,7 +74,4 @@ console_command = '/rails/bin/rails console'
 
 # To upgrade to 512MB RAM later, change memory to '512mb' and run:
 # fly scale memory 512 --app chess-hotwired
-
-[processes]
-  app = "./bin/rails server"
 
