@@ -114,7 +114,7 @@ RSpec.describe "Sounds", type: :request do
 
     it "returns error for duplicate name" do
       other_sound = SoundEvent.find_by(name: "invalid")
-      
+
       patch sound_path(sound), params: {
         sound_event: { name: "invalid" }
       }, as: :json

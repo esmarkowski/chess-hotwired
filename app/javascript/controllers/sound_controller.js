@@ -22,9 +22,20 @@ export default class extends Controller {
     // Load sound configuration from data attribute (loaded from YAML)
     this.config = this.configValue
     
+    console.log('Sound controller connected with config:', this.config)
+    
     // Preload single audio sprite file
     this.audio = new Audio(this.config.spriteUrl)
     this.audio.preload = 'auto'
+    
+    // Log when audio is ready
+    this.audio.addEventListener('canplaythrough', () => {
+      console.log('Audio sprite loaded and ready:', this.config.spriteUrl)
+    })
+    
+    this.audio.addEventListener('error', (e) => {
+      console.error('Audio loading error:', e)
+    })
     
     // Bind all event handlers
     this.boundMoveSuccess = this.onMoveSuccess.bind(this)
@@ -86,10 +97,12 @@ export default class extends Controller {
   }
 
   onCheckmateWhite(event) {
+    console.log('Checkmate White event received')
     this.playCheckmateWhite()
   }
 
   onCheckmateBlack(event) {
+    console.log('Checkmate Black event received')
     this.playCheckmateBlack()
   }
 
@@ -127,11 +140,13 @@ export default class extends Controller {
   }
 
   playCheckmateWhite() {
+    console.log('Playing checkmate white sound:', this.config.sounds.checkmateWhite)
     const sound = this.config.sounds.checkmateWhite
     this.playSprite(sound.start, sound.duration)
   }
 
   playCheckmateBlack() {
+    console.log('Playing checkmate black sound:', this.config.sounds.checkmateBlack)
     const sound = this.config.sounds.checkmateBlack
     this.playSprite(sound.start, sound.duration)
   }
@@ -152,6 +167,7 @@ export default class extends Controller {
   }
 
   playSprite(startTime, duration) {
+    console.log(`Playing sprite: start=${startTime}, duration=${duration}`)
     try {
       // Clear any existing stop timeout
       if (this.stopTimeout) {
@@ -162,11 +178,16 @@ export default class extends Controller {
       this.audio.currentTime = startTime
       
       // Play the audio
-      this.audio.play().catch(err => console.warn('Sound playback failed:', err))
+      this.audio.play()
+        .then(() => console.log('Audio playing successfully'))
+        .catch(err => {
+          console.warn('Sound playback failed:', err)
+        })
       
       // Stop after the specified duration
       this.stopTimeout = setTimeout(() => {
         this.audio.pause()
+        console.log('Audio stopped after duration')
       }, duration * 1000) // Convert to milliseconds
     } catch (e) {
       console.warn('Sound sprite error:', e)

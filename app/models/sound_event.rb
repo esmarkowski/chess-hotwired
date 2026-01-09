@@ -38,7 +38,7 @@ class SoundEvent < ApplicationRecord
   # Save current database values back to YAML file
   def self.save_to_yaml!
     config_path = Rails.root.join("config", "sounds.yml")
-    
+
     # Build YAML content manually to preserve comments and formatting
     yaml_content = <<~YAML
       # Chess Sound Sprite Configuration
@@ -57,7 +57,7 @@ class SoundEvent < ApplicationRecord
       # Sound definitions - adjust these to match your audio file
       sounds:
     YAML
-    
+
     # Add all sounds from database in alphabetical order
     all.order(:name).each do |sound|
       yaml_content << "  #{sound.name}:\n"
@@ -65,10 +65,10 @@ class SoundEvent < ApplicationRecord
       yaml_content << "    duration: #{sound.duration.to_f}\n"
       yaml_content << "  \n"
     end
-    
+
     # Write to file
     File.write(config_path, yaml_content)
-    
+
     # Clear cached config so it reloads
     @default_config = nil
   end

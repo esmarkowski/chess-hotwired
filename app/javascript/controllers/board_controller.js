@@ -27,6 +27,11 @@ export default class extends Controller {
     
     // Track last known game status to avoid duplicate sound events
     this.lastGameStatus = null
+    
+    // Check game status on initial page load
+    setTimeout(() => {
+      this.checkGameStatus()
+    }, 100)
   }
 
   flipBoard() {
@@ -301,10 +306,17 @@ export default class extends Controller {
   }
 
   checkGameStatus() {
+    console.log('Checking game status...')
+    
     // Look for status indicators in the DOM
     const checkIndicator = document.querySelector('.turn-indicator__check')
     const gameOverIndicators = document.querySelectorAll('.turn-indicator__game-over')
     const turnIndicator = document.querySelector('.turn-indicator__player')
+    
+    console.log('Found check indicator:', checkIndicator)
+    const gameOverTexts = Array.from(gameOverIndicators).map(el => el.textContent)
+    console.log('Found game over indicators:', gameOverIndicators.length, gameOverTexts)
+    console.log('Found turn indicator:', turnIndicator ? turnIndicator.textContent : null)
     
     // Determine current game status
     let currentStatus = null
@@ -313,28 +325,36 @@ export default class extends Controller {
       // Check for checkmate or stalemate
       gameOverIndicators.forEach(indicator => {
         const text = indicator.textContent.trim()
+        console.log('Game over indicator text:', text)
         if (text.includes('Checkmate')) {
           // Determine winner by checking who's NOT to move (game is over)
           // The winner is opposite of whoever would move next
-          const turnText = document.querySelector('[data-turn-indicator-target="indicator"]')?.textContent || ''
+          const indicatorEl = document.querySelector('[data-turn-indicator-target="indicator"]')
+          const turnText = indicatorEl ? indicatorEl.textContent : ''
           const wasWhiteTurn = turnText.toLowerCase().includes('white')
           currentStatus = wasWhiteTurn ? 'checkmate-black' : 'checkmate-white'
+          console.log('Detected checkmate, status:', currentStatus)
         } else if (text.includes('Stalemate')) {
           currentStatus = 'stalemate'
+          console.log('Detected stalemate')
         }
       })
     } else if (checkIndicator) {
       // A player is in check - determine which one
-      const turnText = turnIndicator?.textContent || ''
+      const turnText = turnIndicator ? turnIndicator.textContent : ''
       const isWhiteTurn = turnText.toLowerCase().includes('white')
       currentStatus = isWhiteTurn ? 'check-white' : 'check-black'
+      console.log('Detected check, status:', currentStatus)
     }
     
     // Only dispatch event if status changed (avoid duplicates)
     if (currentStatus && currentStatus !== this.lastGameStatus) {
       console.log(`Game status changed: ${this.lastGameStatus} -> ${currentStatus}`)
+      console.log('Dispatching event:', `chess:${currentStatus}`)
       document.dispatchEvent(new CustomEvent(`chess:${currentStatus}`))
       this.lastGameStatus = currentStatus
+    } else {
+      console.log('No status change or no status detected')
     }
   }
 }
