@@ -59,6 +59,20 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for complete setup and deployment i
 2. Push to `main` branch to trigger automatic deployment
 3. App deploys to: https://chess-hotwired.fly.dev
 
+### Dockerfile Management
+
+The Dockerfile is managed by the `dockerfile-rails` gem for Fly.io compatibility:
+
+```bash
+# Regenerate Dockerfile with current options
+bin/rails generate dockerfile
+
+# Options are tracked in config/dockerfile.yml
+# Current configuration: SQLite3, no PostgreSQL, no Redis
+```
+
+The Dockerfile uses `/data` volume for SQLite databases, which is mounted from Fly.io persistent storage.
+
 ## Notes
 - Development/test DB is SQLite (`config/database.yml`).
 - Production uses SQLite on Fly.io persistent volume.

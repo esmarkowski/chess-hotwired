@@ -75,3 +75,7 @@ group :development do
 end
 
 gem "pagy", "~> 43.2"
+
+gem "dockerfile-rails", "~> 1.7", group: :development
+
+gem "redis", "~> 5.4"
