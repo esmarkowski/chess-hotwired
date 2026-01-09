@@ -2,6 +2,8 @@
 
 @theme {
   --color-scheme: light dark;
+  --color-peachy: #ed426419;
+  --color-creamy: #ffedbc70;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

@@ -1,25 +1,26 @@
 -# locals: game:, position:
 div.turn-indicator.flex.grow-1.items-center.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
   - unless game.over?
-    span.turn-indicator__player.font-semibold.text-slate-500.px-3.py-1.border.border-slate-200.rounded-xl.bg-slate-100.flex.items-center data-turn-indicator-target="indicator"
-        i.fa-solid.fa-circle.text-slate-400.fa-fade.mr-1 class="text-[5px]" data-presence-target="indicator"
+    span.turn-indicator__player.font-semibold.px-3.py-1.rounded-xl.flex.items-center.justify-between data-turn-indicator-target="indicator"
+        i.fa-solid.fa-circle.text-peachy-400.fa-fade class="text-[5px]" data-presence-target="indicator"
         span = turn_text(game, position)
+
   - if game.checkmate?
     div.flex.items-center.gap-2 data-controller="confetti"
-      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-green-100.px-3.py-1.border.border-yellow-600.rounded-xl.select-none
+      span.turn-indicator__game-over.font-semibold.dw.px-3.py-1.rounded-xl.select-none
         | Checkmate!
   - elsif game.stalemate?
     div.flex.items-center.gap-2
-      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-gray-100.px-3.py-1.border.border-slate-400.rounded-xl.select-none
+      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-gray-100.px-3.py-1.rounded-xl.select-none
         | Stalemate!
 
   - elsif game.resigned?
     div.flex.items-center.gap-2
-      span.turn-indicator__game-over.font-semibold.text-slate-500.bg-orange-100.px-3.py-1.border.border-red-200.rounded-xl.select-none
+      span.turn-indicator__game-over.font-semibold.text-rose-500.bg-orange-100.px-3.py-1.rounded-xl.select-none
         | Resigned!
 
   - elsif game.check?
-      div.turn-indicator__check.text-red-200.bg-red-500.rounded-md.px-2.py-1.font-bold.text-sm/6.h-8.select-non
+      div.turn-indicator__check.text-peachy-400.rounded-md.px-3.py-1.font-bold.text-sm/6.h-8.select-non
         | Check!
   - else
     / no additional status

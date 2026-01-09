@@ -1,23 +1,5 @@
 .mx-auto.flex.flex-col.w-full.max-w-full data-controller="share sound" data-share-game-hash-value=current_game.share_hash data-sound-config-value=sound_config_json
-  .flex.flex-wrap.items-center.justify-between.gap-3.py-4
-    .flex.min-w-0.flex-1
-      div 
-        h1.truncate.text-md.font-medium.text-slate-700.dark:text-slate-400 Game ##{current_game.id}
-        div.text-sm.text-slate-500.dark:text-slate-400.items-center.gap-1
-          - if current_game.solo?
-            | solo (playing both)
-          - else
-            = (current_player&.side&.to_s || "spectator")
 
-    .text-xs.text-slate-500.ml-2.relative data-share-target="status"
-
-    div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
-
-    .relative.flex.items-center.gap-2.shrink-0
-      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-transparent.text-slate-700.hover:bg-slate-200.dark:text-slate-500 type="button" data-action="share#toggleMenu" aria-label="Options"
-        i.fa.fa-sharp.fa-solid.fa-sliders
-
-      = render "options_menu", game: current_game, current_player: current_player
 
   = turbo_stream_from current_game
 
@@ -27,6 +9,17 @@
   .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden.pb-7
 
     = render "board", game: current_game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
+
+  .flex.flex-wrap.items-center.justify-around.gap-3.py-4
+    .text-xs.text-slate-500.ml-2.relative data-share-target="status"
+
+    div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
+
+    .relative.flex.items-center.gap-2.shrink-0
+      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-peachy.text-peachy-800.hover:bg-peachy-200.dark:text-slate-500 type="button" data-action="share#toggleMenu" aria-label="Options"
+        i.fa.fa-sharp.fa-solid.fa-sliders.fa-lg
+
+      = render "options_menu", game: current_game, current_player: current_player
 
   .mt-4.hidden data-share-target="moves"
     = render "moves", game: current_game
