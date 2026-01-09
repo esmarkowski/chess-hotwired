@@ -1,0 +1,40 @@
+# fly.toml app configuration file generated for chess-hotwired on 2026-01-08T23:18:00Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+
+app = 'chess-hotwired'
+primary_region = 'iad'
+console_command = '/rails/bin/rails console'
+
+#
+
+[processes]
+  app = "./bin/rails server"
+
+
+[env]
+  PORT = "8080"
+  SOLID_QUEUE_IN_PUMA=1
+  
+[mounts]
+  source = "chess_data"
+  destination = "/data"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1GB"
+  auto_extend_size_limit = "10GB"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    timeout = "2s"
+    path = "/up"
+

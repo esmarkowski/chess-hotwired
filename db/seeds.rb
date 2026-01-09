@@ -8,6 +8,7 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# Seed a test user in non-production environments
 seed_email = "spencer.markowski@gmail.com"
 seed_password = "test1234!"
 

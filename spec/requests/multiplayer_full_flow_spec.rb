@@ -21,7 +21,7 @@ RSpec.describe "Multiplayer full game flow", type: :request do
 
     # White tries to move again (should fail)
     post game_moves_path(game), params: { move: { from: "d2", to: "d4" } }, headers: { "ACCEPT" => "application/json" }
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
 
     # Black's turn - black makes a move
     sign_in_as(black)
@@ -33,7 +33,7 @@ RSpec.describe "Multiplayer full game flow", type: :request do
 
     # Black tries to move again (should fail)
     post game_moves_path(game), params: { move: { from: "d7", to: "d5" } }, headers: { "ACCEPT" => "application/json" }
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
 
     # White's turn again
     sign_in_as(white)

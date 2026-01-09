@@ -15,10 +15,14 @@ class Game < ApplicationRecord
     resigned: "resigned"
   }, default: :active
 
+  enum :mode, {
+    solo: "solo",
+    multiplayer: "multiplayer"
+  }, default: :multiplayer
+
   validates :fen, presence: true
   validates :status, presence: true
   validates :share_hash, uniqueness: true, allow_nil: true
-  validates :mode, presence: true, inclusion: { in: %w[solo multiplayer] }
 
   before_validation :set_default_fen
   before_create :generate_share_hash
@@ -34,10 +38,6 @@ class Game < ApplicationRecord
 
   def over?
     checkmate? || stalemate? || resigned?
-  end
-
-  def solo?
-    mode == "solo"
   end
 
   # Resign the game on behalf of the given user

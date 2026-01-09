@@ -48,7 +48,33 @@ The application uses Rails encrypted credentials (`config/credentials.yml.enc`).
 
 **Note:** This app uses a single master key for all environments. Per-environment credentials (e.g., `config/credentials/production.yml.enc`) can be added if you need environment-specific secrets.
 
+## Deployment
+
+This application is configured to deploy to Fly.io with GitHub Container Registry (GHCR) and GitHub Actions CI/CD.
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for complete setup and deployment instructions.
+
+**Quick start:**
+1. Set `RAILS_MASTER_KEY` and `FLY_API_TOKEN` as GitHub secrets
+2. Push to `main` branch to trigger automatic deployment
+3. App deploys to: https://chess-hotwired.fly.dev
+
+### Dockerfile Management
+
+The Dockerfile is managed by the `dockerfile-rails` gem for Fly.io compatibility:
+
+```bash
+# Regenerate Dockerfile with current options
+bin/rails generate dockerfile
+
+# Options are tracked in config/dockerfile.yml
+# Current configuration: SQLite3, no PostgreSQL, no Redis
+```
+
+The Dockerfile uses `/data` volume for SQLite databases, which is mounted from Fly.io persistent storage.
+
 ## Notes
 - Development/test DB is SQLite (`config/database.yml`).
+- Production uses SQLite on Fly.io persistent volume.
 - Turbo Streams are used for realtime game updates.
 - Chess rules live under `app/domains/chess`.
