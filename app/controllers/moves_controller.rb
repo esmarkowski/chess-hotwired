@@ -27,13 +27,13 @@ class MovesController < ApplicationController
     end
   rescue Games::SubmitMove::NotYourTurn
     respond_to do |format|
-      format.turbo_stream { head :unprocessable_entity }
+      format.turbo_stream { head :unprocessable_content }
       format.json { render json: { error: "not your turn" }, status: :unprocessable_content }
       format.html { redirect_to game_path(current_game), alert: "It's not your turn" }
     end
   rescue Games::SubmitMove::IllegalMove
     respond_to do |format|
-      format.turbo_stream { head :unprocessable_entity }
+      format.turbo_stream { head :unprocessable_content }
       format.json { render json: { error: "illegal move" }, status: :unprocessable_content }
       format.html { redirect_to game_path(current_game), alert: "Illegal move" }
     end
