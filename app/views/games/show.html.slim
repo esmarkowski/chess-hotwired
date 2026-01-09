@@ -2,8 +2,8 @@
   .flex.flex-wrap.items-center.justify-between.gap-3.py-4
     .flex.min-w-0.flex-1
       div 
-        h1.truncate.text-sm.font-medium.text-slate-700 Game ##{current_game.id}
-        div.text-xs.text-slate-500.items-center.gap-1
+        h1.truncate.text-md.font-medium.text-slate-700.dark:text-slate-400 Game ##{current_game.id}
+        div.text-sm.text-slate-500.dark:text-slate-400.items-center.gap-1
           - if current_game.solo?
             | solo (playing both)
           - else
@@ -14,7 +14,7 @@
     div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
 
     .relative.flex.items-center.gap-2.shrink-0
-      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-transparent.text-slate-700.hover:bg-slate-200 type="button" data-action="share#toggleMenu" aria-label="Options"
+      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-transparent.text-slate-700.hover:bg-slate-200.dark:text-slate-500 type="button" data-action="share#toggleMenu" aria-label="Options"
         i.fa.fa-sharp.fa-solid.fa-sliders
 
       = render "options_menu", game: current_game, current_player: current_player
