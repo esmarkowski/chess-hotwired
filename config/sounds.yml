@@ -13,3 +13,39 @@ sprite_url: /audio/lovelyday.mp3
 
 # Sound definitions - adjust these to match your audio file
 sounds:
+  castle:
+    start: 3.9
+    duration: 0.7
+  
+  check_black:
+    start: 6.6
+    duration: 0.9
+  
+  check_white:
+    start: 1.6
+    duration: 0.7
+  
+  checkmate_black:
+    start: 4.0
+    duration: 2.0
+  
+  checkmate_white:
+    start: 6.0
+    duration: 3.0
+  
+  invalid:
+    start: 8.0
+    duration: 0.6
+  
+  move:
+    start: 1.8
+    duration: 0.5
+  
+  promotion:
+    start: 3.8
+    duration: 2.4
+  
+  stalemate:
+    start: 0.5
+    duration: 3.0
+  
