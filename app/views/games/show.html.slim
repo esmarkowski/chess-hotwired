@@ -16,8 +16,8 @@
     div.flex.shrink-0 = render "turn_indicator", game: current_game, position: @position
 
     .relative.flex.items-center.gap-2.shrink-0
-      button.inline-flex.h-10.w-10.items-center.justify-center.rounded-md.bg-primary-subtle.text-brand.hover:bg-primary-subtle-hover type="button" data-action="share#toggleMenu" aria-label="Options"
-        i.fa.fa-sharp.fa-solid.fa-sliders.fa-lg
+      button.btn-tertiary.p-2 type="button" data-action="share#toggleMenu" aria-label="Options"
+        i.fa.fa-sharp.fa-solid.fa-sliders
 
       = render "options_menu", game: current_game, current_player: current_player
 

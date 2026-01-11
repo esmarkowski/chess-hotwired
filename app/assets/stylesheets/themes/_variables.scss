@@ -14,10 +14,10 @@ $standard-theme: (
   'board-shadow': rgba(0, 0, 0, 0.1),
   'board-shadow-sm': rgba(0, 0, 0, 0.05),
   
-  // Highlights
-  'selected': rgba(59, 130, 246, 0.3),
-  'legal': rgba(34, 197, 94, 0.3),
-  'check': rgba(239, 68, 68, 0.4),
+  // Highlights (using color palette semantic tokens)
+  'selected': oklch(0.60 0.15 210 / 0.35), // sky blue focus - aligned with ring-focus
+  'legal': oklch(0.60 0.09 145 / 0.35), // sage green - aligned with success emphasis
+  'check': oklch(0.55 0.10 15 / 0.45), // coral-rose - aligned with error emphasis
   'hover-opacity': 0.85,
   
   // Piece styling
@@ -47,10 +47,10 @@ $ayu-mirage-theme: (
   'board-shadow': rgba(0, 0, 0, 0.3),
   'board-shadow-sm': rgba(0, 0, 0, 0.2),
   
-  // Highlights
-  'selected': rgba(95, 191, 255, 0.3),
-  'legal': rgba(191, 255, 95, 0.3),
-  'check': rgba(255, 159, 95, 0.4),
+  // Highlights (using color palette semantic tokens for dark mode)
+  'selected': oklch(0.65 0.15 210 / 0.35), // brighter sky blue for dark mode
+  'legal': oklch(0.65 0.09 145 / 0.35), // brighter sage for dark mode
+  'check': oklch(0.60 0.10 15 / 0.45), // brighter coral for dark mode
   'hover-opacity': 0.9,
   
   // Piece styling
