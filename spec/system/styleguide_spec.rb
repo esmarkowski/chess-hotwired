@@ -49,10 +49,10 @@ RSpec.describe "Styleguide", type: :system do
   describe "Dark mode functionality", js: true do
     it "starts in light mode by default" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference
       page.execute_script("localStorage.removeItem('theme')")
-      
+
       # Reload to apply the cleared state
       visit styleguide_colors_path
 
@@ -62,7 +62,7 @@ RSpec.describe "Styleguide", type: :system do
 
     it "toggles to dark mode when button is clicked" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference and reload
       page.execute_script("localStorage.removeItem('theme')")
       visit styleguide_colors_path
@@ -79,7 +79,7 @@ RSpec.describe "Styleguide", type: :system do
 
     it "toggles back to light mode when clicked again" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference and reload
       page.execute_script("localStorage.removeItem('theme')")
       visit styleguide_colors_path
@@ -95,7 +95,7 @@ RSpec.describe "Styleguide", type: :system do
 
     it "persists dark mode preference after page reload" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference and reload
       page.execute_script("localStorage.removeItem('theme')")
       visit styleguide_colors_path
@@ -113,7 +113,7 @@ RSpec.describe "Styleguide", type: :system do
 
     it "persists light mode preference after page reload" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference and reload
       page.execute_script("localStorage.removeItem('theme')")
       visit styleguide_colors_path
@@ -138,7 +138,7 @@ RSpec.describe "Styleguide", type: :system do
 
     it "stores theme preference in localStorage" do
       visit styleguide_colors_path
-      
+
       # Clear any saved theme preference and reload
       page.execute_script("localStorage.removeItem('theme')")
       visit styleguide_colors_path

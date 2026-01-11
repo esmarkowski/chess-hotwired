@@ -171,15 +171,15 @@ RSpec.describe "Sounds", type: :request do
   describe "POST /sounds/save_defaults" do
     xit "saves current values to YAML file" do
       # Use a temp file for this test to avoid overwriting fixture
-      temp_file = Tempfile.new(['sounds', '.yml'])
+      temp_file = Tempfile.new([ 'sounds', '.yml' ])
       original_path = SoundEvent.config_file_path
-      
+
       begin
         # Copy fixture content to temp file
         FileUtils.cp(original_path, temp_file.path)
         SoundEvent.config_file_path = temp_file.path
         SoundEvent.instance_variable_set(:@default_config, nil)
-        
+
         # Modify a sound
         sound = SoundEvent.find_by(name: "move")
         sound.update!(start_time: 99.9, duration: 88.8)
