@@ -9,7 +9,7 @@
 # 3. Update the values below
 
 # The audio sprite file path (relative to public/)
-sprite_url: /audio/lovelyday.mp3
+sprite_url: /audio/lovelyday.m4a
 
 # Sound definitions - adjust these to match your audio file
 sounds:
