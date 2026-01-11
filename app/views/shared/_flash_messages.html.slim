@@ -1,14 +1,14 @@
 - if flash[:notice].present?
-    .w-100.bg-success.border.border-success.rounded-lg.p-4
+    .w-100.bg-success.border.border-success.rounded-lg.p-4 data-controller="flash" data-flash-delay-value="3000"
         .text-success
             .text-sm = flash[:notice]
 
 - if flash[:alert].present?
-    .w-100.bg-warning.border.border-default.rounded-lg.p-4
+    .w-100.bg-warning.border.border-default.rounded-lg.p-4 data-controller="flash" data-flash-delay-value="3000"
         div.text-warning
             .text-sm = flash[:alert]
 
 - if flash[:error].present?
-    .w-100.bg-error.border.border-error.rounded-lg.p-4
+    .w-100.bg-error.border.border-error.rounded-lg.p-4 data-controller="flash" data-flash-delay-value="3000"
         .text-error
             .text-sm = flash[:error]

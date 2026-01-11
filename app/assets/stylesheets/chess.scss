@@ -307,11 +307,11 @@
   }
 
   .square--light {
-    background: #4a5568 !important;
+    background: oklch(0.45 0.025 30) !important; /* warm slate */
   }
 
   .square--dark {
-    background: #2d3748 !important;
+    background: oklch(0.30 0.020 28) !important; /* deep warm charcoal */
   }
 
   .promotion {
