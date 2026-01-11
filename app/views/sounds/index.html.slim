@@ -28,16 +28,25 @@
               i.fa.fa-rotate-left.mr-1
               | Reset
         
-        / Waveform range slider
+        / Waveform with range slider
         .mb-4 data-controller="waveform-slider" data-waveform-slider-audio-url-value=@sprite_url data-waveform-slider-sound-id-value=sound.id
-          .relative.bg-slate-900.rounded-lg.overflow-hidden style="height: 100px;"
-            canvas.w-full.h-full data-waveform-slider-target="canvas" width="800" height="100"
-            .absolute.top-0.w-1.h-full.bg-blue-500.cursor-ew-resize.z-10 data-waveform-slider-target="leftHandle" style="left: 0px;"
-              .absolute.top-1/2.-translate-y-1/2.-left-2.w-4.h-8.bg-blue-500.rounded.border-2.border-white.flex.items-center.justify-center
-                .text-white.text-xs ◀
-            .absolute.top-0.w-1.h-full.bg-blue-500.cursor-ew-resize.z-10 data-waveform-slider-target="rightHandle" style="left: 100px;"
-              .absolute.top-1/2.-translate-y-1/2.-left-2.w-4.h-8.bg-blue-500.rounded.border-2.border-white.flex.items-center.justify-center
-                .text-white.text-xs ▶
+          / Canvas for waveform visualization
+          .relative.bg-slate-900.rounded-lg.overflow-hidden.mb-2 style="height: 80px;"
+            canvas.w-full.h-full data-waveform-slider-target="canvas" width="800" height="80"
+          
+          / Range slider container
+          .relative.h-10.flex.items-center
+            / Background track
+            .absolute.w-full.h-2.bg-slate-300.dark:bg-slate-700.rounded-full
+            
+            / Active track (between handles)
+            .absolute.h-2.bg-blue-500.rounded-full data-waveform-slider-target="track"
+            
+            / Start time slider
+            input.absolute.w-full.h-2.appearance-none.bg-transparent.cursor-pointer.pointer-events-auto.z-10 data-waveform-slider-target="startSlider" type="range" min="0" step="0.01" style="--thumb-color: #3b82f6;"
+            
+            / End time slider  
+            input.absolute.w-full.h-2.appearance-none.bg-transparent.cursor-pointer.pointer-events-auto.z-20 data-waveform-slider-target="endSlider" type="range" min="0" step="0.01" style="--thumb-color: #3b82f6;"
           
         .grid.grid-cols-2.gap-4
           div

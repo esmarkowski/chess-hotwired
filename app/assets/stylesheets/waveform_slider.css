@@ -1,0 +1,78 @@
+/* Waveform Range Slider Styles */
+
+/* Remove default styling */
+input[type="range"][data-waveform-slider-target="startSlider"],
+input[type="range"][data-waveform-slider-target="endSlider"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Track styling - hide the default track */
+input[type="range"][data-waveform-slider-target="startSlider"]::-webkit-slider-track,
+input[type="range"][data-waveform-slider-target="endSlider"]::-webkit-slider-track {
+  background: transparent;
+  border: none;
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]::-moz-range-track,
+input[type="range"][data-waveform-slider-target="endSlider"]::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* Thumb styling - circular blue handles */
+input[type="range"][data-waveform-slider-target="startSlider"]::-webkit-slider-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  position: relative;
+  z-index: 10;
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]:active::-webkit-slider-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]::-moz-range-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]:active::-moz-range-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]:active::-moz-range-thumb {
+  cursor: grabbing;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Focus styles */
+input[type="range"][data-waveform-slider-target="startSlider"]:focus,
+input[type="range"][data-waveform-slider-target="endSlider"]:focus {
+  outline: none;
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]:focus::-webkit-slider-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"][data-waveform-slider-target="startSlider"]:focus::-moz-range-thumb,
+input[type="range"][data-waveform-slider-target="endSlider"]:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+}

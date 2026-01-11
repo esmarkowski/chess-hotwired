@@ -1,21 +1,20 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["canvas", "leftHandle", "rightHandle", "startTime", "duration"]
+  static targets = ["canvas", "startSlider", "endSlider", "startTime", "duration", "track"]
   static values = {
     audioUrl: String,
     soundId: String
   }
 
   connect() {
-    this.audioContext = new (window.AudioContext || window.webkitAudioContext)()
-    this.isDraggingLeft = false
-    this.isDraggingRight = false
+    this.audioContext = null
     this.waveformData = null
     this.audioDuration = 0
     
     this.loadAudio()
     this.setupEventListeners()
+    this.updateTrack()
   }
 
   disconnect() {
@@ -26,14 +25,24 @@ export default class extends Controller {
 
   async loadAudio() {
     try {
+      this.audioContext = new (window.AudioContext || window.webkitAudioContext)()
       const response = await fetch(this.audioUrlValue)
       const arrayBuffer = await response.arrayBuffer()
       const audioBuffer = await this.audioContext.decodeAudioData(arrayBuffer)
       
       this.audioDuration = audioBuffer.duration
       this.waveformData = this.extractWaveformData(audioBuffer)
+      
+      // Initialize sliders with correct max
+      this.startSliderTarget.max = this.audioDuration
+      this.endSliderTarget.max = this.audioDuration
+      
+      // Set initial values from inputs
+      this.startSliderTarget.value = this.startTimeTarget.value
+      this.endSliderTarget.value = parseFloat(this.startTimeTarget.value) + parseFloat(this.durationTarget.value)
+      
       this.drawWaveform()
-      this.updateHandlePositions()
+      this.updateTrack()
     } catch (error) {
       console.error('Failed to load audio:', error)
     }
@@ -71,9 +80,8 @@ export default class extends Controller {
     ctx.fillRect(0, 0, width, height)
     
     // Get current selection range
-    const startTime = parseFloat(this.startTimeTarget.value)
-    const duration = parseFloat(this.durationTarget.value)
-    const endTime = startTime + duration
+    const startTime = parseFloat(this.startSliderTarget.value)
+    const endTime = parseFloat(this.endSliderTarget.value)
     
     const startX = (startTime / this.audioDuration) * width
     const endX = (endTime / this.audioDuration) * width
@@ -93,95 +101,78 @@ export default class extends Controller {
     // Draw selection overlay
     ctx.fillStyle = 'rgba(59, 130, 246, 0.2)'
     ctx.fillRect(startX, 0, endX - startX, height)
-    
-    // Draw selection borders
-    ctx.strokeStyle = '#3b82f6'
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(startX, 0)
-    ctx.lineTo(startX, height)
-    ctx.moveTo(endX, 0)
-    ctx.lineTo(endX, height)
-    ctx.stroke()
   }
 
   setupEventListeners() {
-    this.leftHandleTarget.addEventListener('mousedown', (e) => {
-      e.preventDefault()
-      this.isDraggingLeft = true
-    })
-
-    this.rightHandleTarget.addEventListener('mousedown', (e) => {
-      e.preventDefault()
-      this.isDraggingRight = true
-    })
-
-    document.addEventListener('mousemove', (e) => {
-      if (this.isDraggingLeft || this.isDraggingRight) {
-        this.handleDrag(e)
-      }
-    })
-
-    document.addEventListener('mouseup', () => {
-      if (this.isDraggingLeft || this.isDraggingRight) {
-        this.isDraggingLeft = false
-        this.isDraggingRight = false
-        this.triggerUpdate()
-      }
-    })
-
-    // Redraw when input values change externally
-    this.startTimeTarget.addEventListener('change', () => {
-      this.updateHandlePositions()
-      this.drawWaveform()
-    })
-
-    this.durationTarget.addEventListener('change', () => {
-      this.updateHandlePositions()
-      this.drawWaveform()
-    })
+    // Slider changes
+    this.startSliderTarget.addEventListener('input', () => this.handleStartSliderChange())
+    this.endSliderTarget.addEventListener('input', () => this.handleEndSliderChange())
+    
+    // Input field changes
+    this.startTimeTarget.addEventListener('change', () => this.syncSlidersFromInputs())
+    this.durationTarget.addEventListener('change', () => this.syncSlidersFromInputs())
   }
 
-  handleDrag(event) {
-    const canvas = this.canvasTarget
-    const rect = canvas.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const percentage = Math.max(0, Math.min(1, x / rect.width))
-    const time = percentage * this.audioDuration
+  handleStartSliderChange() {
+    const startVal = parseFloat(this.startSliderTarget.value)
+    const endVal = parseFloat(this.endSliderTarget.value)
     
-    if (this.isDraggingLeft) {
-      const currentEnd = parseFloat(this.startTimeTarget.value) + parseFloat(this.durationTarget.value)
-      const newStart = Math.max(0, Math.min(time, currentEnd - 0.1))
-      this.startTimeTarget.value = newStart.toFixed(3)
-      this.durationTarget.value = (currentEnd - newStart).toFixed(3)
-    } else if (this.isDraggingRight) {
-      const currentStart = parseFloat(this.startTimeTarget.value)
-      const newEnd = Math.max(currentStart + 0.1, Math.min(time, this.audioDuration))
-      this.durationTarget.value = (newEnd - currentStart).toFixed(3)
+    // Ensure start doesn't exceed end
+    if (startVal >= endVal - 0.1) {
+      this.startSliderTarget.value = endVal - 0.1
     }
     
-    this.updateHandlePositions()
+    this.updateInputsFromSliders()
+    this.updateTrack()
     this.drawWaveform()
   }
 
-  updateHandlePositions() {
-    if (!this.audioDuration) return
+  handleEndSliderChange() {
+    const startVal = parseFloat(this.startSliderTarget.value)
+    const endVal = parseFloat(this.endSliderTarget.value)
     
-    const canvas = this.canvasTarget
-    const width = canvas.getBoundingClientRect().width
-    const startTime = parseFloat(this.startTimeTarget.value)
-    const duration = parseFloat(this.durationTarget.value)
-    const endTime = startTime + duration
+    // Ensure end doesn't go below start
+    if (endVal <= startVal + 0.1) {
+      this.endSliderTarget.value = startVal + 0.1
+    }
     
-    const startX = (startTime / this.audioDuration) * width
-    const endX = (endTime / this.audioDuration) * width
-    
-    this.leftHandleTarget.style.left = `${startX}px`
-    this.rightHandleTarget.style.left = `${endX}px`
+    this.updateInputsFromSliders()
+    this.updateTrack()
+    this.drawWaveform()
   }
 
-  triggerUpdate() {
+  updateInputsFromSliders() {
+    const startVal = parseFloat(this.startSliderTarget.value)
+    const endVal = parseFloat(this.endSliderTarget.value)
+    
+    this.startTimeTarget.value = startVal.toFixed(3)
+    this.durationTarget.value = (endVal - startVal).toFixed(3)
+    
     // Trigger the sound-admin controller's update
     this.startTimeTarget.dispatchEvent(new Event('change', { bubbles: true }))
+  }
+
+  syncSlidersFromInputs() {
+    const startTime = parseFloat(this.startTimeTarget.value)
+    const duration = parseFloat(this.durationTarget.value)
+    
+    this.startSliderTarget.value = startTime
+    this.endSliderTarget.value = startTime + duration
+    
+    this.updateTrack()
+    this.drawWaveform()
+  }
+
+  updateTrack() {
+    if (!this.audioDuration) return
+    
+    const startVal = parseFloat(this.startSliderTarget.value)
+    const endVal = parseFloat(this.endSliderTarget.value)
+    
+    const startPercent = (startVal / this.audioDuration) * 100
+    const endPercent = (endVal / this.audioDuration) * 100
+    
+    this.trackTarget.style.left = `${startPercent}%`
+    this.trackTarget.style.width = `${endPercent - startPercent}%`
   }
 }
