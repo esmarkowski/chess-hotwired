@@ -1,4 +1,5 @@
 # Chess (Hotwire-native)
+[https://github.com/user-attachments/assets/82f72fd7-5cd2-47e1-926c-c0149134a9ca](https://github.com/user-attachments/assets/82f72fd7-5cd2-47e1-926c-c0149134a9ca)
 
 Multiplayer chess app built with Rails 8, Hotwire (Turbo + Stimulus), Slim, and importmap.
 
