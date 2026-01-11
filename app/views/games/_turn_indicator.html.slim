@@ -2,7 +2,7 @@
 div.turn-indicator.flex.grow-1.items-center.gap-1 id=dom_id(game, :turn) data=turn_indicator_data_attrs(game, position)
   - unless game.over?
     span.turn-indicator__player.font-semibold.px-3.py-1.rounded-xl.flex.items-center.justify-between data-turn-indicator-target="indicator"
-        i.fa-solid.fa-circle.text-peachy-400.fa-fade class="text-[5px]" data-presence-target="indicator"
+        i.fa-solid.fa-circle.text-brand.fa-fade class="text-[5px]" data-presence-target="indicator"
         span = turn_text(game, position)
 
   - if game.checkmate?
@@ -20,7 +20,7 @@ div.turn-indicator.flex.grow-1.items-center.gap-1 id=dom_id(game, :turn) data=tu
         | Resigned!
 
   - elsif game.check?
-      div.turn-indicator__check.text-peachy-400.rounded-md.px-3.py-1.font-bold.text-sm/6.h-8.select-non
+      div.turn-indicator__check.text-brand.rounded-md.px-3.py-1.font-bold.text-sm/6.h-8.select-non
         | Check!
   - else
     / no additional status

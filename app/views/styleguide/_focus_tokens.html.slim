@@ -1,0 +1,69 @@
+/ ============================================================
+/ RING TOKEN (1 token)
+/ ============================================================
+section#ring-tokens.pt-8.border-t.border-default
+  .mb-6
+    h2.text-3xl.font-bold.text-primary.mb-2 Ring Token
+    p.text-secondary 1 token for focus rings
+
+  .bg-surface.rounded-lg.border.border-default.p-8.max-w-2xl
+    .mb-4
+      .text-xs.font-mono.text-tertiary.mb-4 ring-focus
+      p.text-primary.mb-6 Focus ring for keyboard navigation and accessibility
+    
+    .space-y-4
+      button.px-4.py-2.rounded-lg.bg-primary.text-inverse.focus:ring-4.focus:ring-focus.transition-all Focus me (keyboard)
+      input.px-4.py-2.rounded-lg.border.border-default.bg-surface.text-primary.focus:ring-4.focus:ring-focus.outline-none.transition-all(type="text" placeholder="Focus me (click or tab)")
+      
+    code.text-xs.font-mono.text-secondary.mt-6.block .focus:ring-4.ring-focus
+
+/ ============================================================
+/ INTERACTIVE DEMOS
+/ ============================================================
+section#interactive-demos.pt-8.border-t.border-default
+  .mb-6
+    h2.text-3xl.font-bold.text-primary.mb-2 Interactive States
+    p.text-secondary Hover and focus behaviors in action
+
+  .grid.gap-6.md:grid-cols-2.lg:grid-cols-3
+    / Primary Button
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Primary Button
+      button.w-full.px-6.py-3.rounded-lg.bg-primary.text-inverse.hover:bg-primary-hover.transition-colors
+        | Hover Me
+      code.text-xs.font-mono.text-secondary.mt-4.block .bg-primary.hover:bg-primary-hover
+
+    / Brand Button
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Brand Button
+      button.w-full.px-6.py-3.rounded-lg.bg-brand.text-inverse.hover:bg-brand-hover.transition-colors
+        | Hover Me
+      code.text-xs.font-mono.text-secondary.mt-4.block .bg-brand.hover:bg-brand-hover
+
+    / Secondary Button
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Secondary Button
+      button.w-full.px-6.py-3.rounded-lg.bg-secondary.text-primary.border.border-default.hover:bg-secondary-hover.transition-colors
+        | Hover Me
+      code.text-xs.font-mono.text-secondary.mt-4.block .bg-secondary.hover:bg-secondary-hover
+
+    / Surface Hover
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Hoverable Surface
+      .p-4.rounded-lg.bg-surface.border.border-default.hover:bg-surface-hover.cursor-pointer.transition-colors
+        p.text-primary Hover over this card
+      code.text-xs.font-mono.text-secondary.mt-4.block .hover:bg-surface-hover
+
+    / Warning Hover
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Warning Button
+      button.w-full.px-6.py-3.rounded-lg.bg-warning.text-primary.hover:bg-warning-hover.hover:text-inverse.transition-colors
+        | Hover Me
+      code.text-xs.font-mono.text-secondary.mt-4.block .bg-warning.hover:bg-warning-hover
+
+    / Subtle Brand
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-xs.font-mono.text-tertiary.mb-4 Subtle Brand Button
+      button.w-full.px-6.py-3.rounded-lg.bg-primary-subtle.text-brand.border.border-brand.hover:bg-primary-subtle-hover.transition-colors
+        | Hover Me
+      code.text-xs.font-mono.text-secondary.mt-4.block .bg-primary-subtle.hover:bg-primary-subtle-hover

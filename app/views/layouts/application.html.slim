@@ -23,32 +23,24 @@ html.overflow-x-hidden data-controller="theme"
     script src="https://kit.fontawesome.com/ac8b52a6bb.js" crossorigin="anonymous"
     = javascript_importmap_tags
 
-  body.min-h-screen.bg-gradient.text-peachy-800.overflow-x-hidden.w-full.noto-sans-normal-100.dark:bg-slate-900.dark:text-slate-100
-    header.bg-transparent.w-full.dark:bg-slate-800.dark:border-slate-700
-      .mx-auto.flex.max-w-5xl.text-peachy-600.items-center.justify-between.px-2.sm:px-4.py-3.w-full
-        = link_to root_path, class: "text-xl font-semibold text-peachy-800 shrink-0 dark:text-slate-300"
+  body.min-h-screen.bg-base.text-primary.overflow-x-hidden.w-full.noto-sans-normal-100
+    header.bg-transparent.w-full
+      .mx-auto.flex.max-w-5xl.text-secondary.items-center.justify-between.px-2.sm:px-4.py-3.w-full
+        = link_to root_path, class: "text-xl font-semibold text-primary shrink-0"
           i.fa.fa-sharp-duotone.fa-solid.fa-chess.me-1
           |  Chess
         nav.flex.items-center.gap-3.text-sm.shrink-0
           - if logged_in?
             / span class="text-slate-600" = current_user.email
-            = link_to sign_out_path, data: { turbo_method: :delete }, class: "font-normal rounded-md border px-3 py-1.5 hover:bg-peachy-800 whitespace-nowrap dark:border-slate-600 dark:hover:bg-slate-700"
+            = link_to sign_out_path, data: { turbo_method: :delete }, class: "btn-tertiary btn-sm whitespace-nowrap"
               i.fa.fa-sharp.fa-solid.fa-right-from-bracket.me-1
               |  Sign out
           - else
-            = link_to sign_in_path, class: "rounded-md border px-3 py-1.5 hover:bg-primary whitespace-nowrap dark:border-slate-600 dark:hover:bg-slate-700"
-              i.fa.fa-sharp.fa-solid.fa-right-to-bracket.me-1
-              |  Sign in
-            = link_to sign_up_path, class: "rounded-md px-3 py-1.5 text-peachy-600 hover:bg-peachy-800 whitespace-nowrap dark:bg-slate-700 dark:hover:bg-slate-600"
-              i.fa.fa-sharp.fa-solid.fa-user-plus.me-1
-              |  Sign up
+            = render "shared/auth_links"
 
     main.mx-auto.max-w-5xl.px-8.sm:px-4.py-4.w-full
-      - if flash[:notice].present?
-        div.mb-4.rounded-md.px-4.py-3.text-center.font-bold.text-emerald-900.dark:border-emerald-800.dark:bg-emerald-950.dark:text-emerald-100 data-controller="flash" data-flash-delay-value="3000"
-          = flash[:notice]
-      - if flash[:alert].present?
-        div.mb-4.rounded-md.border.border-rose-200.bg-rose-50.px-4.py-3.text-rose-900.dark:border-rose-800.dark:bg-rose-950.dark:text-rose-100 data-controller="flash" data-flash-delay-value="5000"
-          = flash[:alert]
+      .relative.w-full.top-4.left-0.flex.items-center.justify-center.fade-out
+        = render "shared/flash_messages"
+
 
       = yield

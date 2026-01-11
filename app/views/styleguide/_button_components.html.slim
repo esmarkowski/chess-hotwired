@@ -1,0 +1,159 @@
+/ Button Component Classes Section
+.space-y-6
+  / Header
+  div
+    h2.text-2xl.font-semibold.text-primary.mb-2 Button Components
+    p.text-secondary Helper classes for consistent button styling across the application.
+  
+  / Primary Buttons
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Primary Buttons
+    p.text-sm.text-secondary Brand colored, most prominent action buttons
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-primary Normal
+      button.btn-primary:hover.pointer-events-none Hover
+      button.btn-primary:focus.pointer-events-none Focused
+      button.btn-primary:disabled Disabled
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code &lt;button class="btn-primary"&gt;Button&lt;/button&gt;
+  
+  / Secondary Buttons
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Secondary Buttons
+    p.text-sm.text-secondary Outlined buttons for secondary actions
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-secondary Normal
+      button.btn-secondary:hover.pointer-events-none Hover
+      button.btn-secondary:focus.pointer-events-none Focused
+      button.btn-secondary:disabled Disabled
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code &lt;button class="btn-secondary"&gt;Button&lt;/button&gt;
+  
+  / Tertiary Buttons
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Tertiary Buttons
+    p.text-sm.text-secondary Minimal text-only buttons for low-priority actions
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-tertiary Normal
+      button.btn-tertiary:hover.pointer-events-none Hover
+      button.btn-tertiary:focus.pointer-events-none Focused
+      button.btn-tertiary:disabled Disabled
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code &lt;button class="btn-tertiary"&gt;Button&lt;/button&gt;
+  
+  / Danger Buttons
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Danger Buttons
+    p.text-sm.text-secondary Destructive actions like delete or remove
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-danger Normal
+      button.btn-danger:hover.pointer-events-none Hover
+      button.btn-danger:focus.pointer-events-none Focused
+      button.btn-danger:disabled Disabled
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code &lt;button class="btn-danger"&gt;Delete&lt;/button&gt;
+  
+  / Success Buttons
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Success Buttons
+    p.text-sm.text-secondary Confirmation and success actions
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-success Normal
+      button.btn-success:hover.pointer-events-none Hover
+      button.btn-success:focus.pointer-events-none Focused
+      button.btn-success:disabled Disabled
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code &lt;button class="btn-success"&gt;Confirm&lt;/button&gt;
+  
+  / Size Variants
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Size Variants
+    p.text-sm.text-secondary Combine with size classes for different button sizes
+    .flex.flex-wrap.gap-3.items-center
+      button.btn-primary.btn-sm Small
+      button.btn-primary Default
+      button.btn-primary.btn-lg Large
+    pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+      code
+        | &lt;button class="btn-primary btn-sm"&gt;Small&lt;/button&gt;
+        br
+        | &lt;button class="btn-primary"&gt;Default&lt;/button&gt;
+        br
+        | &lt;button class="btn-primary btn-lg"&gt;Large&lt;/button&gt;
+  
+  / Mixed Examples
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Real-World Examples
+    p.text-sm.text-secondary Common button combinations in the app
+    
+    / Modal-style action buttons
+    .p-4.bg-surface-elevated.rounded-lg.border.border-default
+      p.text-sm.text-secondary.mb-3 Modal footer with cancel and confirm
+      .flex.gap-3.justify-end
+        button.btn-secondary Cancel
+        button.btn-primary Confirm
+    
+    / Delete confirmation
+    .p-4.bg-surface-elevated.rounded-lg.border.border-default.mt-3
+      p.text-sm.text-secondary.mb-3 Destructive action with tertiary cancel
+      .flex.gap-3.justify-end
+        button.btn-tertiary Cancel
+        button.btn-danger Delete Account
+    
+    / Form actions
+    .p-4.bg-surface-elevated.rounded-lg.border.border-default.mt-3
+      p.text-sm.text-secondary.mb-3 Form with multiple action levels
+      .flex.gap-3
+        button.btn-primary Save
+        button.btn-secondary Save as Draft
+        button.btn-tertiary Reset
+  
+  / Outline Variants
+  .space-y-3
+    h3.text-lg.font-semibold.text-primary Outline Modifier
+    p.text-sm.text-secondary Combine .btn-outline with any button type for transparent backgrounds
+    
+    .space-y-4
+      / Primary Outline
+      div
+        h4.text-md.font-medium.text-primary.mb-2 Primary + Outline
+        .flex.flex-wrap.gap-3.items-center
+          button.btn-primary.btn-outline Normal
+          button.btn-primary.btn-outline:hover.pointer-events-none Hover
+          button.btn-primary.btn-outline:focus.pointer-events-none Focused
+          button.btn-primary.btn-outline:disabled Disabled
+        pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+          code &lt;button class="btn-primary btn-outline"&gt;Button&lt;/button&gt;
+      
+      / Secondary Outline
+      div
+        h4.text-md.font-medium.text-primary.mb-2 Secondary + Outline
+        .flex.flex-wrap.gap-3.items-center
+          button.btn-secondary.btn-outline Normal
+          button.btn-secondary.btn-outline:hover.pointer-events-none Hover
+          button.btn-secondary.btn-outline:focus.pointer-events-none Focused
+          button.btn-secondary.btn-outline:disabled Disabled
+        pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+          code &lt;button class="btn-secondary btn-outline"&gt;Button&lt;/button&gt;
+      
+      / Danger Outline
+      div
+        h4.text-md.font-medium.text-primary.mb-2 Danger + Outline
+        .flex.flex-wrap.gap-3.items-center
+          button.btn-danger.btn-outline Normal
+          button.btn-danger.btn-outline:hover.pointer-events-none Hover
+          button.btn-danger.btn-outline:focus.pointer-events-none Focused
+          button.btn-danger.btn-outline:disabled Disabled
+        pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+          code &lt;button class="btn-danger btn-outline"&gt;Delete&lt;/button&gt;
+      
+      / Success Outline
+      div
+        h4.text-md.font-medium.text-primary.mb-2 Success + Outline
+        .flex.flex-wrap.gap-3.items-center
+          button.btn-success.btn-outline Normal
+          button.btn-success.btn-outline:hover.pointer-events-none Hover
+          button.btn-success.btn-outline:focus.pointer-events-none Focused
+          button.btn-success.btn-outline:disabled Disabled
+        pre.mt-2.p-3.bg-surface-elevated.rounded-md.text-sm.font-mono.text-secondary
+          code &lt;button class="btn-success btn-outline"&gt;Confirm&lt;/button&gt;

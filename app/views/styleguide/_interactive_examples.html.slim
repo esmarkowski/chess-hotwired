@@ -1,0 +1,130 @@
+/ ============================================================
+/ COMPONENT EXAMPLES
+/ ============================================================
+section#component-examples.pt-8.border-t.border-default.pb-16
+  .mb-6
+    h2.text-3xl.font-bold.text-primary.mb-2 Component Examples
+    p.text-secondary Real-world component patterns using semantic tokens
+
+  .grid.gap-6.md:grid-cols-2
+    / Alert Components
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-sm.font-semibold.text-primary.mb-4 Alert Variants
+      
+      .space-y-4
+        / Success Alert
+        .bg-success.border.border-success.rounded-lg.p-4
+          .flex.items-start
+            .flex-shrink-0.text-success
+              i.fa-solid.fa-circle-check
+            .ml-3
+              .text-sm.font-medium.text-success-emphasis Success
+              .text-sm.text-success.mt-1 Your changes have been saved successfully.
+
+        / Error Alert
+        .bg-error.border.border-error.rounded-lg.p-4
+          .flex.items-start
+            .flex-shrink-0.text-error
+              i.fa-solid.fa-circle-exclamation
+            .ml-3
+              .text-sm.font-medium.text-error Error
+              .text-sm.text-error.mt-1 There was a problem processing your request.
+
+        / Warning Alert
+        .bg-warning.border.border-default.rounded-lg.p-4
+          .flex.items-start
+            .flex-shrink-0.text-warning
+              i.fa-solid.fa-triangle-exclamation
+            .ml-3
+              .text-sm.font-medium.text-warning Warning
+              .text-sm.text-warning.mt-1 This action cannot be undone.
+
+        / Info Alert
+        .bg-info.border.border-default.rounded-lg.p-4
+          .flex.items-start
+            .flex-shrink-0.text-info
+              i.fa-solid.fa-circle-info
+            .ml-3
+              .text-sm.font-medium.text-info Information
+              .text-sm.text-info.mt-1 Your session will expire in 5 minutes.
+
+    / Form Elements
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-sm.font-semibold.text-primary.mb-4 Form Elements
+      
+      form.space-y-4
+        div
+          label.block.text-sm.font-medium.text-primary.mb-2 Email Address
+          input.w-full.px-4.py-2.rounded-lg.border.border-default.bg-surface.text-primary.placeholder:text-tertiary.focus:ring-4.focus:ring-focus.focus:border-focus.outline-none.transition-all(
+            type="email"
+            placeholder="you@example.com"
+          )
+          p.text-xs.text-tertiary.mt-1 We'll never share your email.
+
+        div
+          label.block.text-sm.font-medium.text-primary.mb-2 Password
+          input.w-full.px-4.py-2.rounded-lg.border.border-error.bg-surface.text-primary.placeholder:text-tertiary.focus:ring-4.focus:ring-focus.focus:border-focus.outline-none.transition-all(
+            type="password"
+            placeholder="••••••••"
+          )
+          p.text-xs.text-error.mt-1 Password must be at least 8 characters.
+
+        div
+          label.block.text-sm.font-medium.text-disabled.mb-2 Phone (Disabled)
+          input.w-full.px-4.py-2.rounded-lg.border.border-default.bg-surface-subtle.text-disabled.cursor-not-allowed(
+            type="tel"
+            placeholder="(555) 555-5555"
+            disabled="disabled"
+          )
+
+        .flex.gap-3
+          button.flex-1.px-4.py-2.rounded-lg.bg-brand.text-inverse.hover:bg-brand-hover.transition-colors(type="submit")
+            | Submit
+          button.flex-1.px-4.py-2.rounded-lg.bg-secondary.text-primary.border.border-default.hover:bg-secondary-hover.transition-colors(type="button")
+            | Cancel
+
+    / Cards
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-sm.font-semibold.text-primary.mb-4 Card Variants
+      
+      .space-y-4
+        / Default Card
+        .bg-surface.border.border-default.rounded-lg.p-4.hover:bg-surface-hover.cursor-pointer.transition-colors
+          .text-sm.font-medium.text-primary Default Card
+          .text-xs.text-secondary.mt-1 Standard content card with hover state
+
+        / Elevated Card
+        .bg-surface-elevated.border.border-default.rounded-lg.p-4.shadow-lg
+          .text-sm.font-medium.text-primary Elevated Card
+          .text-xs.text-secondary.mt-1 Raised above other content
+
+        / Subtle Card
+        .bg-surface-subtle.border.border-subtle.rounded-lg.p-4
+          .text-sm.font-medium.text-secondary Subtle Card
+          .text-xs.text-tertiary.mt-1 Low contrast background
+
+    / Badges & Pills
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .text-sm.font-semibold.text-primary.mb-4 Badges & Status
+      
+      .space-y-4
+        .flex.flex-wrap.gap-2
+          span.px-3.py-1.rounded-full.bg-success.text-success-emphasis.text-xs.font-medium Active
+          span.px-3.py-1.rounded-full.bg-error.text-error.text-xs.font-medium Error
+          span.px-3.py-1.rounded-full.bg-warning.text-warning.text-xs.font-medium Pending
+          span.px-3.py-1.rounded-full.bg-info.text-info.text-xs.font-medium Info
+          span.px-3.py-1.rounded-full.bg-primary-subtle.text-brand.border.border-brand.text-xs.font-medium New
+
+        .flex.flex-wrap.gap-2
+          span.px-3.py-1.rounded-full.bg-primary.text-inverse.text-xs.font-medium Primary
+          span.px-3.py-1.rounded-full.bg-brand.text-inverse.text-xs.font-medium Brand
+          span.px-3.py-1.rounded-full.bg-surface-subtle.text-secondary.border.border-default.text-xs.font-medium Neutral
+
+/ Footer
+.bg-surface.border-t.border-default.mt-16
+  .max-w-7xl.mx-auto.px-6.py-8
+    .text-center
+      p.text-sm.text-secondary Semantic Color Tokens Styleguide
+      p.text-xs.text-tertiary.mt-2 42 tokens | Tailwind v4 | Light & Dark Mode Support
+      p.text-xs.text-tertiary.mt-4
+        | Toggle dark mode with the button in the header to see all tokens adapt automatically.

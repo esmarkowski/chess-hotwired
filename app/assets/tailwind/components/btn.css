@@ -1,0 +1,228 @@
+/* ============================================
+   Button Component Classes
+   ============================================ */
+
+/* Base button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+/* Primary button - Brand colored, most prominent */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-bg-brand-hover);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Secondary button - Outlined with subtle fill */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-surface-hover);
+}
+
+.btn-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+.btn-secondary:disabled {
+  background-color: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Tertiary button - Minimal, text-only */
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+  background-color: transparent;
+  color: var(--color-bg-brand);
+}
+
+.btn-tertiary:hover {
+  background-color: var(--color-bg-primary-subtle-hover);
+}
+
+.btn-tertiary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+.btn-tertiary:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Danger/destructive button */
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+  background-color: var(--color-bg-error-emphasis);
+  color: var(--color-text-inverse);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-bg-error);
+}
+
+.btn-danger:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+.btn-danger:disabled {
+  background-color: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Success button */
+.btn-success {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: colors 150ms;
+  background-color: var(--color-bg-success-emphasis);
+  color: var(--color-text-inverse);
+}
+
+.btn-success:hover {
+  background-color: var(--color-bg-success);
+}
+
+.btn-success:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-ring-focus);
+}
+
+.btn-success:disabled {
+  background-color: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Size variants */
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/* ============================================
+   Outline Modifier
+   ============================================ */
+
+/* Outline modifier - makes any button transparent with border */
+.btn-primary.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+.btn-primary.btn-outline:hover {
+  background-color: var(--color-bg-primary-subtle);
+  border-color: var(--color-border-brand-emphasis);
+}
+
+.btn-primary.btn-outline:disabled {
+  background-color: transparent;
+  border-color: var(--color-border-disabled);
+}
+
+.btn-danger.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border-error);
+  color: var(--color-text-error);
+}
+
+.btn-danger.btn-outline:hover {
+  background-color: var(--color-bg-error);
+  border-color: var(--color-border-error);
+}
+
+.btn-danger.btn-outline:disabled {
+  background-color: transparent;
+  border-color: var(--color-border-disabled);
+}
+
+.btn-success.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border-success);
+  color: var(--color-text-success);
+}
+
+.btn-success.btn-outline:hover {
+  background-color: var(--color-bg-success);
+  border-color: var(--color-border-success);
+}
+
+.btn-success.btn-outline:disabled {
+  background-color: transparent;
+  border-color: var(--color-border-disabled);
+}
+
+.btn-secondary.btn-outline {
+  background-color: transparent;
+}

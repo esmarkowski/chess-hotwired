@@ -1,19 +1,10 @@
 / Using Tailwind for baseline layout. Works even before Tailwind install.
 div.flex.min-h-screen.items-center.justify-center.-mt-20
 	div.w-full.max-w-md.px-4
-		- if logged_in?
-			div.flex.flex-wrap.gap-3.justify-center
-				= link_to games_path, class: "rounded-md border border-peachy-300 px-4  hover:bg-peachy-400 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center gap-2"
-					i.fa.fa-sharp.fa-solid.fa-list
-					|  My Games
-				= button_to "Create new game", games_path, method: :post, class: "rounded-md bg-peachy-400 px-4 py-2 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
-				= button_to "Create solo game", games_path(mode: "solo"), method: :post, class: "rounded-md border border-peachy-400  px-4 py-2 hover:bg-peachy-600 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
+		div.flex.flex-wrap.gap-3.justify-center
 
-			p.mt-4.text-xs.justify-center.flex.dark:text-slate-500
-				| Solo games let you play both sides.
-		- else
-			p.text-center.mt-4.dark:text-slate-300 Welcome — please sign in.
-			div.flex.flex-wrap.gap-3.justify-center
-				div.mt-3.flex.gap-3
-					= link_to "Sign in", sign_in_path, class: "rounded-md border px-4 py-2 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700"
-					= link_to "Sign up", sign_up_path, class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
+			= button_to "Create new game", games_path, method: :post, class: "btn-primary"
+			= button_to "Create solo game", games_path(mode: "solo"), method: :post, class: "btn-primary btn-outline"
+			= link_to games_path, class: "btn-tertiary gap-2"
+				i.fa.fa-solid.fa-chess-board
+				|  My Games

@@ -1,20 +1,22 @@
-h1 class="text-2xl font-semibold" Sign up
+div.text-center.mb-8
+  h1.text-3xl.font-bold.text-primary Create your account
+  p.mt-2.text-sm.text-secondary Start playing chess today
 
-= form_with model: @user, url: sign_up_path, class: "mt-6 space-y-4" do |f|
+= form_with model: @user, url: sign_up_path, class: "space-y-4" do |f|
   div
-    = f.label :email, class: "block text-sm font-medium text-slate-700"
-    = f.email_field :email, required: true, autofocus: true, class: "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
-
-  div
-    = f.label :password, class: "block text-sm font-medium text-slate-700"
-    = f.password_field :password, required: true, class: "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+    = f.label :email, class: "block text-sm font-medium text-primary"
+    = f.email_field :email, required: true, autofocus: true, class: "mt-1 w-full rounded-md border border-default bg-surface px-3 py-2 text-sm shadow-sm focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus"
 
   div
-    = f.label :password_confirmation, class: "block text-sm font-medium text-slate-700"
-    = f.password_field :password_confirmation, required: true, class: "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+    = f.label :password, class: "block text-sm font-medium text-primary"
+    = f.password_field :password, required: true, class: "mt-1 w-full rounded-md border border-default bg-surface px-3 py-2 text-sm shadow-sm focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus"
 
   div
-    = f.submit "Create account", class: "rounded-md bg-slate-900 px-4 py-2 text-white hover:bg-slate-800"
+    = f.label :password_confirmation, class: "block text-sm font-medium text-primary"
+    = f.password_field :password_confirmation, required: true, class: "mt-1 w-full rounded-md border border-default bg-surface px-3 py-2 text-sm shadow-sm focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus"
+
+  div
+    = f.submit "Create account", class: "btn-primary w-full"
 
 - if @user.errors.any?
   div class="mt-6 rounded-md border border-rose-200 bg-rose-50 px-4 py-3"
@@ -22,3 +24,9 @@ h1 class="text-2xl font-semibold" Sign up
     ul class="mt-2 list-disc pl-5 text-sm text-rose-900"
       - @user.errors.full_messages.each do |msg|
         li = msg
+
+div.mt-6.text-center
+  p.text-sm.text-secondary
+    | Already have an account?
+    = " "
+    = link_to "Sign in", sign_in_path, class: "font-medium text-primary hover:text-secondary underline"

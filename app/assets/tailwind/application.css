@@ -2,8 +2,210 @@
 
 @theme {
   --color-scheme: light dark;
-  --color-peachy: #ed426419;
-  --color-creamy: #ffedbc70;
+  
+  /* Gradient variables - Light Mode */
+  --gradient-from: oklch(0.98 0.025 35); /* peachy cream */
+  --gradient-to: oklch(0.96 0.030 75); /* warm apricot */
+  
+  /* Text Tokens - Light Mode (Warm, muted tones harmonizing with peach) */
+  --color-text-primary: oklch(0.32 0.020 30); /* warm charcoal */
+  --color-text-secondary: oklch(0.50 0.025 35); /* muted warm taupe */
+  --color-text-tertiary: oklch(0.62 0.020 40); /* light warm taupe */
+  --color-text-disabled: oklch(0.72 0.015 38); /* soft warm disabled */
+  --color-text-inverse: oklch(0.99 0.008 40); /* warm off-white */
+  --color-text-brand: oklch(0.55 0.10 15); /* peachy-coral */
+  --color-text-brand-emphasis: oklch(0.48 0.12 12); /* deeper coral */
+  --color-text-success: oklch(0.55 0.08 145); /* soft sage green */
+  --color-text-success-emphasis: oklch(0.45 0.10 145); /* deeper sage */
+  --color-text-error: oklch(0.52 0.10 15); /* muted coral-rose */
+  --color-text-warning: oklch(0.55 0.10 60); /* warm amber */
+  --color-text-info: oklch(0.52 0.08 210); /* soft sky blue */
+  
+  /* Surface Tokens - Light Mode (Peachy creams and warm pastels) */
+  --color-bg-base: radial-gradient(circle at top, var(--gradient-from), var(--gradient-to)); /* peachy gradient */
+  --color-bg-surface: oklch(0.99 0.012 40); /* warm cream white */
+  --color-bg-surface-elevated: oklch(0.995 0.010 38); /* slightly warmer */
+  --color-bg-surface-hover: oklch(0.96 0.020 35); /* warm hover */
+  --color-bg-surface-subtle: oklch(0.97 0.018 42); /* soft peachy tint */
+  --color-bg-surface-subtle-hover: oklch(0.94 0.025 40); /* deeper peachy */
+  --color-bg-primary: oklch(0.55 0.08 30); /* muted terracotta */
+  --color-bg-primary-hover: oklch(0.50 0.10 28); /* deeper terracotta */
+  --color-bg-brand: oklch(0.72 0.10 15); /* peachy-pink */
+  --color-bg-brand-hover: oklch(0.65 0.12 13); /* deeper peach */
+  --color-bg-primary-subtle: oklch(0.95 0.035 20 / 0.5); /* soft peachy wash */
+  --color-bg-primary-subtle-hover: oklch(0.90 0.050 18); /* peachy hover */
+  --color-bg-secondary: oklch(0.98 0.015 45); /* soft warm cream */
+  --color-bg-secondary-hover: oklch(0.95 0.020 42); /* warm hover */
+  --color-bg-success: oklch(0.93 0.050 145); /* soft sage tint */
+  --color-bg-success-emphasis: oklch(0.60 0.09 145); /* sage emphasis */
+  --color-bg-error: oklch(0.95 0.045 15); /* soft coral tint */
+  --color-bg-error-emphasis: oklch(0.55 0.10 15); /* coral emphasis */
+  --color-bg-warning: oklch(0.93 0.055 60); /* soft amber tint */
+  --color-bg-warning-hover: oklch(0.80 0.080 58); /* amber hover */
+  --color-bg-info: oklch(0.95 0.040 210); /* soft sky blue tint */
+  --color-bg-disabled: oklch(0.93 0.012 40); /* warm disabled */
+  --color-bg-overlay: oklch(0.0 0 0 / 0.4); /* soft overlay */
+  
+  /* Border Tokens - Light Mode (Warm, harmonious borders) */
+  --color-border-default: oklch(0.88 0.020 42); /* soft peachy-tan */
+  --color-border-subtle: oklch(0.92 0.015 40); /* very subtle warm */
+  --color-border-emphasis: oklch(0.82 0.030 38); /* warm emphasis */
+  --color-border-focus: oklch(0.60 0.12 210); /* bright sky blue focus */
+  --color-border-brand: oklch(0.78 0.08 15); /* peachy border */
+  --color-border-brand-emphasis: oklch(0.68 0.10 14); /* strong peach */
+  --color-border-error: oklch(0.75 0.08 15); /* soft coral border */
+  --color-border-success: oklch(0.75 0.08 145); /* soft sage border */
+  --color-border-disabled: oklch(0.90 0.012 40); /* warm disabled */
+  
+  /* Focus Ring Token - Light Mode (Distinct sky blue) */
+  --color-ring-focus: oklch(0.60 0.15 210); /* bright sky blue ring */
+}
+
+/* ============================================
+   Component Layers
+   ============================================ */
+@layer components {
+  @import "./components/btn.css";
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root:where(.dark, .dark *) {
+  /* Gradient variables - Dark Mode */
+  --gradient-from: oklch(0.22 0.025 30); /* deep warm slate */
+  --gradient-to: oklch(0.18 0.020 25); /* deeper warm charcoal */
+  
+  /* Text Tokens - Dark Mode (Warm, harmonious tones) */
+  --color-text-primary: oklch(0.92 0.015 40); /* warm cream-white */
+  --color-text-secondary: oklch(0.78 0.020 38); /* soft warm taupe */
+  --color-text-tertiary: oklch(0.68 0.020 35); /* muted warm gray */
+  --color-text-disabled: oklch(0.58 0.015 38); /* soft disabled */
+  --color-text-inverse: oklch(0.15 0.018 30); /* deep warm charcoal */
+  --color-text-brand: oklch(0.78 0.10 15); /* bright peachy-coral */
+  --color-text-brand-emphasis: oklch(0.85 0.11 13); /* lighter coral */
+  --color-text-success: oklch(0.78 0.08 145); /* bright sage */
+  --color-text-success-emphasis: oklch(0.85 0.07 145); /* lighter sage */
+  --color-text-error: oklch(0.78 0.09 15); /* bright coral-rose */
+  --color-text-warning: oklch(0.78 0.10 60); /* bright amber */
+  --color-text-info: oklch(0.78 0.08 210); /* bright sky blue */
+  
+  /* Surface Tokens - Dark Mode (Deep warm tones) */
+  --color-bg-base: radial-gradient(circle at top, var(--gradient-from), var(--gradient-to)); /* warm dark gradient */
+  --color-bg-surface: oklch(0.24 0.020 32); /* deep warm gray */
+  --color-bg-surface-elevated: oklch(0.28 0.022 30); /* elevated warm */
+  --color-bg-surface-hover: oklch(0.32 0.025 32); /* warm hover */
+  --color-bg-surface-subtle: oklch(0.22 0.018 30); /* subtle deep */
+  --color-bg-surface-subtle-hover: oklch(0.28 0.022 32); /* subtle hover */
+  --color-bg-primary: oklch(0.48 0.10 30); /* muted warm terracotta */
+  --color-bg-primary-hover: oklch(0.54 0.11 28); /* brighter terracotta */
+  --color-bg-brand: oklch(0.52 0.10 15); /* muted peachy */
+  --color-bg-brand-hover: oklch(0.60 0.11 13); /* brighter peach */
+  --color-bg-primary-subtle: oklch(0.30 0.040 20 / 0.4); /* soft peachy tint */
+  --color-bg-primary-subtle-hover: oklch(0.36 0.050 18); /* peachy hover */
+  --color-bg-secondary: oklch(0.28 0.020 35); /* warm secondary */
+  --color-bg-secondary-hover: oklch(0.32 0.025 33); /* warm hover */
+  --color-bg-success: oklch(0.32 0.070 145); /* deep sage tint */
+  --color-bg-success-emphasis: oklch(0.45 0.09 145); /* sage emphasis */
+  --color-bg-error: oklch(0.32 0.070 15); /* deep coral tint */
+  --color-bg-error-emphasis: oklch(0.45 0.09 15); /* coral emphasis */
+  --color-bg-warning: oklch(0.38 0.080 60); /* deep amber tint */
+  --color-bg-warning-hover: oklch(0.48 0.090 58); /* amber hover */
+  --color-bg-info: oklch(0.32 0.060 210); /* deep sky blue tint */
+  --color-bg-disabled: oklch(0.30 0.015 35); /* warm disabled */
+  --color-bg-overlay: oklch(0.0 0 0 / 0.6); /* soft overlay */
+  
+  /* Border Tokens - Dark Mode (Warm, harmonious) */
+  --color-border-default: oklch(0.42 0.025 35); /* warm slate border */
+  --color-border-subtle: oklch(0.36 0.020 33); /* subtle warm */
+  --color-border-emphasis: oklch(0.50 0.030 38); /* warm emphasis */
+  --color-border-focus: oklch(0.65 0.12 210); /* bright sky blue focus */
+  --color-border-brand: oklch(0.62 0.09 15); /* peachy border */
+  --color-border-brand-emphasis: oklch(0.70 0.10 13); /* strong peach */
+  --color-border-error: oklch(0.58 0.08 15); /* coral border */
+  --color-border-success: oklch(0.58 0.08 145); /* sage border */
+  --color-border-disabled: oklch(0.38 0.015 35); /* warm disabled */
+  
+  /* Focus Ring Token - Dark Mode (Distinct sky blue) */
+  --color-ring-focus: oklch(0.65 0.15 210); /* bright sky blue ring */
+}
+
+/* Explicit utility class generation for semantic tokens */
+@layer utilities {
+  /* Text color utilities */
+  .text-primary { color: var(--color-text-primary); }
+  .text-secondary { color: var(--color-text-secondary); }
+  .text-tertiary { color: var(--color-text-tertiary); }
+  .text-disabled { color: var(--color-text-disabled); }
+  .text-inverse { color: var(--color-text-inverse); }
+  .text-brand { color: var(--color-text-brand); }
+  .text-brand-emphasis { color: var(--color-text-brand-emphasis); }
+  .text-success { color: var(--color-text-success); }
+  .text-success-emphasis { color: var(--color-text-success-emphasis); }
+  .text-error { color: var(--color-text-error); }
+  .text-warning { color: var(--color-text-warning); }
+  .text-info { color: var(--color-text-info); }
+  
+  /* Background color utilities */
+  .bg-base { background: var(--color-bg-base); }
+  .bg-surface { background-color: var(--color-bg-surface); }
+  .bg-surface-elevated { background-color: var(--color-bg-surface-elevated); }
+  .bg-surface-hover { background-color: var(--color-bg-surface-hover); }
+  .bg-surface-subtle { background-color: var(--color-bg-surface-subtle); }
+  .bg-surface-subtle-hover { background-color: var(--color-bg-surface-subtle-hover); }
+  .bg-primary { background-color: var(--color-bg-primary); }
+  .bg-primary-hover { background-color: var(--color-bg-primary-hover); }
+  .bg-brand { background-color: var(--color-bg-brand); }
+  .bg-brand-hover { background-color: var(--color-bg-brand-hover); }
+  .bg-primary-subtle { background-color: var(--color-bg-primary-subtle); }
+  .bg-primary-subtle-hover { background-color: var(--color-bg-primary-subtle-hover); }
+  .bg-secondary { background-color: var(--color-bg-secondary); }
+  .bg-secondary-hover { background-color: var(--color-bg-secondary-hover); }
+  .bg-success { background-color: var(--color-bg-success); }
+  .bg-success-emphasis { background-color: var(--color-bg-success-emphasis); }
+  .bg-error { background-color: var(--color-bg-error); }
+  .bg-error-emphasis { background-color: var(--color-bg-error-emphasis); }
+  .bg-warning { background-color: var(--color-bg-warning); }
+  .bg-warning-hover { background-color: var(--color-bg-warning-hover); }
+  .bg-info { background-color: var(--color-bg-info); }
+  .bg-disabled { background-color: var(--color-bg-disabled); }
+  .bg-overlay { background-color: var(--color-bg-overlay); }
+  
+  /* Hover variants for backgrounds */
+  @media (hover: hover) {
+    .hover\:bg-primary-hover:hover { background-color: var(--color-bg-primary-hover); }
+    .hover\:bg-brand-hover:hover { background-color: var(--color-bg-brand-hover); }
+    .hover\:bg-surface-hover:hover { background-color: var(--color-bg-surface-hover); }
+    .hover\:bg-surface-subtle-hover:hover { background-color: var(--color-bg-surface-subtle-hover); }
+    .hover\:bg-secondary-hover:hover { background-color: var(--color-bg-secondary-hover); }
+    .hover\:bg-warning-hover:hover { background-color: var(--color-bg-warning-hover); }
+    .hover\:bg-primary-subtle-hover:hover { background-color: var(--color-bg-primary-subtle-hover); }
+    .hover\:text-inverse:hover { color: var(--color-text-inverse); }
+  }
+  
+  /* Border color utilities */
+  .border-default { border-color: var(--color-border-default); }
+  .border-subtle { border-color: var(--color-border-subtle); }
+  .border-emphasis { border-color: var(--color-border-emphasis); }
+  .border-focus { border-color: var(--color-border-focus); }
+  .border-brand { border-color: var(--color-border-brand); }
+  .border-brand-emphasis { border-color: var(--color-border-brand-emphasis); }
+  .border-error { border-color: var(--color-border-error); }
+  .border-success { border-color: var(--color-border-success); }
+  .border-disabled { border-color: var(--color-border-disabled); }
+  
+  /* Focus variants for borders */
+  .focus\:border-focus:focus { border-color: var(--color-border-focus); }
+  
+  /* Ring color utilities */
+  .ring-focus { --tw-ring-color: var(--color-ring-focus); }
+  
+  /* Placeholder utilities */
+  .placeholder\:text-tertiary::placeholder { color: var(--color-text-tertiary); }
+  
+  /* Disabled state utilities */
+  .bg-disabled { background-color: var(--color-bg-disabled); }
+  .disabled\:bg-disabled:disabled { background-color: var(--color-bg-disabled); }
+  .disabled\:border-disabled:disabled { border-color: var(--color-border-disabled); }
+  .disabled\:text-disabled:disabled { color: var(--color-text-disabled); }
+}
+

@@ -1,0 +1,117 @@
+/ ============================================================
+/ TEXT TOKENS (12 tokens)
+/ ============================================================
+section#text-tokens
+  .mb-6
+    h2.text-3xl.font-bold.text-primary.mb-2 Text Tokens
+    p.text-secondary 12 tokens for text content across all semantic contexts
+
+  / Grid layout for text tokens
+  .grid.gap-6.md:grid-cols-2
+    / Primary Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-primary
+        p.text-2xl.text-primary Primary text — the main content
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-primary
+
+    / Secondary Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-secondary
+        p.text-2xl.text-secondary Secondary text — supporting content
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-secondary
+
+    / Tertiary Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-tertiary
+        p.text-2xl.text-tertiary Tertiary text — low emphasis
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-tertiary
+
+    / Disabled Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-disabled
+        p.text-2xl.text-disabled Disabled text — non-interactive
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-disabled
+
+    / Inverse Text
+    .bg-primary.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 text-inverse
+        p.text-2xl.text-inverse Inverse text — on dark backgrounds
+      .bg-primary-hover.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-inverse.opacity-90
+          | .text-inverse
+
+    / Brand Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-brand
+        p.text-2xl.text-brand Brand text — peachy accent
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-brand
+
+    / Brand Emphasis Text
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-brand-emphasis
+        p.text-2xl.text-brand-emphasis Brand emphasis — stronger accent
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-brand-emphasis
+
+    / Success Text
+    .bg-success.rounded-lg.border.border-success.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-success
+        p.text-2xl.text-success Success text — positive states
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-success
+
+    / Success Emphasis Text
+    .bg-success.rounded-lg.border.border-success.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-success-emphasis
+        p.text-2xl.text-success-emphasis Success emphasis — strong positive
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-success-emphasis
+
+    / Error Text
+    .bg-error.rounded-lg.border.border-error.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-error
+        p.text-2xl.text-error Error text — danger/destructive
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-error
+
+    / Warning Text
+    .bg-warning.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-warning
+        p.text-2xl.text-warning Warning text — caution required
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-warning
+
+    / Info Text
+    .bg-info.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 text-info
+        p.text-2xl.text-info Info text — informational content
+      .bg-surface-subtle.rounded.p-4.mt-4
+        code.text-xs.font-mono.text-secondary
+          | .text-info

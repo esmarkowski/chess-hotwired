@@ -17,54 +17,12 @@
     "wdth" 100;
 }
 
-$color-start: #ed426419;
-$color-end: #ffedbc70;
-$color-peachy: #ed4264;
-$color-creamy: #ffedbc;
-.bg-gradient {
-  background: $color-start;  /* fallback for old browsers */
-  background: -webkit-radial-gradient(circle,  $color-start, $color-end);  /* Chrome 10-25, Safari 5.1-6 */
-  background: radial-gradient(circle, $color-start, $color-end); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-}
-
-.text-peachy-500 {
-  color: $color-peachy;
-}
-.text-peachy-400 {
-  color: lighten($color-peachy, 2%);
-}
-.text-peachy-300 {
-  color: lighten($color-peachy, 10%);
-}
-.text-peachy-600 {
-  color: darken($color-peachy, 20%);
-}
-.text-peachy-800 {
-  color: darken($color-peachy, 45%);
-}
-.text-peachy-200 {
-  color: lighten($color-peachy, 60%);
-}
-.bg-peachy-100 {
-  background-color: lighten($color-peachy, 20%);
-}
-.bg-peachy-200 {
-  background-color: lighten($color-peachy, 10%);
-}
-.bg-peachy-800 {
-  background-color: darken($color-peachy, 65%);
-}
-.bg-peachy-600 {
-  background-color: darken($color-peachy, 15%);
-}
-.bg-peachy-400 {
-  background-color: lighten($color-peachy, 5%);
-}
-
-.text-creamy-500 {
-  color: $color-creamy;
-}
-
-.bg-creamy-100 {
-  background-color: $color-creamy;
-}
+// $color-start: #ed426419;
+// $color-end: #ffedbc70;
+// $color-peachy: #ed4264;
+// $color-creamy: #ffedbc;
+// .bg-gradient {
+//   background: $color-start;  /* fallback for old browsers */
+//   background: -webkit-radial-gradient(circle,  $color-start, $color-end);  /* Chrome 10-25, Safari 5.1-6 */
+//   background: radial-gradient(circle, $color-start, $color-end); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+// }

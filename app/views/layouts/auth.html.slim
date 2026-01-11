@@ -1,0 +1,32 @@
+doctype html
+html.overflow-x-hidden data-controller="theme"
+  head
+    title = content_for(:title) || "Chess"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="apple-mobile-web-app-capable" content="yes"
+    meta name="application-name" content="Chess"
+    meta name="mobile-web-app-capable" content="yes"
+    = csrf_meta_tags
+    = csp_meta_tag
+
+    = yield :head
+
+    link rel="icon" href="/icon.png" type="image/png"
+    link rel="icon" href="/icon.svg" type="image/svg+xml"
+    link rel="apple-touch-icon" href="/icon.png"
+
+    = stylesheet_link_tag "tailwind", "data-turbo-track": "reload"
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    script src="https://kit.fontawesome.com/ac8b52a6bb.js" crossorigin="anonymous"
+    = javascript_importmap_tags
+
+  body.min-h-screen.bg-base.text-primary.flex.flex-col.items-center.justify-center.noto-sans-normal-100
+    header.w-full.py-6.text-center
+      .text-3xl.font-semibold.text-primary
+        i.fa.fa-sharp-duotone.fa-solid.fa-chess.me-2
+        |  Chess
+
+    main.w-full.max-w-md.px-4
+      = render "shared/flash_messages"
+
+      = yield

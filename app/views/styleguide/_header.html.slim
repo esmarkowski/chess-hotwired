@@ -1,0 +1,17 @@
+/ Fixed header with dark mode toggle
+.sticky.top-0.z-50.bg-surface.border-b.border-default.shadow-sm
+  .max-w-7xl.mx-auto.px-6.py-4.flex.items-center.justify-between
+    div
+      h1.text-2xl.font-bold.text-primary Semantic Color Tokens
+      p.text-sm.text-secondary 42 tokens across text, surface, border, and ring categories
+    
+    button.px-4.py-2.rounded-lg.bg-primary.text-inverse.hover:bg-primary-hover.transition-colors(
+      data-controller="theme-toggle"
+      data-action="click->theme-toggle#toggle"
+    )
+      span(data-theme-toggle-target="lightIcon")
+        i.fa-duotone.fa-moon
+        span.ml-2.text-sm Toggle Theme
+      span.hidden(data-theme-toggle-target="darkIcon")
+        i.fa-duotone.fa-sun
+        span.ml-2.text-sm Toggle Theme

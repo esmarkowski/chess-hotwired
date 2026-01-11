@@ -1,0 +1,157 @@
+/ ============================================================
+/ SURFACE TOKENS (21 tokens)
+/ ============================================================
+section#surface-tokens.pt-8.border-t.border-default
+  .mb-6
+    h2.text-3xl.font-bold.text-primary.mb-2 Surface Tokens
+    p.text-secondary 21 tokens for backgrounds and surfaces
+
+  / Base background (full-width demonstration)
+  .mb-6.-mx-6.px-6.py-8.bg-base.border.border-default
+    .text-xs.font-mono.text-tertiary.mb-2 bg-base
+    p.text-primary Base background — outermost layer (gradient in light mode)
+    code.text-xs.font-mono.text-secondary.mt-2.block .bg-base
+
+  / Grid layout for surface tokens
+  .grid.gap-6.md:grid-cols-2.lg:grid-cols-3
+    / Surface
+    .bg-surface.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-surface
+        p.text-primary Standard surface — cards, panels
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-surface
+
+    / Surface Elevated
+    .bg-surface-elevated.rounded-lg.border.border-default.p-6.shadow-lg
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-surface-elevated
+        p.text-primary Elevated surface — modals, popovers
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-surface-elevated
+
+    / Surface Hover
+    .bg-surface-hover.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-surface-hover
+        p.text-primary Hover state for surfaces
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-surface-hover
+
+    / Surface Subtle
+    .bg-surface-subtle.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-surface-subtle
+        p.text-primary Subtle surface — low contrast
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-surface-subtle
+
+    / Primary Background
+    .bg-primary.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-primary
+        p.text-inverse Primary button background
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-primary
+
+    / Primary Hover
+    .bg-primary-hover.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-primary-hover
+        p.text-inverse Primary button hover state
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-primary-hover
+
+    / Brand Background
+    .bg-brand.rounded-lg.border.border-brand.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-brand
+        p.text-inverse Brand/peachy background
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-brand
+
+    / Brand Hover
+    .bg-brand-hover.rounded-lg.border.border-brand-emphasis.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-brand-hover
+        p.text-inverse Brand hover state
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-brand-hover
+
+    / Primary Subtle
+    .bg-primary-subtle.rounded-lg.border.border-brand.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-primary-subtle
+        p.text-primary Subtle brand background
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-primary-subtle
+
+    / Primary Subtle Hover
+    .bg-primary-subtle-hover.rounded-lg.border.border-brand.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-primary-subtle-hover
+        p.text-primary Subtle brand hover
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-primary-subtle-hover
+
+    / Secondary Background
+    .bg-secondary.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-secondary
+        p.text-primary Secondary button (transparent)
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-secondary
+
+    / Secondary Hover
+    .bg-secondary-hover.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-secondary-hover
+        p.text-primary Secondary button hover
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-secondary-hover
+
+    / Success Background
+    .bg-success.rounded-lg.border.border-success.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-success
+        p.text-success Success background — alerts, badges
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-success
+
+    / Success Emphasis
+    .bg-success-emphasis.rounded-lg.border.border-success.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-success-emphasis
+        p.text-inverse Strong success background
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-success-emphasis
+
+    / Error Background
+    .bg-error.rounded-lg.border.border-error.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-error
+        p.text-error Error background — alerts
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-error
+
+    / Error Emphasis
+    .bg-error-emphasis.rounded-lg.border.border-error.p-6
+      .mb-4
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2 bg-error-emphasis
+        p.text-inverse Strong error background
+      code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-error-emphasis
+
+    / Warning Background
+    .bg-warning.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-warning
+        p.text-warning Warning background — alerts
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-warning
+
+    / Warning Hover
+    .bg-warning-hover.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-warning-hover
+        p.text-primary Warning hover state
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-warning-hover
+
+    / Info Background
+    .bg-info.rounded-lg.border.border-default.p-6
+      .mb-4
+        .text-xs.font-mono.text-tertiary.mb-2 bg-info
+        p.text-info Info background — alerts, tooltips
+      code.text-xs.font-mono.text-secondary.mt-2.block .bg-info
+
+  / Overlay (special full-width demo)
+  .mt-6.relative.rounded-lg.overflow-hidden.h-48
+    img.w-full.h-full.object-cover(src="https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=800" alt="Chess pieces")
+    .absolute.inset-0.bg-overlay.flex.items-center.justify-center
+      div
+        .text-xs.font-mono.text-inverse.opacity-70.mb-2.text-center bg-overlay
+        p.text-inverse.text-2xl.font-bold Overlay on content
+        code.text-xs.font-mono.text-inverse.opacity-90.mt-2.block .bg-overlay
