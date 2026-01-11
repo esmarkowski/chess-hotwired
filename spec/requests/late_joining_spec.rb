@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Game with late joining black player", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "allows black to move after joining mid-game" do
     white = User.create!(email: "white_late@example.com", password: "password", password_confirmation: "password")
     black = User.create!(email: "black_late@example.com", password: "password", password_confirmation: "password")
@@ -22,6 +18,7 @@ RSpec.describe "Game with late joining black player", type: :request do
     expect(game.fen).to include(" b ") # Now it's black's turn
 
     # Black joins the game
+    delete sign_out_path  # Sign out white first
     sign_in_as(black)
     post join_game_path(game), params: {}
     expect(response).to have_http_status(:redirect)

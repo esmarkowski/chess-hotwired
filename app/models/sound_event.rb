@@ -3,11 +3,13 @@ class SoundEvent < ApplicationRecord
   validates :start_time, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :duration, presence: true, numericality: { greater_than: 0 }
 
+  # Allow tests to override the config file path
+  class_attribute :config_file_path, default: Rails.root.join("config", "sounds.yml")
+
   # Load default sound configuration from YAML
   def self.default_config
     @default_config ||= begin
-      config_path = Rails.root.join("config", "sounds.yml")
-      YAML.load_file(config_path)
+      YAML.load_file(config_file_path)
     end
   end
 
@@ -37,7 +39,7 @@ class SoundEvent < ApplicationRecord
 
   # Save current database values back to YAML file
   def self.save_to_yaml!
-    config_path = Rails.root.join("config", "sounds.yml")
+    config_path = config_file_path
 
     # Build YAML content manually to preserve comments and formatting
     yaml_content = <<~YAML

@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Multiplayer full game flow", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "allows both players to alternate moves" do
     white = User.create!(email: "white_flow@example.com", password: "password", password_confirmation: "password")
     black = User.create!(email: "black_flow@example.com", password: "password", password_confirmation: "password")
@@ -24,6 +20,7 @@ RSpec.describe "Multiplayer full game flow", type: :request do
     expect(response).to have_http_status(:unprocessable_content)
 
     # Black's turn - black makes a move
+    delete sign_out_path  # Sign out white first
     sign_in_as(black)
     post game_moves_path(game), params: { move: { from: "e7", to: "e5" } }, headers: { "ACCEPT" => "application/json" }
     expect(response).to have_http_status(:ok)
@@ -36,6 +33,7 @@ RSpec.describe "Multiplayer full game flow", type: :request do
     expect(response).to have_http_status(:unprocessable_content)
 
     # White's turn again
+    delete sign_out_path  # Sign out black first
     sign_in_as(white)
     post game_moves_path(game), params: { move: { from: "g1", to: "f3" } }, headers: { "ACCEPT" => "application/json" }
     expect(response).to have_http_status(:ok)

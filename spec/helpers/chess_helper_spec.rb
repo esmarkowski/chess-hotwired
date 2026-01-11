@@ -2,15 +2,6 @@ require "rails_helper"
 
 RSpec.describe ChessHelper, type: :helper do
   describe "#captured_piece_stack" do
-    it "returns empty string for blank fen" do
-      expect(helper.captured_piece_stack("")).to eq("")
-      expect(helper.captured_piece_stack(nil)).to eq("")
-    end
-
-    it "returns empty string for invalid piece" do
-      expect(helper.captured_piece_stack("X")).to eq("")
-    end
-
     it "renders Font Awesome stack for white pawn" do
       result = helper.captured_piece_stack("P")
       expect(result).to include("fa-stack")

@@ -26,7 +26,7 @@ module Games
     def call
       position_before = Chess::Position.from_fen(@game.fen)
 
-      side = if @user && @game.white_user_id == @user.id && @game.black_user_id == @user.id
+      side = if @game.solo?
         position_before.side_to_move
       else
         @game.side_for(@user)

@@ -1,0 +1,51 @@
+# Chess Sound Sprite Configuration
+#
+# All sounds come from a single audio file
+# Each sound is defined by a start time (seconds) and duration (seconds)
+#
+# To configure:
+# 1. Open the audio file in an editor or player with timestamps
+# 2. Find where each sound starts and how long it lasts
+# 3. Update the values below
+
+# The audio sprite file path (relative to public/)
+sprite_url: /audio/test-sprite.mp3
+
+# Sound definitions - adjust these to match your audio file
+sounds:
+  castle:
+    start: 1.8
+    duration: 0.7
+  
+  check_black:
+    start: 3.2
+    duration: 0.5
+  
+  check_white:
+    start: 2.6
+    duration: 0.5
+  
+  checkmate_black:
+    start: 4.9
+    duration: 1.0
+  
+  checkmate_white:
+    start: 3.8
+    duration: 1.0
+  
+  invalid:
+    start: 0.6
+    duration: 0.4
+  
+  move:
+    start: 0
+    duration: 0.5
+  
+  promotion:
+    start: 1.1
+    duration: 0.6
+  
+  stalemate:
+    start: 6.0
+    duration: 0.8
+  

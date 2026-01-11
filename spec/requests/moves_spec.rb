@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Moves", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "rejects a move from a non-player" do
     white = User.create!(email: "white@example.com", password: "password", password_confirmation: "password")
     black = User.create!(email: "black@example.com", password: "password", password_confirmation: "password")

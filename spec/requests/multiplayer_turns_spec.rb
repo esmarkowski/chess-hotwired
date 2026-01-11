@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Multiplayer turns", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "allows white to move on white's turn" do
     white = User.create!(email: "white@mp.com", password: "password", password_confirmation: "password")
     black = User.create!(email: "black@mp.com", password: "password", password_confirmation: "password")

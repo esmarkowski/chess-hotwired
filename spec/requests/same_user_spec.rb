@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Same user cannot play both sides in multiplayer", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "prevents the white player from joining as black" do
     user = User.create!(email: "same_user@example.com", password: "password", password_confirmation: "password")
 
@@ -39,6 +35,7 @@ RSpec.describe "Same user cannot play both sides in multiplayer", type: :request
     expect(json["moves"]).not_to be_empty
 
     # Black should not be able to move
+    delete sign_out_path  # Sign out white first
     sign_in_as(black)
     get legal_moves_game_path(game), params: { sq: "e7" }, headers: { "ACCEPT" => "application/json" }
     expect(response).to have_http_status(:ok)

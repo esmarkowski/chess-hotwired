@@ -1,13 +1,9 @@
 require "rails_helper"
 
 RSpec.describe "Solo mode", type: :request do
-  def sign_in_as(user, password: "password")
-    post sign_in_path, params: { session: { email: user.email, password: password } }
-  end
-
   it "allows player to move white pieces at start" do
     user = User.create!(email: "solo@example.com", password: "password", password_confirmation: "password")
-    game = Game.create!(white_user: user, black_user: user) # Solo game
+    game = Game.create!(white_user: user, black_user: user, mode: :solo)
 
     sign_in_as(user)
 
@@ -22,7 +18,7 @@ RSpec.describe "Solo mode", type: :request do
   it "allows player to move black pieces after white moves" do
     user = User.create!(email: "solo2@example.com", password: "password", password_confirmation: "password")
     # After white's move (e2-e4), it's black's turn
-    game = Game.create!(white_user: user, black_user: user, fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1")
+    game = Game.create!(white_user: user, black_user: user, mode: :solo, fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1")
 
     sign_in_as(user)
 
@@ -36,7 +32,7 @@ RSpec.describe "Solo mode", type: :request do
 
   it "allows full move sequence in solo mode" do
     user = User.create!(email: "solo3@example.com", password: "password", password_confirmation: "password")
-    game = Game.create!(white_user: user, black_user: user)
+    game = Game.create!(white_user: user, black_user: user, mode: :solo)
 
     sign_in_as(user)
 

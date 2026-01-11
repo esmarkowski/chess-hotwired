@@ -5,13 +5,9 @@ RSpec.describe "Game Resign", type: :request do
   let(:black_user) { User.create!(email: "black@example.com", password: "password123") }
   let(:game) { Game.create!(white_user: white_user, black_user: black_user) }
 
-  def sign_in_as(user)
-    post sign_in_path, params: { session: { email: user.email, password: "password123" } }
-  end
-
   describe "POST /games/:id/resign" do
     context "when white player resigns" do
-      before { sign_in_as(white_user) }
+      before { sign_in_as(white_user, password: "password123") }
 
       it "sets game status to resigned" do
         post resign_game_path(game)
@@ -40,7 +36,7 @@ RSpec.describe "Game Resign", type: :request do
     end
 
     context "when black player resigns" do
-      before { sign_in_as(black_user) }
+      before { sign_in_as(black_user, password: "password123") }
 
       it "sets game status to resigned" do
         post resign_game_path(game)
@@ -64,7 +60,7 @@ RSpec.describe "Game Resign", type: :request do
     context "when non-player tries to resign" do
       let(:other_user) { User.create!(email: "other@example.com", password: "password123") }
 
-      before { sign_in_as(other_user) }
+      before { sign_in_as(other_user, password: "password123") }
 
       it "does not change game status" do
         expect {
@@ -83,7 +79,7 @@ RSpec.describe "Game Resign", type: :request do
 
     context "when game is already over" do
       before do
-        sign_in_as(white_user)
+        sign_in_as(white_user, password: "password123")
         game.update!(status: :checkmate, result: "0-1")
       end
 

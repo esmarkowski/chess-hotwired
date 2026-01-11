@@ -31,7 +31,7 @@ class SoundsController < ApplicationController
         }
       }
     else
-      render json: { success: false, errors: @sound_event.errors.full_messages }, status: :unprocessable_entity
+      render json: { success: false, errors: @sound_event.errors.full_messages }, status: :unprocessable_content
     end
   end
 
@@ -49,7 +49,7 @@ class SoundsController < ApplicationController
         }
       }
     else
-      render json: { success: false, errors: [ "Could not reset to default" ] }, status: :unprocessable_entity
+      render json: { success: false, errors: [ "Could not reset to default" ] }, status: :unprocessable_content
     end
   end
 
@@ -58,7 +58,7 @@ class SoundsController < ApplicationController
       SoundEvent.save_to_yaml!
       render json: { success: true, message: "Saved to config/sounds.yml" }
     rescue => e
-      render json: { success: false, errors: [ e.message ] }, status: :unprocessable_entity
+      render json: { success: false, errors: [ e.message ] }, status: :unprocessable_content
     end
   end
 

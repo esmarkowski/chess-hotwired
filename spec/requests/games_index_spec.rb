@@ -3,16 +3,11 @@
 require "rails_helper"
 
 RSpec.describe "Games Index", type: :request do
-  def sign_in_as(user)
-    post sign_in_path, params: { session: { email: user.email, password: "password" } }
-    follow_redirect!
-  end
-
   describe "GET /games" do
     let(:user) { User.create!(email: "player@example.com", password: "password") }
     let(:other_user) { User.create!(email: "other@example.com", password: "password") }
 
-    before { sign_in_as(user) }
+    before { sign_in_as(user, follow: true) }
 
     context "with no games" do
       it "shows empty state for active games" do
