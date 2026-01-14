@@ -1,5 +1,5 @@
 -# locals: game:, position:, viewer_side: "white", last_move_uci: nil
-- files = ("a".."h").to_a
+- files = viewer_side == "black" ? ("h".."a").to_a.reverse : ("a".."h").to_a
 - ranks = viewer_side == "black" ? (1..8).to_a : (8).downto(1).to_a
 - king_in_check_sq = nil
 - last_move_to = last_move_uci ? last_move_uci[-2..-1] : nil
