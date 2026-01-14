@@ -402,7 +402,7 @@ export default class extends Controller {
       fromSquare.classList.add("square--highlight-from")
     }
     if (toSquare) {
-      fromSquare.classList.add("square--highlight-to")
+      toSquare.classList.add("square--highlight-to")
     }
   }
   
