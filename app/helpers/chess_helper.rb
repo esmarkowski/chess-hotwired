@@ -84,6 +84,14 @@ module ChessHelper
     animate ? "--fa-animation-iteration-count: 2; --fa-animation-duration: 0.4s;" : ""
   end
 
+  def is_visual_left_edge?(file, viewer_side)
+    viewer_side == "black" ? file == "h" : file == "a"
+  end
+
+  def is_visual_bottom_edge?(rank, viewer_side)
+    viewer_side == "black" ? rank.to_s == "8" : rank.to_s == "1"
+  end
+
   def captured_piece_stack(fen)
     piece = chess_piece_from_fen(fen, classes: [ "fa-stack-1x" ])
     # Build the Font Awesome stack
