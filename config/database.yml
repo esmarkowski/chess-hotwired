@@ -5,11 +5,10 @@ default: &default
   # Enable Write-Ahead Logging for better concurrency
   # This allows multiple readers while one writer is active
   pragmas:
-    journal_mode: :wal
-    synchronous: :normal
+    journal_mode: wal
+    synchronous: normal
     busy_timeout: 5000
-    # Enable foreign keys (Rails best practice)
-    foreign_keys: :on
+    foreign_keys: true
 
 
 development:

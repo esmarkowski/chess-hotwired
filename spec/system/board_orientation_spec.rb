@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe "Board Orientation", type: :system do
-  let(:white_user) { User.create!(name: "White Player", email: "white@example.com", password: "password") }
-  let(:black_user) { User.create!(name: "Black Player", email: "black@example.com", password: "password") }
+  let(:white_user) { User.create!(email: "white@example.com", password: "password") }
+  let(:black_user) { User.create!(email: "black@example.com", password: "password") }
   let(:game) { Game.create!(white_user: white_user, black_user: black_user) }
 
   context "when playing as white" do
