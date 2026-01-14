@@ -34,7 +34,7 @@ module Games
 
     def update_changed_squares(game, position, move_uci, previous_move_uci)
       from_sq, to_sq = move_uci[0..1], move_uci[2..3]
-      
+
       # Get the move record to check for castling
       move_record = game.move_records.find_by(uci: move_uci)
 
@@ -44,7 +44,7 @@ module Games
       # Update from and to squares
       broadcast_square(game, position, from_sq, nil, false)
       broadcast_square(game, position, to_sq, position.piece_at(to_sq), true)
-      
+
       # Handle castling - animate rook movement too
       if move_record&.castling_side.present?
         rook_squares = Chess::Rules::Castling.rook_move_for_castle(from: from_sq, to: to_sq)
