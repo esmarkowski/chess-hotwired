@@ -20,7 +20,7 @@ class GamesController < ApplicationController
     game.black_user = current_user if game.solo?
 
     if game.save
-      redirect_to game_path(game), notice: "Game created"
+      redirect_to game_path(game), notice: "Game created", flash: { game_share_hash: game.share_hash }
     else
       redirect_to root_path, alert: game.errors.full_messages.to_sentence
     end

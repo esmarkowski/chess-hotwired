@@ -1,5 +1,5 @@
 -# locals: game:
-.rounded-md.border.border-default.bg-surface id=dom_id(game, :moves)
+.rounded-md.border.border-default.bg-surface id=dom_id(game, :moves) data-controller="moves"
 	/ .border-b.px-4.py-2.text-sm.font-semibold.text-primary Moves
 	ol.divide-y.divide-border-subtle
 		- if game.move_records.empty?
@@ -10,7 +10,7 @@
 				- prev_move = idx < moves.length - 1 ? moves[moves.length - 2 - idx] : nil
 				- prev_time = prev_move ? prev_move.created_at : game.created_at
 				- duration = ((mr.created_at - prev_time).to_f / 60).round(1)
-				li.px-4.py-2.flex.items-center.gap-2.text-sm data-from-square=mr.uci[0..1] data-to-square=mr.uci[2..3]
+				li.px-4.py-2.flex.items-center.gap-2.text-sm.cursor-pointer.hover:bg-surface-emphasis data-from-square=mr.uci[0..1] data-to-square=mr.uci[2..3] data-action="mouseenter->moves#highlightSquares mouseleave->moves#clearHighlights"
 					- if mr.castling_side.present?
 						span.font-mono.text-primary.text-lg = mr.castling_side == "kingside" ? "O-O" : "O-O-O"
 					- elsif mr.piece.present?

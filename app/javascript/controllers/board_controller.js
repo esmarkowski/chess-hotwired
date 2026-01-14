@@ -25,6 +25,12 @@ export default class extends Controller {
     this.boundStreamRender = this.onTurboStreamRender.bind(this)
     document.addEventListener("turbo:before-stream-render", this.boundStreamRender)
     
+    // Listen for move hover highlights
+    this.boundMoveHighlight = this.onMoveHighlight.bind(this)
+    this.boundClearHighlight = this.onClearHighlight.bind(this)
+    document.addEventListener("moves:highlight", this.boundMoveHighlight)
+    document.addEventListener("moves:clear-highlight", this.boundClearHighlight)
+    
     // Track last known game status to avoid duplicate sound events
     this.lastGameStatus = null
     
@@ -46,6 +52,12 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.boundKeydown)
     if (this.boundStreamRender) {
       document.removeEventListener("turbo:before-stream-render", this.boundStreamRender)
+    }
+    if (this.boundMoveHighlight) {
+      document.removeEventListener("moves:highlight", this.boundMoveHighlight)
+    }
+    if (this.boundClearHighlight) {
+      document.removeEventListener("moves:clear-highlight", this.boundClearHighlight)
     }
   }
 
@@ -378,5 +390,26 @@ export default class extends Controller {
     } else {
       console.log('No status change or no status detected')
     }
+  }
+  
+  // Handle move hover highlights from moves list
+  onMoveHighlight(event) {
+    const { from, to } = event.detail
+    const fromSquare = this.findSquareEl(from)
+    const toSquare = this.findSquareEl(to)
+    
+    if (fromSquare) {
+      fromSquare.classList.add("square--highlight-from")
+    }
+    if (toSquare) {
+      fromSquare.classList.add("square--highlight-to")
+    }
+  }
+  
+  onClearHighlight(event) {
+    this.squareTargets.forEach(el => {
+      el.classList.remove("square--highlight-from")
+      el.classList.remove("square--highlight-to")
+    })
   }
 }

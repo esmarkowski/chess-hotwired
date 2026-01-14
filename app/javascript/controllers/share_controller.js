@@ -24,7 +24,39 @@ export default class extends Controller {
     event.stopPropagation()
     if (!this.hasMenuTarget) return
 
-    this.menuTarget.classList.toggle("hidden")
+    const menu = this.menuTarget
+    const button = event.currentTarget
+    
+    // Check if menu should open above or below
+    if (menu.classList.contains("hidden")) {
+      const menuHeight = 400 // Approximate menu height
+      const buttonRect = button.getBoundingClientRect()
+      const spaceBelow = window.innerHeight - buttonRect.bottom
+      
+      if (spaceBelow < menuHeight) {
+        // Open above
+        menu.classList.add("bottom-full", "mb-2")
+        menu.classList.remove("top-full", "mt-2")
+      } else {
+        // Open below
+        menu.classList.add("top-full")
+        menu.classList.remove("bottom-full", "mb-2")
+      }
+    }
+    
+    menu.classList.toggle("hidden")
+  }
+  
+  copyInviteLink(event) {
+    const shareHash = event.currentTarget.dataset.shareHashValue || this.gameHashValue
+    const url = `${window.location.origin}/games/${shareHash}/join`
+    
+    this.copyText(url)
+      .then(() => this.flash("Invite link copied!"))
+      .catch(error => {
+        console.error("Failed to copy invite link:", error)
+        this.flash("Copy failed")
+      })
   }
 
   closeMenu() {

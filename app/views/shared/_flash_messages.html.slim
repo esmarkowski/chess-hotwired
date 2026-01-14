@@ -1,7 +1,15 @@
 - if flash[:notice].present?
-    .w-100.bg-success.border.border-success.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"
-        .text-success
-            .text-sm = flash[:notice]
+  div.w-100.bg-success.border.border-success.rounded-lg.p-4.mb-4 data-controller="flash share" data-flash-delay-value="3000"
+    - if flash[:game_share_hash].present?
+      .flex.items-center.justify-between
+        .text-success.flex-1
+          .text-sm = flash[:notice]
+        button.ml-4.inline-flex.items-center.gap-1.rounded-md.bg-white.px-3.py-1.text-sm.font-semibold.text-primary.hover:bg-gray-50.border.border-default type="button" data-action="click->share#copyInviteLink" data-share-hash-value=flash[:game_share_hash]
+          i.fa-solid.fa-copy
+          | Copy Invite Link
+    - else
+      .text-success
+        .text-sm = flash[:notice]
 
 - if flash[:alert].present?
     .w-100.bg-warning.border.border-default.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"

@@ -81,7 +81,7 @@ module ChessHelper
   end
 
   def piece_animation_style(animate)
-    animate ? "--fa-animation-iteration-count: 3;" : ""
+    animate ? "--fa-animation-iteration-count: 2; --fa-animation-duration: 0.4s;" : ""
   end
 
   def captured_piece_stack(fen)
