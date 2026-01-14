@@ -11,16 +11,20 @@ RSpec.describe "Board Orientation", type: :system do
       visit game_path(game)
     end
 
-    it "shows white square on bottom right" do
-      # Bottom right square for white should be h1 (white square)
-      bottom_right_square = page.find("[data-square='h1']")
+    it "shows light square (h1) on bottom right" do
+      # Bottom right square for white should be h1 (light square)
+      bottom_rank = page.all(".board__rank").last
+      bottom_right_square = bottom_rank.all(".square").last
+      expect(bottom_right_square["data-square"]).to eq("h1")
       expect(bottom_right_square[:class]).to include("square--light")
     end
 
-    it "shows a8 in top left" do
-      # Top left should be a8
-      top_left_square = page.find("[data-square='a8']")
-      expect(top_left_square).to be_present
+    it "shows dark square (a1) on bottom left" do
+      # Bottom left should be a1 (dark square)
+      bottom_rank = page.all(".board__rank").last
+      bottom_left_square = bottom_rank.all(".square").first
+      expect(bottom_left_square["data-square"]).to eq("a1")
+      expect(bottom_left_square[:class]).to include("square--dark")
     end
 
     it "shows files from left to right as a-h" do
@@ -37,31 +41,37 @@ RSpec.describe "Board Orientation", type: :system do
       visit game_path(game)
     end
 
-    it "shows white square on bottom right from black's perspective" do
-      # Bottom right square for black should be a8 (white square from black's view)
-      # Which is actually a1 in standard notation (white square)
-      bottom_right_square = page.find("[data-square='a1']")
+    it "shows light square (a8) on bottom right from black's perspective" do
+      # For black, bottom-right should be a8 (light square)
+      # The last rank element's last square should be a8
+      bottom_rank = page.all(".board__rank").last
+      bottom_right_square = bottom_rank.all(".square").last
+      expect(bottom_right_square["data-square"]).to eq("a8")
       expect(bottom_right_square[:class]).to include("square--light")
     end
 
+    it "shows dark square (h8) on bottom left from black's perspective" do
+      # For black, bottom-left should be h8 (dark square)
+      bottom_rank = page.all(".board__rank").last
+      bottom_left_square = bottom_rank.all(".square").first
+      expect(bottom_left_square["data-square"]).to eq("h8")
+      expect(bottom_left_square[:class]).to include("square--dark")
+    end
+
     it "shows h1 in top left from black's perspective" do
-      # Top left from black's view should show h1
-      top_left_square = page.find("[data-square='h1']")
-      expect(top_left_square).to be_present
+      # Top left from black's view should show h1 (light square)
+      top_rank = page.all(".board__rank").first
+      top_left_square = top_rank.all(".square").first
+      expect(top_left_square["data-square"]).to eq("h1")
+      expect(top_left_square[:class]).to include("square--light")
     end
 
-    it "shows files reversed from h to a" do
-      first_rank = page.all(".board__rank").first
-      squares = first_rank.all(".square")
-      files = squares.map { |sq| sq["data-file"] }
-      expect(files).to eq(%w[h g f e d c b a])
-    end
-
-    it "shows ranks from 1 to 8" do
-      ranks_displayed = page.all(".board__rank").map do |rank_el|
-        rank_el.find(".square", match: :first)["data-rank"]
-      end
-      expect(ranks_displayed).to eq(%w[1 2 3 4 5 6 7 8])
+    it "shows a1 in top right from black's perspective" do
+      # Top right from black's view should show a1 (dark square)
+      top_rank = page.all(".board__rank").first
+      top_right_square = top_rank.all(".square").last
+      expect(top_right_square["data-square"]).to eq("a1")
+      expect(top_right_square[:class]).to include("square--dark")
     end
   end
 
