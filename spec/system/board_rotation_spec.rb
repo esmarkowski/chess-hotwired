@@ -93,37 +93,53 @@ RSpec.describe "Board 180° Rotation", type: :system do
 
     include_examples "correct chess square colors"
 
-    it "has h1 in top-left corner" do
+    it "has h1 in top-left corner (light square visually)" do
       top_rank = page.all(".board__rank").first
       top_left_square = top_rank.all(".square").first
       expect(top_left_square["data-square"]).to eq("h1")
+      expect(top_left_square[:class]).to include("square--light"), 
+        "Visual top-left should be light (h1 is light)"
     end
 
-    it "has a1 in top-right corner" do
+    it "has a1 in top-right corner (dark square visually)" do
       top_rank = page.all(".board__rank").first
       top_right_square = top_rank.all(".square").last
       expect(top_right_square["data-square"]).to eq("a1")
+      expect(top_right_square[:class]).to include("square--dark"),
+        "Visual top-right should be dark (a1 is dark)"
     end
 
-    it "has h8 in bottom-left corner" do
+    it "has h8 in bottom-left corner (dark square visually)" do
       bottom_rank = page.all(".board__rank").last
       bottom_left_square = bottom_rank.all(".square").first
       expect(bottom_left_square["data-square"]).to eq("h8")
+      expect(bottom_left_square[:class]).to include("square--dark"),
+        "Visual bottom-left should be dark (h8 is dark)"
     end
 
-    it "has a8 in bottom-right corner" do
+    it "has a8 in bottom-right corner (light square visually)" do
       bottom_rank = page.all(".board__rank").last
       bottom_right_square = bottom_rank.all(".square").last
       expect(bottom_right_square["data-square"]).to eq("a8")
+      expect(bottom_right_square[:class]).to include("square--light"),
+        "Visual bottom-right should be light (a8 is light)"
     end
 
-    it "shows file coordinates on rank 1 (top row from black's view)" do
-      # Even from black's perspective, coordinates appear on rank 1
-      # which is visually at the top for black
-      top_rank = page.all(".board__rank").first
-      top_squares = top_rank.all(".square")
-      top_squares.each do |square|
-        expect(square["data-rank"]).to eq("1")
+    it "shows file coordinates on left edge (visual)" do
+      # Coordinates should appear on file h from black's view (visual left edge)
+      all_ranks = page.all(".board__rank")
+      all_ranks.each do |rank_el|
+        left_square = rank_el.all(".square").first
+        expect(left_square["data-file"]).to eq("h")
+      end
+    end
+
+    it "shows rank coordinates on bottom edge (visual)" do
+      # Coordinates should appear on rank 8 from black's view (visual bottom edge)  
+      bottom_rank = page.all(".board__rank").last
+      bottom_squares = bottom_rank.all(".square")
+      bottom_squares.each do |square|
+        expect(square["data-rank"]).to eq("8")
       end
     end
   end

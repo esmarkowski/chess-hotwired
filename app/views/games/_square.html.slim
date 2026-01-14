@@ -1,9 +1,12 @@
--# locals: game:, sq:, piece:, position:, animate: false, viewer_side: "white", file: nil, rank: nil
+-# locals: game:, sq:, piece:, position:, animate: false, viewer_side: "white", file: nil, rank: nil, is_left_edge: false, is_bottom_edge: false
 - color = chess_square_color(sq[0], sq[1].to_i)
 - check_class = square_check_class(game, sq, piece, position)
 - z_index = square_z_index(sq, viewer_side)
 - file ||= sq[0]
 - rank ||= sq[1]
-button.square class="square--#{color}#{check_class}" type="button" data-board-target="square" data-square=sq data-file=file data-rank=rank data-action="board#clickSquare" id="square_#{game.share_hash}_#{sq}" style="z-index: #{z_index};"
+- edge_classes = []
+- edge_classes << "square--left-edge" if is_left_edge
+- edge_classes << "square--bottom-edge" if is_bottom_edge
+button.square class="square--#{color}#{check_class} #{edge_classes.join(' ')}" type="button" data-board-target="square" data-square=sq data-file=file data-rank=rank data-action="board#clickSquare" id="square_#{game.share_hash}_#{sq}" style="z-index: #{z_index};"
   span.piece class=piece_animation_class(animate) style=piece_animation_style(animate)
     = chess_piece_char(piece)

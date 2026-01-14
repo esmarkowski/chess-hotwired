@@ -12,7 +12,10 @@
       - king_in_check_sq = sq
       - break
 
-.board data-controller="board" data-board-game-share-hash-value=game.share_hash id=dom_id(game, :board)
+- leftmost_file = viewer_side == "black" ? "h" : "a"
+- bottom_rank = viewer_side == "black" ? "8" : "1"
+
+.board data-controller="board" data-board-game-share-hash-value=game.share_hash id=dom_id(game, :board) data-viewer-side=viewer_side
   / promotion overlay (shown only when a destination square has multiple promotion variants)
   .board__overlay.hidden data-board-target="promotionOverlay" data-action="click->board#cancelPromotion"
     .promotion data-action="click->board#stopPropagation"
@@ -29,7 +32,9 @@
       - files.each_with_index do |file, file_index|
         - sq = "#{file}#{rank}"
         - piece = position.piece_at(sq)
-        = render "games/square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to), viewer_side: viewer_side, file: file, rank: rank
+        - is_left_edge = (file == leftmost_file)
+        - is_bottom_edge = (rank.to_s == bottom_rank)
+        = render "games/square", game: game, sq: sq, piece: piece, position: position, animate: (sq == last_move_to), viewer_side: viewer_side, file: file, rank: rank, is_left_edge: is_left_edge, is_bottom_edge: is_bottom_edge
 
   / hidden move form
   = form_with url: game_moves_path(game), method: :post, data: { board_target: "form", turbo: true } do

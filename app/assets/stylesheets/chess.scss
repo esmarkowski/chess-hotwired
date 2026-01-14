@@ -279,7 +279,8 @@
   position: relative !important;
 }
 
-.board--show-coordinates .square[data-file="a"]::after {
+/* Rank labels on left edge */
+.board--show-coordinates .square.square--left-edge::after {
   content: attr(data-rank) !important;
   position: absolute !important;
   top: 2px !important;
@@ -292,7 +293,8 @@
   z-index: 1 !important;
 }
 
-.board--show-coordinates .square[data-rank="1"]::before {
+/* File labels on bottom edge */
+.board--show-coordinates .square.square--bottom-edge::before {
   content: attr(data-file) !important;
   position: absolute !important;
   bottom: 2px !important;
@@ -305,8 +307,9 @@
   z-index: 1 !important;
 }
 
-.board--show-coordinates .square--dark[data-file="a"]::after,
-.board--show-coordinates .square--dark[data-rank="1"]::before {
+/* Dark square text color */
+.board--show-coordinates .square--dark.square--left-edge::after,
+.board--show-coordinates .square--dark.square--bottom-edge::before {
   color: rgba(255, 255, 255, 0.6) !important;
 }
 
