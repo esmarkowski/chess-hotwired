@@ -101,4 +101,38 @@ module ChessHelper
     end
     tag.span(content, class: "fa-stack", style: "font-size: 0.75em;").html_safe
   end
+
+  def chess_viewer_side(viewer_side)
+    side = viewer_side.to_s
+    return side if side == "white" || side == "black"
+
+    "white"
+  end
+
+  def chess_board_files(viewer_side)
+    files = ("a".."h").to_a
+    chess_viewer_side(viewer_side) == "black" ? files.reverse : files
+  end
+
+  def chess_board_ranks(viewer_side)
+    chess_viewer_side(viewer_side) == "black" ? (1..8).to_a : 8.downto(1).to_a
+  end
+
+  def chess_last_move_to(last_move_uci)
+    return nil if last_move_uci.blank? || last_move_uci.length < 4
+
+    last_move_uci[-2..-1]
+  end
+
+  def chess_board_container_class(coordinates_enabled:)
+    coordinates_enabled ? "board--show-coordinates" : nil
+  end
+
+  def chess_board_data_attrs(game:, viewer_side:)
+    {
+      controller: "board",
+      board_game_share_hash_value: game.share_hash,
+      viewer_side: chess_viewer_side(viewer_side)
+    }
+  end
 end
