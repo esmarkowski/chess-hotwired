@@ -16,6 +16,8 @@ Rails.application.configure do
   config.eager_load = ENV["CI"].present?
 
   # Configure public file server for tests with cache-control for performance.
+  # System specs require JS/CSS assets to be served (e.g. importmap entrypoints).
+  config.public_file_server.enabled = true
   config.public_file_server.headers = { "cache-control" => "public, max-age=3600" }
 
   # Show full error reports.
@@ -30,6 +32,10 @@ Rails.application.configure do
 
   # Store uploaded files on the local file system in a temporary directory.
   config.active_storage.service = :test
+
+  # System specs rely on Turbo Stream broadcasts performed from ActiveJob.
+  # Run jobs inline in tests so UI updates happen immediately.
+  config.active_job.queue_adapter = :inline
 
   # Tell Action Mailer not to deliver emails to the real world.
   # The :test delivery method accumulates sent emails in the

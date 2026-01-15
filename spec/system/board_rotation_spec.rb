@@ -15,22 +15,22 @@ RSpec.describe "Board Visual Corners", type: :system do
     it "has correct squares and colors in all four visual corners" do
       ranks = page.all(".board__rank")
       expect(ranks.length).to eq(8), "Board should have 8 ranks"
-      
+
       # Top-left visual corner
       top_left = ranks.first.all(".square").first
       expect(top_left["data-square"]).to eq("a8")
       expect(top_left[:class]).to include("square--light")
-      
+
       # Top-right visual corner
       top_right = ranks.first.all(".square").last
       expect(top_right["data-square"]).to eq("h8")
       expect(top_right[:class]).to include("square--dark")
-      
+
       # Bottom-left visual corner
       bottom_left = ranks.last.all(".square").first
       expect(bottom_left["data-square"]).to eq("a1")
       expect(bottom_left[:class]).to include("square--dark")
-      
+
       # Bottom-right visual corner
       bottom_right = ranks.last.all(".square").last
       expect(bottom_right["data-square"]).to eq("h1")
@@ -48,22 +48,22 @@ RSpec.describe "Board Visual Corners", type: :system do
     it "has correct squares and colors in all four visual corners" do
       ranks = page.all(".board__rank")
       expect(ranks.length).to eq(8), "Board should have 8 ranks"
-      
+
       # Top-left visual corner
       top_left = ranks.first.all(".square").first
       expect(top_left["data-square"]).to eq("h1")
       expect(top_left[:class]).to include("square--light")
-      
+
       # Top-right visual corner
       top_right = ranks.first.all(".square").last
       expect(top_right["data-square"]).to eq("a1")
       expect(top_right[:class]).to include("square--dark")
-      
+
       # Bottom-left visual corner
       bottom_left = ranks.last.all(".square").first
       expect(bottom_left["data-square"]).to eq("h8")
       expect(bottom_left[:class]).to include("square--dark")
-      
+
       # Bottom-right visual corner
       bottom_right = ranks.last.all(".square").last
       expect(bottom_right["data-square"]).to eq("a8")
@@ -73,7 +73,7 @@ RSpec.describe "Board Visual Corners", type: :system do
     it "has coordinate labels on visual bottom edge (rank 8)" do
       bottom_rank = page.all(".board__rank").last
       expect(bottom_rank).not_to be_nil
-      
+
       bottom_rank.all(".square").each do |square|
         expect(square["data-rank"]).to eq("8")
         expect(square[:class]).to include("square--bottom-edge")
