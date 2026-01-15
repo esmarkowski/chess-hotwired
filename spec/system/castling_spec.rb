@@ -11,6 +11,9 @@ RSpec.describe "Castling", type: :system do
     before do
       sign_in_as(white_user)
       visit game_path(game)
+      # Show moves list
+      page.execute_script("document.querySelector('[data-share-target=\"moves\"]')?.classList.remove('hidden')")
+      sleep 0.3
     end
 
     it "shows O-O notation in moves list after castling" do
@@ -19,10 +22,11 @@ RSpec.describe "Castling", type: :system do
       # Click g1 to castle
       find("[data-square='g1']").click
 
-      # Wait for move to process
-      sleep 0.5
+      # Wait for Turbo Stream to update moves list
+      sleep 1
 
       # Check moves list shows O-O
+      expect(page).to have_css("##{dom_id(game, :moves)}", wait: 2)
       within "##{dom_id(game, :moves)}" do
         expect(page).to have_content("O-O")
       end
@@ -36,6 +40,9 @@ RSpec.describe "Castling", type: :system do
     before do
       sign_in_as(white_user)
       visit game_path(game)
+      # Show moves list
+      page.execute_script("document.querySelector('[data-share-target=\"moves\"]')?.classList.remove('hidden')")
+      sleep 0.3
     end
 
     it "shows O-O-O notation in moves list after castling" do
@@ -44,21 +51,15 @@ RSpec.describe "Castling", type: :system do
       # Click c1 to castle queenside
       find("[data-square='c1']").click
 
-      # Wait for move to process
-      sleep 0.5
+      # Wait for Turbo Stream to update moves list
+      sleep 1
 
       # Check moves list shows O-O-O
+      expect(page).to have_css("##{dom_id(game, :moves)}", wait: 2)
       within "##{dom_id(game, :moves)}" do
         expect(page).to have_content("O-O-O")
       end
     end
-  end
-
-  def sign_in_as(user)
-    visit sign_in_path
-    fill_in "Email", with: user.email
-    fill_in "Password", with: "password"
-    click_button "Sign in"
   end
 
   def dom_id(record, prefix = nil)

@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe "Styleguide", type: :system do
-  before do
-    driven_by(:selenium_chrome_headless)
-  end
-
   describe "Colors page" do
     it "displays the semantic color tokens page" do
       visit styleguide_colors_path

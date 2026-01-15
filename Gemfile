@@ -66,6 +66,7 @@ group :development, :test do
   gem "rspec-rails"
 
   gem "capybara"
+  gem "capybara-screenshot"
   gem "selenium-webdriver"
 end
 

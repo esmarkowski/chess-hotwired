@@ -13,6 +13,7 @@
 				li.px-4.py-2.flex.items-center.gap-2.text-sm.cursor-pointer.hover:bg-surface-emphasis data-from-square=mr.uci[0..1] data-to-square=mr.uci[2..3] data-action="mouseenter->moves#highlightSquares mouseleave->moves#clearHighlights"
 					- if mr.castling_side.present?
 						span.font-mono.text-primary.text-lg = mr.castling_side == "kingside" ? "O-O" : "O-O-O"
+						span.text-lg = chess_piece_from_fen(mr.piece)
 					- elsif mr.piece.present?
 						span.text-lg = chess_piece_from_fen(mr.piece)
 					.flex.items-center.gap-2

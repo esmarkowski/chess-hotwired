@@ -137,10 +137,11 @@ export default class extends Controller {
       return
     }
 
-    const ranks = board.querySelectorAll('.board__rank')
-    const parent = ranks[0]?.parentElement
-    if (parent) {
-      Array.from(ranks).reverse().forEach(rank => parent.appendChild(rank))
+    // For proper board flipping with correct colors and coordinates,
+    // use the board controller's flip method
+    const boardController = this.application.getControllerForElementAndIdentifier(board, 'board')
+    if (boardController && boardController.flipBoard) {
+      boardController.flipBoard()
       this.flash("Board flipped")
     }
     this.closeMenu()

@@ -41,11 +41,47 @@ export default class extends Controller {
   }
 
   flipBoard() {
-    const ranks = this.element.querySelectorAll('.board__rank')
+    const board = this.element
+    const currentSide = board.dataset.viewerSide || 'white'
+    const newSide = currentSide === 'white' ? 'black' : 'white'
+    
+    // Update data attribute
+    board.dataset.viewerSide = newSide
+    
+    const ranks = board.querySelectorAll('.board__rank')
     const parent = ranks[0]?.parentElement
+    
     if (parent) {
+      // Reverse rank order (1-8 becomes 8-1 or vice versa)
       Array.from(ranks).reverse().forEach(rank => parent.appendChild(rank))
+      
+      // Reverse squares within each rank (a-h becomes h-a or vice versa)
+      ranks.forEach(rank => {
+        const squares = Array.from(rank.querySelectorAll('.square'))
+        squares.reverse().forEach(square => rank.appendChild(square))
+      })
     }
+    
+    // Update edge classes for coordinates
+    const squares = board.querySelectorAll('.square')
+    squares.forEach(square => {
+      const file = square.dataset.file
+      const rank = square.dataset.rank
+      
+      // Remove old edge classes
+      square.classList.remove('square--left-edge', 'square--bottom-edge')
+      
+      // Add new edge classes based on flipped perspective
+      const isLeftEdge = newSide === 'black' ? file === 'h' : file === 'a'
+      const isBottomEdge = newSide === 'black' ? rank === '8' : rank === '1'
+      
+      if (isLeftEdge) {
+        square.classList.add('square--left-edge')
+      }
+      if (isBottomEdge) {
+        square.classList.add('square--bottom-edge')
+      }
+    })
   }
 
   disconnect() {

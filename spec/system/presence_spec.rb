@@ -5,10 +5,6 @@ RSpec.describe 'Presence indicator', type: :system, js: true do
   let(:black_user) { User.create!(email: 'black@example.com', password: 'password') }
   let(:game) { Game.create!(white_user: white_user, black_user: black_user) }
 
-  before do
-    driven_by(:selenium_chrome_headless)
-  end
-
   it 'shows gray pulsing indicator when opponent is offline' do
     sign_in_as(white_user)
     visit game_path(game)
