@@ -12,6 +12,10 @@ RSpec.describe "Castling", type: :system do
       sign_in_as(white_user)
       visit game_path(game)
 
+      # Moves list updates are broadcast via Turbo Streams/ActionCable.
+      # Wait until the subscription is connected before driving UI actions.
+      expect(page).to have_css("turbo-cable-stream-source[connected]", wait: 5, visible: :all)
+
       # Sanity: we must be running real JS for Stimulus-driven moves.
       expect(page).to have_css("[data-controller~='board']", wait: 5)
       stimulus_running = page.evaluate_script("!!window.Stimulus")
@@ -29,22 +33,6 @@ RSpec.describe "Castling", type: :system do
 
       # If this fails, the Stimulus controller isn't responding to clicks.
       expect(page).to have_css("[data-square='e1'].square--selected", wait: 2)
-
-      # Guard: if this fails, the UI cannot ever mark legal targets.
-      legal_moves_response = page.evaluate_async_script(<<~JS)
-        const done = arguments[0];
-        const shareHash = #{game.share_hash.to_json};
-        fetch(`/games/${shareHash}/legal_moves?sq=e1`, {
-          headers: { Accept: "application/json" },
-          credentials: "same-origin"
-        }).then(async (resp) => {
-          const contentType = resp.headers.get("content-type");
-          const body = await resp.text();
-          done({ status: resp.status, contentType: contentType, body: body.slice(0, 200) });
-        }).catch((e) => done({ error: String(e) }));
-      JS
-      expect(legal_moves_response["status"]).to eq(200),
-        "Expected /legal_moves to return 200 JSON. Got: #{legal_moves_response.inspect}"
 
       # Wait for g1 to become a legal destination (async fetch)
       expect(page).to have_css("[data-square='g1'].square--legal", wait: 5)
@@ -65,6 +53,10 @@ RSpec.describe "Castling", type: :system do
       sign_in_as(white_user)
       visit game_path(game)
 
+      # Moves list updates are broadcast via Turbo Streams/ActionCable.
+      # Wait until the subscription is connected before driving UI actions.
+      expect(page).to have_css("turbo-cable-stream-source[connected]", wait: 5, visible: :all)
+
       # Sanity: we must be running real JS for Stimulus-driven moves.
       expect(page).to have_css("[data-controller~='board']", wait: 5)
       stimulus_running = page.evaluate_script("!!window.Stimulus")
@@ -79,22 +71,6 @@ RSpec.describe "Castling", type: :system do
     it "shows O-O-O notation in moves list after castling" do
       # Click king on e1
       find("[data-square='e1']").click
-
-      # Guard: if this fails, the UI cannot ever mark legal targets.
-      legal_moves_response = page.evaluate_async_script(<<~JS)
-        const done = arguments[0];
-        const shareHash = #{game.share_hash.to_json};
-        fetch(`/games/${shareHash}/legal_moves?sq=e1`, {
-          headers: { Accept: "application/json" },
-          credentials: "same-origin"
-        }).then(async (resp) => {
-          const contentType = resp.headers.get("content-type");
-          const body = await resp.text();
-          done({ status: resp.status, contentType: contentType, body: body.slice(0, 200) });
-        }).catch((e) => done({ error: String(e) }));
-      JS
-      expect(legal_moves_response["status"]).to eq(200),
-        "Expected /legal_moves to return 200 JSON. Got: #{legal_moves_response.inspect}"
 
       # Wait for c1 to become a legal destination (async fetch)
       expect(page).to have_css("[data-square='c1'].square--legal", wait: 5)
