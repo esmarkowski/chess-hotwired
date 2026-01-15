@@ -1,22 +1,30 @@
 - if flash[:notice].present?
-  div.w-100.bg-success.border.border-success.rounded-lg.p-4.mb-4 data-controller="flash share" data-flash-delay-value="3000"
-    - if flash[:game_share_hash].present?
-      .flex.items-center.justify-between
-        .text-success.flex-1
-          .text-sm = flash[:notice]
-        button.ml-4.inline-flex.items-center.gap-1.rounded-md.bg-white.px-3.py-1.text-sm.font-semibold.text-primary.hover:bg-gray-50.border.border-default type="button" data-action="click->share#copyInviteLink" data-share-hash-value=flash[:game_share_hash]
+  div.w-full.bg-success.border.border-success.rounded-lg.p-4.mb-4 data-controller="flash share" data-flash-delay-value="3000"
+    .flex.items-center.justify-between
+      .flex.items-center
+        .flex-shrink-0.text-success
+          i.fa-solid.fa-circle-check
+        .flex.items-center.justify-between.ml-3
+          .text-sm.font-medium.text-success-emphasis =flash[:notice]
+      - if flash[:game_share_hash].present?
+        button.ml-4.inline-flex.font-semibold.btn.btn-success.btn-outline.btn-sm.hover:bg-success-emphasis type="button" data-action="click->share#copyInviteLink" data-share-hash-value=flash[:game_share_hash]
           i.fa-solid.fa-copy
           | Copy Invite Link
-    - else
-      .text-success
-        .text-sm = flash[:notice]
 
 - if flash[:alert].present?
-    .w-100.bg-warning.border.border-default.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"
-        div.text-warning
-            .text-sm = flash[:alert]
+    .w-full.bg-warning.border.border-default.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"
+      .flex.items-center.justify-between
+        .flex.items-center
+          .flex-shrink-0.text-warning
+            i.fa-solid.fa-triangle-exclamation
+          .flex.items-center.justify-between.ml-3
+            .text-sm.font-medium.text-warning-emphasis = flash[:alert]
 
 - if flash[:error].present?
-    .w-100.bg-error.border.border-error.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"
-        .text-error
-            .text-sm = flash[:error]
+    .w-full.bg-error.border.border-error.rounded-lg.p-4.mb-4 data-controller="flash" data-flash-delay-value="3000"
+      .flex.items-center.justify-between
+        .flex.items-center
+          .flex-shrink-0.text-error
+            i.fa-solid.fa-circle-exclamation
+          .flex.items-center.justify-between.ml-3
+            .text-sm.font-medium.text-error-emphasis = flash[:error]

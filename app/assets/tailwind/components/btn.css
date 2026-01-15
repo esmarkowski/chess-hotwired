@@ -11,6 +11,7 @@
   padding: 0.5rem 1rem;
   font-weight: 500;
   transition: colors 150ms;
+  cursor: pointer;
 }
 
 .btn:focus {
@@ -214,7 +215,7 @@
 }
 
 .btn-success.btn-outline:hover {
-  background-color: var(--color-bg-success);
+  background-color: var(--color-bg-success-emphasis);
   border-color: var(--color-border-success);
 }
 
