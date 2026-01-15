@@ -15,10 +15,6 @@ console_command = '/rails/bin/rails console'
 [env]
   PORT = "8080"
   SOLID_QUEUE_IN_PUMA=1
-  # Limit threads to reduce SQLite lock contention
-  RAILS_MAX_THREADS=3
-  # Single worker process for SQLite
-  WEB_CONCURRENCY=1
   
 [mounts]
   source = "chess_data"
