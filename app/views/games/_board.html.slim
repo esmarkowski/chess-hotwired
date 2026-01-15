@@ -1,4 +1,5 @@
--# locals: game:, position:, viewer_side: "white", last_move_uci: nil
+-# locals: game:, position:, viewer_side: "white", last_move_uci: nil, coordinates_enabled: false
+- coordinates_enabled = local_assigns.fetch(:coordinates_enabled, false)
 - files = viewer_side == "black" ? ("a".."h").to_a.reverse : ("a".."h").to_a
 - ranks = viewer_side == "black" ? (1..8).to_a : (8).downto(1).to_a
 - king_in_check_sq = nil
@@ -12,7 +13,7 @@
       - king_in_check_sq = sq
       - break
 
-.board.board--show-coordinates data-controller="board" data-board-game-share-hash-value=game.share_hash id=dom_id(game, :board) data-viewer-side=viewer_side
+.board data-controller="board" data-board-game-share-hash-value=game.share_hash id=dom_id(game, :board) data-viewer-side=viewer_side class=(coordinates_enabled ? "board--show-coordinates" : nil)
   / promotion overlay (shown only when a destination square has multiple promotion variants)
   .board__overlay.hidden data-board-target="promotionOverlay" data-action="click->board#cancelPromotion"
     .promotion data-action="click->board#stopPropagation"

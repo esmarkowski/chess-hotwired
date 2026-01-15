@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  patch "ui_preferences" => "ui_preferences#update", as: :ui_preferences
+
   # Sound configuration admin
   resources :sounds, only: [ :index, :update ] do
     member do

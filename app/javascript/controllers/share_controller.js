@@ -3,7 +3,11 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["status", "menu", "moves"]
   static values = {
-    gameHash: String
+    gameHash: String,
+    movesViewEnabled: Boolean,
+    coordinatesViewEnabled: Boolean,
+    flipBoardEnabled: Boolean,
+    playerSide: String
   }
 
   connect() {
@@ -12,11 +16,19 @@ export default class extends Controller {
 
     document.addEventListener("click", this._onDocumentClick)
     document.addEventListener("keydown", this._onDocumentKeydown)
+
+    this._onBeforeStreamRender = this.onBeforeStreamRender.bind(this)
+    document.addEventListener("turbo:before-stream-render", this._onBeforeStreamRender)
+
+    this.applyInitialUiState()
   }
 
   disconnect() {
     document.removeEventListener("click", this._onDocumentClick)
     document.removeEventListener("keydown", this._onDocumentKeydown)
+    if (this._onBeforeStreamRender) {
+      document.removeEventListener("turbo:before-stream-render", this._onBeforeStreamRender)
+    }
   }
 
   toggleMenu(event) {
@@ -124,8 +136,11 @@ export default class extends Controller {
       return
     }
 
-    this.movesTarget.classList.toggle("hidden")
-    this.flash(this.movesTarget.classList.contains("hidden") ? "Moves hidden" : "Moves shown")
+    const nextEnabled = this.movesTarget.classList.contains("hidden")
+    this.setMovesEnabled(nextEnabled)
+    this.persistUiPreferences({ moves_view: nextEnabled })
+
+    this.flash(nextEnabled ? "Moves shown" : "Moves hidden")
     this.closeMenu()
   }
 
@@ -142,6 +157,11 @@ export default class extends Controller {
     const boardController = this.application.getControllerForElementAndIdentifier(board, 'board')
     if (boardController && boardController.flipBoard) {
       boardController.flipBoard()
+
+      const nextFlipped = !this.flipBoardEnabledValue
+      this.flipBoardEnabledValue = nextFlipped
+      this.persistUiPreferences({ flip_board: nextFlipped })
+
       this.flash("Board flipped")
     }
     this.closeMenu()
@@ -155,10 +175,91 @@ export default class extends Controller {
       return
     }
 
-    board.classList.toggle('board--show-coordinates')
-    const isShown = board.classList.contains('board--show-coordinates')
-    this.flash(isShown ? "Coordinates shown" : "Coordinates hidden")
+    const nextEnabled = !board.classList.contains('board--show-coordinates')
+    this.setCoordinatesEnabled(nextEnabled)
+    this.persistUiPreferences({ coordinates_view: nextEnabled })
+
+    this.flash(nextEnabled ? "Coordinates shown" : "Coordinates hidden")
     this.closeMenu()
+  }
+
+  applyInitialUiState() {
+    if (this.hasMovesTarget) {
+      this.setMovesEnabled(this.movesViewEnabledValue)
+    }
+
+    this.setCoordinatesEnabled(this.coordinatesViewEnabledValue)
+    this.applyBoardOrientation()
+  }
+
+  setMovesEnabled(enabled) {
+    if (!this.hasMovesTarget) return
+
+    if (enabled) {
+      this.movesTarget.classList.remove("hidden")
+    } else {
+      this.movesTarget.classList.add("hidden")
+    }
+
+    this.movesViewEnabledValue = !!enabled
+  }
+
+  setCoordinatesEnabled(enabled) {
+    const board = document.querySelector('[data-controller="board"]')
+    if (!board) return
+
+    if (enabled) {
+      board.classList.add('board--show-coordinates')
+    } else {
+      board.classList.remove('board--show-coordinates')
+    }
+
+    this.coordinatesViewEnabledValue = !!enabled
+  }
+
+  onBeforeStreamRender(event) {
+    const originalRender = event.detail.render
+    event.detail.render = (streamElement) => {
+      originalRender(streamElement)
+      // Re-apply persisted UI options after Turbo Stream updates replace board/moves
+      this.applyInitialUiState()
+    }
+  }
+
+  applyBoardOrientation() {
+    const board = document.querySelector('[data-controller="board"]')
+    if (!board) return
+
+    const boardController = this.application.getControllerForElementAndIdentifier(board, 'board')
+    if (!boardController || !boardController.flipBoard) return
+
+    const baseSide = (this.playerSideValue || board.dataset.viewerSide || 'white')
+    const desiredSide = this.flipBoardEnabledValue
+      ? (baseSide === 'white' ? 'black' : 'white')
+      : baseSide
+
+    const currentSide = board.dataset.viewerSide || 'white'
+    if (currentSide !== desiredSide) {
+      boardController.flipBoard()
+    }
+  }
+
+  async persistUiPreferences(preferences) {
+    try {
+      const csrf = document.querySelector('meta[name="csrf-token"]')?.content
+      await fetch('/ui_preferences', {
+        method: 'PATCH',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          ...(csrf ? { 'X-CSRF-Token': csrf } : {})
+        },
+        credentials: 'same-origin',
+        body: JSON.stringify({ ui_preferences: preferences })
+      })
+    } catch (error) {
+      console.error('Failed to persist UI preferences:', error)
+    }
   }
 
   async copyText(text) {

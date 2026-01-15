@@ -115,7 +115,7 @@ module Games
         target: ActionView::RecordIdentifier.dom_id(game, :board),
         html: ApplicationController.render(
           partial: "games/board",
-          locals: { game: game, position: position, viewer_side: "white", last_move_uci: move_uci }
+          locals: { game: game, position: position, viewer_side: "white", last_move_uci: move_uci, coordinates_enabled: false }
         )
       )
     end

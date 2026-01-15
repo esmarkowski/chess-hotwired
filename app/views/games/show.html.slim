@@ -1,4 +1,9 @@
-.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share sound" data-share-game-hash-value=current_game.share_hash data-sound-config-value=sound_config_json
+- moves_enabled = ui_preference(:moves_view)
+- coordinates_enabled = ui_preference(:coordinates_view)
+- flipped_enabled = ui_preference(:flip_board)
+- player_side = ui_viewer_side(@viewer_side)
+
+.mx-auto.flex.flex-col.w-full.max-w-full data-controller="share sound" data-share-game-hash-value=current_game.share_hash data-share-moves-view-enabled-value=moves_enabled data-share-coordinates-view-enabled-value=coordinates_enabled data-share-flip-board-enabled-value=flipped_enabled data-share-player-side-value=player_side data-sound-config-value=sound_config_json
 
 
   = turbo_stream_from current_game
@@ -8,7 +13,7 @@
 
   .flex.flex-1.flex-col.items-center.justify-center.px-0.sm:px-4.w-full.min-w-0.overflow-hidden.pb-7
 
-    = render "board", game: current_game, position: @position, viewer_side: @viewer_side, last_move_uci: nil
+    = render "board", game: current_game, position: @position, viewer_side: player_side, last_move_uci: nil, coordinates_enabled: coordinates_enabled
 
   .flex.flex-wrap.items-center.justify-around.gap-3.py-4
     .text-xs.text-slate-500.ml-2.relative data-share-target="status"
@@ -21,5 +26,5 @@
 
       = render "options_menu", game: current_game, current_player: current_player
 
-  .mt-4.hidden data-share-target="moves"
+  .mt-4 data-share-target="moves" class=(moves_enabled ? nil : "hidden")
     = render "moves", game: current_game
