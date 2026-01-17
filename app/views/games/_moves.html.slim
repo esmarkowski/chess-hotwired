@@ -10,7 +10,7 @@
 				- prev_move = idx < moves.length - 1 ? moves[moves.length - 2 - idx] : nil
 				- prev_time = prev_move ? prev_move.created_at : game.created_at
 				- duration = ((mr.created_at - prev_time).to_f / 60).round(1)
-				li.px-4.py-2.flex.items-center.gap-2.text-sm.cursor-pointer.hover:bg-surface-emphasis data-from-square=mr.uci[0..1] data-to-square=mr.uci[2..3] data-action="mouseenter->moves#highlightSquares mouseleave->moves#clearHighlights"
+				li.group.px-4.py-2.flex.items-center.gap-2.text-sm.cursor-pointer.hover:bg-surface-emphasis tabindex="0" data-from-square=mr.uci[0..1] data-to-square=mr.uci[2..3] data-action="mouseenter->moves#highlightSquares mouseleave->moves#clearHighlights focusin->moves#highlightSquares focusout->moves#clearHighlights"
 					- if mr.castling_side.present?
 						span.font-mono.text-primary.text-lg = mr.castling_side == "kingside" ? "O-O" : "O-O-O"
 						span.text-lg = chess_piece_from_fen(mr.piece)
@@ -20,4 +20,7 @@
 						span.font-mono.text-primary class="min-w-[5ch]" = mr.display_notation
 						- if mr.captured_piece.present?
 							span.text-lg = captured_piece_stack(mr.captured_piece)
-					span.ml-auto.text-xs.text-secondary = "#{duration}m"
+					.ml-auto.flex.items-center.gap-2
+						span.text-xs.text-secondary = "#{duration}m"
+						button.btn-tertiary.btn-sm.p-2.opacity-0.transition-opacity class="group-hover:opacity-100 group-focus-within:opacity-100 group-[.is-highlighted]:opacity-100" type="button" aria-label="Split from this move"
+							i.fa-duotone.fa-split
