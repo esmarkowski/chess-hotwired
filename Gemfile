@@ -67,7 +67,7 @@ group :development, :test do
 
   gem "capybara"
   gem "capybara-screenshot"
-  gem "selenium-webdriver"
+  gem "cuprite"
 end
 
 group :development do

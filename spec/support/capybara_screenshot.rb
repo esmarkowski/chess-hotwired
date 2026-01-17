@@ -14,8 +14,13 @@ module SpecSupport
     def save_full_page_screenshot(driver:, path:)
       browser = driver.browser
 
+      if browser.respond_to?(:screenshot)
+        browser.screenshot(path: path, full: true)
+        return
+      end
+
       unless browser.respond_to?(:execute_cdp)
-        browser.save_screenshot(path)
+        driver.save_screenshot(path)
         return
       end
 
@@ -52,5 +57,9 @@ end
 # Ensure Capybara::Screenshot uses a full-page capture for our Selenium/Chrome driver.
 # The driver name must match the Capybara driver config name.
 Capybara::Screenshot.register_driver(:selenium) do |driver, path|
+  SpecSupport::FullPageScreenshot.save_full_page_screenshot(driver: driver, path: path)
+end
+
+Capybara::Screenshot.register_driver(:cuprite) do |driver, path|
   SpecSupport::FullPageScreenshot.save_full_page_screenshot(driver: driver, path: path)
 end
