@@ -23,7 +23,7 @@ RSpec.describe "UI Preferences", type: :request do
       params: { ui_preferences: { moves_view: "maybe" } },
       as: :json
 
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(response.request.session[:ui_moves]).to be_nil
   end
 end
