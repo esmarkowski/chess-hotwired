@@ -22,6 +22,6 @@
 							span.text-lg = captured_piece_stack(mr.captured_piece)
 					.ml-auto.flex.items-center.gap-2
 						= button_to game_fork_requests_path(game), method: :post, params: { move_record_id: mr.id }, class: "m-0" do
-							button.inline-flex.items-center.justify-center.w-6.h-6.opacity-0.group-hover:opacity-100.transition-opacity.text-secondary.hover:text-primary type="submit" aria-label="Fork game from this move" data-turbo-confirm="Fork from this position?"
+							button.inline-flex.opacity-0.btn.btn-sm.group-hover:opacity-100.transition-opacity.text-secondary.hover:text-primary type="submit" aria-label="Fork game from this move" data-turbo-confirm="Fork from this position?"
 								i.fa.fa-duotone.fa-solid.fa-split
 						span.text-xs.text-secondary = "#{duration}m"
