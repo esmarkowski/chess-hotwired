@@ -7,6 +7,11 @@ class Game < ApplicationRecord
 
   has_many :move_records, dependent: :destroy
 
+  has_many :fork_requests,
+           foreign_key: :source_game_id,
+           inverse_of: :source_game,
+           dependent: :destroy
+
   enum :status, {
     active: "active",
     check: "check",

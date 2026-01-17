@@ -10,7 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_09_114639) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_15_120000) do
+  create_table "fork_requests", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "forked_game_id"
+    t.integer "opponent_id", null: false
+    t.integer "requester_id", null: false
+    t.text "source_fen"
+    t.integer "source_game_id", null: false
+    t.integer "source_move_record_id", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "updated_at", null: false
+    t.index ["forked_game_id"], name: "index_fork_requests_on_forked_game_id"
+    t.index ["opponent_id"], name: "index_fork_requests_on_opponent_id"
+    t.index ["requester_id"], name: "index_fork_requests_on_requester_id"
+    t.index ["source_game_id", "source_move_record_id", "requester_id", "opponent_id", "status"], name: "index_fork_requests_on_source_and_players_and_status", unique: true
+    t.index ["source_game_id"], name: "index_fork_requests_on_source_game_id"
+    t.index ["source_move_record_id"], name: "index_fork_requests_on_source_move_record_id"
+    t.index ["status"], name: "index_fork_requests_on_status"
+  end
+
   create_table "games", force: :cascade do |t|
     t.integer "black_user_id"
     t.datetime "created_at", null: false
@@ -71,6 +90,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_114639) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "fork_requests", "games", column: "forked_game_id"
+  add_foreign_key "fork_requests", "games", column: "source_game_id"
+  add_foreign_key "fork_requests", "move_records", column: "source_move_record_id"
+  add_foreign_key "fork_requests", "users", column: "opponent_id"
+  add_foreign_key "fork_requests", "users", column: "requester_id"
   add_foreign_key "games", "users", column: "black_user_id"
   add_foreign_key "games", "users", column: "resigned_by_user_id"
   add_foreign_key "games", "users", column: "white_user_id"

@@ -39,8 +39,13 @@ html.overflow-x-hidden data-controller="theme"
             = render "shared/auth_links"
 
     main.mx-auto.max-w-5xl.px-8.sm:px-4.py-4.w-full
+      - if logged_in?
+        = turbo_stream_from current_user
+
       .relative.w-full.top-4.left-0.flex.items-center.justify-center.fade-out
         = render "shared/flash_messages"
 
 
       = yield
+
+    #modal

@@ -32,6 +32,13 @@ Rails.application.routes.draw do
     end
 
     resources :moves, only: %i[create]
+
+    resources :fork_requests, only: %i[create] do
+      member do
+        post :accept
+        post :decline
+      end
+    end
   end
 
   # Styleguide
