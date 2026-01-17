@@ -35,7 +35,11 @@ class GamesController < ApplicationController
       current_player&.side&.to_s
     end
 
-    fresh_when current_game
+    fresh_when(
+      etag: [ current_game, ui_preferences, @viewer_side ],
+      last_modified: current_game.updated_at,
+      public: false
+    )
   end
 
   def join
