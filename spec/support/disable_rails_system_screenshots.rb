@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
-# Rails' built-in SystemTestCase screenshot hook uses `page.save_screenshot`, which is
-# viewport-only under Selenium.
+# Rails' built-in SystemTestCase screenshot hook uses `page.save_screenshot`.
 # We rely on capybara-screenshot (with a custom full-page saver) instead.
 begin
   require "action_dispatch/system_test_case"
